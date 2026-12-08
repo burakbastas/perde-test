@@ -11,7 +11,7 @@ var ILKE = {
 };
 var ZEKA = ['Sözel', 'Mantıksal', 'Görsel', 'Bedensel', 'Müziksel', 'Kişilerarası', 'İçsel', 'Doğacı'];
 var STERN = ['Analitik', 'Yaratıcı', 'Pratik'];
-var GRUP = ['Görsel tanıma', 'Bilgi ve akıl yürütme', 'Kurma ve yazma', 'Kulak', 'Ritim ve usul', 'Dikte', 'Öğretim modelleri'];
+var GRUP = ['Görsel tanıma', 'Bilgi ve akıl yürütme', 'Kurma ve yazma', 'Kulak', 'Ritim ve usul', 'Dikte', 'Öğretim modelleri', 'Araçlar'];
 // [kod, grup, ad, nerede, yoldaki soru sayısı, öğrenci ne yapar, kısa özet, g, s, y]
 var TIPLER = [
  ['porte-ad', 0, 'Porteden ada', 'Perde, Batı, Dörtlü-Beşli, Makam', 320, 'Portedeki notaya bakar, perde adını seçer.', 'Temel okuma sorusu. Yanlış cevapta o perdenin merdiven kartı açılır.', '11301001', '201', 'C1 K2. M4.'],
@@ -58,8 +58,17 @@ var TIPLER = [
  ['m-hata-karti', 6, 'Yanlışta öğretici kart', 'Perde ve Koma soruları', null, 'Yanlış cevaptan sonra ilgili perde merdiveni ya da aralık kartı açılır.', 'Hatayı açıklamaya çeviren anında geri bildirim.', '12200010', '200', 'M4 C2.'],
  ['m-tekrar', 6, 'Tekrar', 'Tekrar sekmesi', null, 'Yanlış yapılan ya da unutulmaya yakın öğeler kutularına göre geri gelir.', 'Aralıklı tekrar (Leitner): yanlışlar aynı gün döner.', '11101020', '102', 'S3 M3.'],
  ['m-sonsuz', 6, 'Sonsuz Meşk', 'Her dalın sonu', null, 'Bitmeyen karışık sorular çözer; doğru bildikçe zorlaşır, üç kalp bitince biter.', 'Zorluğu uyarlanan tekrar ve rekor: meydan okuma modu.', '11202020', '202', 'S3 M3 C4.'],
- ['m-kulak-araci', 6, 'Kulak eğitimi aracı', 'Araçlar', null, 'Aralık, dörtlü-beşli, makam, göçürme ve Batı diktesini kademeli ya da serbest çalışır.', 'Öğrencinin seçtiği alanda kademeli kulak çalışması; 8/10 ile sonraki kademe açılır.', '01103020', '202', 'G1 G2 G3 G4. S1 D2.'],
- ['m-yol', 6, 'Meşk Yolu, yıldız ve ünvan', 'Yol', null, 'Dallar ve ünitelerden oluşan kilitli bir yolda ilerler; yıldız, kalp, joker ve seri toplar.', 'Oyunlaştırılmış sıralı müfredat; kazanılan ünvan hiç kaybedilmez.', '00000020', '001', 'K4 C4']
+ ['m-kulak-araci', 7, 'Kulak eğitimi', 'Öğren → Araçlar', null, 'Aralık, dörtlü-beşli, makam, göçürme ve Batı diktesini kademeli ya da serbest çalışır.', 'Öğrencinin seçtiği alanda kademeli kulak çalışması; 8/10 ile sonraki kademe açılır.', '01103020', '202', 'G1 G2 G3 G4. S1 D2.'],
+ ['m-yol', 6, 'Meşk Yolu, yıldız ve ünvan', 'Yol', null, 'Dallar ve ünitelerden oluşan kilitli bir yolda ilerler; yıldız, kalp, joker ve seri toplar.', 'Oyunlaştırılmış sıralı müfredat; kazanılan ünvan hiç kaybedilmez.', '00000020', '001', 'K4 C4'],
+ ['m-bati-dikte', 7, 'Batı dikte', 'Öğren → Araçlar', null, 'Duyduğu ezgiyi porteye yazar; Do–Re ile başlayıp oktava, yarım seslere ve iki sesli dikteye uzanan kademelerde ilerler ya da ayarları kendisi seçer.', 'Konservatuvar solfej-dikte dersinin kademeli, kendi hızında çalışılan karşılığı.', '01203010', '201', 'D4 G1 G3 C1 K2. K4.'],
+ ['m-perde-ezber', 7, 'Perde ezber', 'Öğren → Araçlar', null, 'Günün 5 perdesini kartlarla görür, kısa bir hız turu yapar; adı yazımla eşleştirir, perdeye kendi çağrışımını yazar, adların kökenini okur.', 'Ezberi tekrar, eşleştirme ve kişisel çağrışımla destekler.', '21200021', '120', 'M3 C3 S3. C1.'],
+ ['m-bendir', 7, 'Bendir', 'Öğren → Araçlar', null, 'Bir usul seçer; bendir onu istenen hızda ve mertebede çalar, sayım ve hızlanma seçilebilir. Öğrenci dinler ya da eşlik eder.', 'Usulü kulakta ve bedende oturtmak için bir çalışma eşi.', '01113010', '012', 'M2 S1. O1. D1.'],
+ ['m-perde-bul', 7, 'Perde bul', 'Öğren → Araçlar', null, 'Bir perdeye dokunur; perdenin merdiven kartını, yazımını ve kuralını görür.', 'Başvuru aracı: soru sormaz, bilgiyi hızla gösterir.', '12200000', '100', 'C1. C3.'],
+ ['m-koma-dairesi', 7, 'Koma dairesi', 'Öğren → Araçlar', null, 'Makam dizilerini çember üzerinde koma aralıklarıyla görür.', 'Başvuru aracı: dizileri tek bir görsel modelde karşılaştırmaya yarar.', '02300001', '200', 'C2. G2.'],
+ ['m-makam-karsilastir', 7, 'Makam karşılaştır', 'Öğren → Araçlar', null, 'İki makam seçer; dizileri yan yana görür, farklarını okur.', 'Başvuru aracı: karıştırılan makamları yapısıyla ayırmaya yardım eder.', '13200002', '300', 'C2 C3. G4.'],
+ ['m-hizli-bakis', 7, 'Hızlı bakış', 'Öğren → Araçlar', null, 'Koma, perde, makam ve usul tablolarına göz atar.', 'Başvuru aracı: bütün bilgiyi tablolarla bir arada sunar.', '22200001', '100', 'C3 C2.'],
+ ['m-sozluk', 7, 'Sözlük', 'Öğren → Araçlar', null, 'Terimleri ve anlamlarını okur; derslerde altı noktalı terime dokununca da açılır.', 'Başvuru aracı: terim bilgisini destekler.', '31000000', '100', 'C3'],
+ ['m-formlar', 7, 'Formlar', 'Öğren → Araçlar', null, 'Peşrev, saz semaisi, şarkı ve fasıl gibi formları kart kart okur.', 'Genel kültür dersi; soru sormaz.', '31001000', '101', 'C3 M1.'],
 ];
 // [kod, ad, bağlantı, öğretim modeli, benzetimde ne var, kısa özet, g, s, y]
 var RAKIPLER = [
@@ -99,7 +108,9 @@ var CHC = {
   'hangi-ses': '111320000', 'ince': '000320000', 'makam-kulak': '120322000',
   'usul-vur': '011311103', 'usul-dinle': '010322000', 'usul-gor': '122112010', 'tartim-dinle': '012321000', 'ritim-hata': '112320000',
   'ezgi-dikte': '112331001', 'eksik-dikte': '012321001', 'hangisi-dikte': '012320000', 'tartim-dikte': '112331011',
-  'm-ders': '031002000', 'm-hata-karti': '021002000', 'm-tekrar': '010003000', 'm-sonsuz': '122113200', 'm-kulak-araci': '110322000', 'm-yol': '000001000'
+  'm-ders': '031002000', 'm-hata-karti': '021002000', 'm-tekrar': '010003000', 'm-sonsuz': '122113200', 'm-kulak-araci': '110322000', 'm-yol': '000001000',
+  'm-bati-dikte': '112331001', 'm-perde-ezber': '022013200', 'm-bendir': '011311001', 'm-perde-bul': '022001000', 'm-koma-dairesi': '113000010',
+  'm-makam-karsilastir': '222010000', 'm-hizli-bakis': '022001000', 'm-sozluk': '030001000', 'm-formlar': '031001000'
 };
 var ZEKA_TANIM = ['Dili kullanmak, okuyup anlamak, kelimelerle düşünmek.', 'Kural bulmak, sıralamak, hesap ve neden-sonuç kurmak.', 'Şekli, çizimi ve konumu zihinde görüp kullanmak.', 'Bedeni ve eli bilgiyle, zamanında kullanmak.', 'Ses yüksekliğini, ritmi ve tınıyı algılamak ve üretmek.', 'Başkalarıyla birlikte öğrenmek, iletişim kurmak.', 'Kendini tanımak, kendi öğrenmesini izlemek.', 'Sınıflandırmak, örüntü ve tür ayırt etmek.'];
 var STERN_TANIM = ['Çözümlemek, karşılaştırmak, kuralı uygulamak.', 'Yeni bir şey üretmek ya da az ipucuyla bulmak.', 'Bilgiyi gerçek bir müzik durumunda kullanmak.'];
