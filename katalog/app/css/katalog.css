@@ -1,0 +1,19 @@
+/* Katalog örnek modu: rakip benzetimlerinin bileşenleri (Seyir'in değişkenleriyle) */
+.rkTuslar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.rkTus{min-width:58px;min-height:48px;padding:8px 12px;border-radius:14px;border:2px solid var(--cizgi,#ccc);background:var(--kart,#fff);color:inherit;font:700 16px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--cizgi,#ccc)}
+.rkTus:active{transform:translateY(2px);box-shadow:none}
+.rkTus.secili{background:var(--zumrut,#2a9d8f);color:#fff;border-color:transparent}
+.rkTus.dogru{background:#2e9e5b;color:#fff}.rkTus.yanlis{background:#d64545;color:#fff}
+.rkSira{text-align:center;font-weight:700;min-height:1.6em;margin:6px 0}
+.rkSatir{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
+.rkSkor{text-align:center;font-weight:800;font-size:18px;margin:6px 0}
+.rkPorte svg{display:block;margin:0 auto;max-width:280px;width:100%}
+.rkTempo{width:180px}
+.rkPist{position:relative;height:220px;border-radius:16px;background:var(--kart,#fff);border:2px solid var(--cizgi,#ddd);overflow:hidden;margin:8px auto;max-width:420px}
+.rkCizgi{position:absolute;left:0;right:0;top:85%;height:3px;background:var(--mercan,#e76f51)}
+.rkNota{position:absolute;width:14%;padding:6px 0;text-align:center;border-radius:10px;background:var(--kobalt,#3a6ea5);color:#fff;font-weight:800;transform:translateY(-50%);transition:background .15s}
+.rkNota.tam{background:#2e9e5b}.rkNota.yakin{background:#e9a23b}
+.rkCubuk{display:grid;grid-template-columns:8.5em 1fr 3em;align-items:center;gap:8px;margin:6px 0;text-align:left}
+.rkCubuk i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--zumrut,#2a9d8f) var(--w),rgba(127,127,127,.2) var(--w))}
+.rkLig{display:flex;justify-content:space-between;padding:6px 10px;border-radius:10px;margin:3px 0;text-align:left}
+.rkLig.sen{background:rgba(42,157,143,.18);font-weight:800}
