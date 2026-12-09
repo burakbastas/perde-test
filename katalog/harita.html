@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaynak Dal Haritası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+// Katalog sayfasının içinde açıldığında temasını ondan alır ve yüksekliğini ona bildirir
+(function () {
+  let P = null; try { if (parent !== window) P = parent.document; } catch (e) {}
+  const kok = document.documentElement;
+  function esle() { const t = P && P.documentElement.dataset.tema; if (t) { kok.dataset.tema = t; kok.style.setProperty('color-scheme', t, 'important'); } }
+  if (P) { esle(); new MutationObserver(esle).observe(P.documentElement, { attributes: true, attributeFilter: ['data-tema'] }); }
+  addEventListener('DOMContentLoaded', () => {
+    if (!P) return; const f = P.getElementById('haritaCerceve'); if (!f) return;
+    let son = 0; const bildir = () => { const h = Math.ceil(document.body.scrollHeight); if (Math.abs(h - son) > 1) { son = h; f.style.height = h + 'px'; } };
+    new ResizeObserver(bildir).observe(document.body); bildir();
+    // Panel, diyagram sütunu kadar uzun olsun; fazlası kendi içinde kayar
+    const sol = document.querySelector('.main > div'), pn = document.getElementById('pn');
+    if (sol && pn) new ResizeObserver(() => pn.style.setProperty('--ph', Math.max(520, sol.offsetHeight) + 'px')).observe(sol);
+  });
+})();
+</script>
+</head>
+<body>
+<style>
+/* VOICE work: araştırma diyagramı, Seyir projesi için
+   IDEA kaynakların "seyri": İznik çinisi renkleriyle, gövdeden dallara inen akış; Seyir'in yolu tezhip altınıyla
+   PICTURE dikey akış (alluvial) diyagramı: kök → alan → tür → platform → yöntem → geri bildirim → oyunlaştırma → Seyir ilişkisi
+   COLOUR beyaz zemin, mürekkep lacivert; İznik kırmızısı (Türk), kobalt (Batı), turkuaz (iki alan); altın vurgu
+   TYPE Baloo 2 + Nunito (katalogla aynı)
+   LAYOUT laptop: başlık ve rakamlar üstte, diyagram solda geniş, ayrıntı paneli sağda yapışkan; telefon: başlık, diyagram (yatay kaydırma), panel */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f2f7,#000);--ink:light-dark(#1d1d1f,rgba(255,255,255,.86));--mut:light-dark(rgba(60,60,67,.66),rgba(235,235,245,.56));--line:light-dark(#d8d8de,#38383a);--soft:light-dark(rgba(118,118,128,.10),rgba(118,118,128,.20));
+--cam:light-dark(rgba(255,255,255,.62),rgba(28,28,30,.62));--camk:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08));--gc:light-dark(rgba(60,60,67,.16),rgba(0,0,0,.6));
+--red:light-dark(#e0393e,#ff6961);--blue:light-dark(#007aff,#0a84ff);--teal:light-dark(#0f9d8f,#40c8b4);--saf:light-dark(#e08600,#ffa733);--plum:light-dark(#a54fd6,#bf5af2);--olive:light-dark(#3f9a46,#30d158);--gray:light-dark(#aeaeb2,#636366);
+--s1:light-dark(#f8c3c6,#5c2a2e);--s2:light-dark(#ee7a80,#b84a52);--s3:light-dark(#c4232c,#ff6961);
+--b1:light-dark(#bcd7ff,#1f3a5f);--b2:light-dark(#6fa8ff,#2f6fd0);--b3:light-dark(#007aff,#0a84ff);--b4:light-dark(#0a3f8c,#9cc6ff);
+--gold:light-dark(#b8860b,#e3b341);--node:light-dark(#1d1d1f,#d1d1d6)}
+html[data-tema=light],html[data-tema=light] body{color-scheme:light!important}html[data-tema=dark],html[data-tema=dark] body{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:transparent;color:var(--ink);font:15px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1380px;margin:0 auto}
+h1,h2,h3{font-family:Nunito,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4vw,46px);font-weight:600;max-width:18ch}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:600}
+h3{font-size:18px;font-weight:600}
+.top{border-bottom:1px solid var(--line);padding-bottom:20px;padding-top:8px}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.lead{font-size:16px;max-width:62ch;margin:14px 0 0;color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.fg{border-top:3px solid var(--k,var(--ink));padding-top:8px}
+.fg b{display:block;font:600 30px/1 'Baloo 2',Nunito,sans-serif;white-space:nowrap}
+.fg span{color:var(--mut);font-size:13px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:18px 0 12px}
+.ctl .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl .lb{font-size:13px;color:var(--mut);margin-right:4px}
+.chip{font:500 13px Nunito,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer;min-height:32px}
+.chip{background:var(--cam)}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--mut)}
+.chip:focus-visible,select:focus-visible,input:focus-visible,.nd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gold{border-color:var(--gold)}.gold[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+select,input[type=search]{font:16px Nunito,sans-serif;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);color:var(--ink);min-height:36px}
+input[type=search]{width:min(260px,100%)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dg{min-width:760px;position:relative}
+.dg svg{display:block;width:100%}
+.dg svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lk{mix-blend-mode:multiply;transition:opacity .15s}
+html[data-tema=dark] .lk{mix-blend-mode:screen}
+@media(prefers-color-scheme:dark){html:not([data-tema]) .lk{mix-blend-mode:screen}}
+.nd{cursor:pointer}
+.panel{border-radius:18px;padding:16px;max-height:var(--ph,900px);overflow:auto;scrollbar-width:thin;background:var(--cam);border:1px solid var(--camk);box-shadow:0 12px 34px -14px var(--gc);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.pc{font:600 40px/1 'Baloo 2',Nunito,sans-serif}
+.pc small{font:400 14px Nunito,sans-serif;color:var(--mut);margin-left:6px}
+.sel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.sel button{font:500 12.5px Nunito,sans-serif;border:0;background:var(--soft);color:var(--ink);border-radius:6px;padding:4px 8px;cursor:pointer}
+.stk{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:10px 0 4px;background:var(--soft)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut)}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+.sec{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.sec h4{margin:0 0 8px;font:600 14px 'Baloo 2',Nunito,sans-serif}
+.br{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.br .t{height:8px;background:var(--soft);border-radius:4px;position:relative}
+.br .t i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--node)}
+.br .t u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold)}
+.br.w{grid-template-columns:minmax(0,1fr) 2.6em;row-gap:2px;margin:6px 0}.br.w .t{grid-column:1/-1;order:3}.br.w span{white-space:normal}
+.br em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src{list-style:none;margin:0;padding:0}
+.src li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.src a{color:var(--ink);font-weight:600;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.src .m{color:var(--mut);font-size:12.5px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 6px;border-radius:4px;background:var(--soft);margin-left:4px;color:var(--ink)}
+.more{font:500 13px Nunito,sans-serif;margin-top:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+.crumb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px}
+.crumb b{font:600 15px 'Baloo 2',Nunito,sans-serif}
+.crumb span{color:var(--mut)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:7px 10px;border-radius:8px;max-width:280px;z-index:9;opacity:0;transition:opacity .1s}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.dem{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+.dc{border-radius:18px;padding:14px 16px;background:var(--cam);border:1px solid var(--camk);box-shadow:0 12px 34px -14px var(--gc);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.dc h3{margin-bottom:10px}
+.dr{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 9em;gap:4px 10px;align-items:center;font-size:13px;padding:5px 0;border-top:1px solid var(--line)}
+.dr .bb{display:grid;gap:3px}
+.dr .bb i{display:block;height:7px;border-radius:4px;background:var(--gray);min-width:2px}
+.dr .bb i+i{background:var(--gold)}
+.dr em{font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums;font-size:12.5px;line-height:1.35;text-align:right;white-space:nowrap}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:18px;margin-top:18px}
+.card{border-radius:18px;padding:16px;background:var(--cam);border:1px solid var(--camk);box-shadow:0 12px 34px -14px var(--gc);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.card header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.card header span{font-size:13px;color:var(--mut);white-space:nowrap}
+.card header span b{color:var(--ink);font:600 16px 'Baloo 2',Nunito,sans-serif}
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 12px;margin-top:14px;padding-top:14px;border-top:2px solid var(--node);position:relative}
+.gn{position:relative;padding-top:2px}
+.gn::before{content:"";position:absolute;left:10px;top:-16px;height:14px;border-left:2px solid var(--node)}
+.gh{font:600 14px 'Baloo 2',Nunito,sans-serif;line-height:1.2}
+.gh em{font:500 12.5px Nunito,sans-serif;font-style:normal;color:var(--mut);margin-left:4px;white-space:nowrap}
+.al{list-style:none;margin:6px 0 0 10px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.al li{font-size:12.5px;color:var(--mut);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:2px 0;position:relative}
+.al li::before{content:"";position:absolute;left:-10px;top:11px;width:7px;border-top:1px solid var(--line)}
+.al li b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.al li i{grid-column:1/-1;height:3px;border-radius:2px;background:var(--gray);opacity:.7}
+.seg{display:inline-flex;border-radius:999px;background:var(--cam);border:1px solid var(--camk);padding:3px;gap:3px;margin-top:6px}
+.seg button{font:800 13.5px Nunito,sans-serif;border:0;background:none;color:var(--mut);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button[aria-selected=true]{background:light-dark(#fff,#3a3a3c);color:var(--ink);box-shadow:0 1px 3px var(--gc)}
+.bx{cursor:default}
+.phone{display:none}@media(max-width:800px){.phone{display:block}}
+footer{color:var(--mut);font-size:13px}
+@media(max-width:1060px){.main{grid-template-columns:minmax(0,1fr)}.panel{max-height:none}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.lk,#tip{transition:none}}
+</style>
+
+<header class="band top"><div class="in head">
+  <div>
+    <h1>Türk müziği kaynakları aynı dalları kullanıyor, oyun dalına neredeyse hiç inmiyor</h1>
+    <p class="lead">413 teori kaynağı yukarıdan aşağı dallanıyor; her şerit bir kaynak grubunun yolu. Türk ve Batı kaynakları aynı tür, platform ve yöntem dallarını paylaşıyor. Ayrışma aşağıda başlıyor: 81 Türk müziği kaynağından yalnız biri (Miras-ı Saz) oyunla öğretiyor, hiçbiri güçlü oyunlaştırılmış değil. Altın çizgi Seyir'in kendi yolu.</p>
+  </div>
+  <div class="figs">
+    <div class="fg"><b>413</b><span>kaynak</span></div>
+    <div class="fg"><b>195 → 69</b><span>alt dal → üst dal</span></div>
+    <div class="fg" style="--k:var(--red)"><b>81</b><span>Türk müziği</span></div>
+    <div class="fg" style="--k:var(--blue)"><b>325</b><span>Batı müziği</span></div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:8px"><div class="in">
+  <div class="seg" role="tablist" aria-label="Görünüm"><button role="tab" id="tAyr" aria-selected="true">Ayrıntılı akış</button><button role="tab" id="tBas" aria-selected="false">Basit ağaç</button></div>
+  <div id="vBas" hidden>
+    <h3 style="margin:14px 0 4px">Beş katmanda kaynaklar</h3>
+    <p class="note" style="margin:0 0 6px">Her kutu bir üst dal; içindeki sayı kaynak sayısı, alttaki şerit Türk / Batı / iki alan payı. Kutunun altındaki ≈ değer o dalın tahmini aylık kullanıcı toplamı; en alttaki sıra kaynakları bu talebe göre gruplar. Çizgi kalınlığı iki dal arasından geçen kaynak sayısı (en az 3 kaynaklı bağlar çizildi). Bir kutuya birden çok çizgi geliyorsa o dal ortak dal.</p>
+    <div class="leg" style="margin-bottom:6px"><span><i style="background:var(--red)"></i>Türk müziği</span><span><i style="background:var(--blue)"></i>Batı müziği</span><span><i style="background:var(--teal)"></i>İki alan</span><span><i style="background:var(--gold)"></i>Seyir'in yolu</span></div>
+    <div class="scroll"><div class="dg" id="bg"><svg id="bs" role="img" aria-label="Basit dal ağacı: alan, kaynak türü, ana yöntem, oyunlaştırma ve tahmini aylık kullanıcı"></svg></div></div>
+    <p class="note phone">Yana kaydırarak bütün kutuları görün.</p>
+  </div>
+  <div id="vAyr">
+  <div class="ctl">
+    <div class="grp" id="lvs"><span class="lb">Katmanlar</span></div>
+    <div class="grp"><label class="lb" for="clr">Renk</label><select id="clr"></select></div>
+    <div class="grp" id="wmg"><span class="lb">Şerit genişliği</span><button class="chip" data-wm="k" aria-pressed="true">Kaynak sayısı</button><button class="chip" data-wm="u" aria-pressed="false">Tahmini kullanıcı</button></div>
+    <div class="grp"><button class="chip gold" id="sey" aria-pressed="false">Seyir'in yolunu seç</button>
+      <label class="lb" for="ara" style="position:absolute;left:-9999px">Kaynak ara</label><input type="search" id="ara" list="adlar" placeholder="Kaynak ara…"><datalist id="adlar"></datalist></div>
+  </div>
+  <div class="main">
+    <div>
+      <div class="scroll"><div class="dg" id="dg"><svg id="sv" role="img" aria-label="Kaynakların katman katman dallanma diyagramı"></svg></div></div>
+      <p class="note phone">Diyagram geniş: yana kaydırarak bütün dalları görün.</p>
+      <p class="note">Bir dalın üstüne gelince o daldan geçen kaynakların yolu bütün katmanlarda parlar; tıklayınca seçilir (farklı katmanlardan seçimler birlikte uygulanır). Şerit genişliği kaynak sayısıyla orantılı. Çoklu özellikler (araç, soru türü, mekanik, konular) panelde.</p>
+    </div>
+    <aside class="panel" id="pn" aria-live="polite"></aside>
+  </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Talep nerede: güçlü oyunlaştırılmış kaynaklar sayıca %6, tahmini talepte %20</h2>
+  <p class="lead" style="margin-top:8px">Her üst dal için iki pay yan yana: gri çubuk kaynak sayısındaki payı, altın çubuk tahmini aylık kullanıcıdaki payı. Altın gri çubuktan uzunsa o başlığa kaynak sayısından fazla talep var. Türk müziği kaynakları sayıca %20, tahmini talepte %0,3; Türk müziğinde talep ansiklopedi, video ve sosyal medya içeriğinde toplanıyor.</p>
+  <div class="ctl" id="dmg"><span class="lb">Kapsam</span><button class="chip" data-dm="-1" aria-pressed="true">Bütün kaynaklar</button><button class="chip" data-dm="0" aria-pressed="false">Türk müziği</button><button class="chip" data-dm="1" aria-pressed="false">Batı müziği</button></div>
+  <div class="dem" id="dem"></div>
+  <p class="note">Tahmini aylık kullanıcı ölçüm değil, büyüklük sırası tahminidir: mağaza indirme ve yorum düzeyi, YouTube abone ve izlenme düzeyi, site görünürlüğü ve birkaç yayımlanmış rakamdan (Yousician ve GuitarTuna birlikte 20 milyon aylık aktif kullanıcı; Duolingo'da müziği "milyonlarca" kişi çalışıyor) türetildi. Kahoot, Quizlet, MuseScore, yapay zekâ asistanları gibi genel platformlarda yalnız müzik teorisi için kullanan pay sayıldı. Kitap ve kart oyunu tahminlerinin güveni çok düşük. Her kaynağın tahmini, bandı, güveni ve dayanağı Excel'de Kaynaklar sayfasının sonunda.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Dallar nasıl birleşti</h2>
+  <p class="lead" style="margin-top:8px">Birbirine yakın etiketler üst dallarda toplandı. Her kartta üstte üst dal ve kaç kaynağın ona girdiği, altında birleştirilen eski etiketler ve kaynak sayıları var. Çoklu boyutlarda bir kaynak birden çok dala girebilir.</p>
+  <div class="maps" id="maps"></div>
+</div></section>
+
+<footer class="band"><div class="in">Veri: Müzik Teorisi Eğitim Kaynakları Raporu (Kasım 2026 taramaları, 2 Aralık sadeleştirmesi). Üst dallar Excel'deki Üst Dallar sayfasıyla aynı; bağlantılar kaynakların kendi sayfalarına gider.</div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LV=[
+ {id:'ALAN',ad:'Alan',kisa:['Türk müziği','Batı müziği','İki alan']},
+ {id:'TUR',ad:'Kaynak türü'},{id:'PLAT',ad:'Ana platform'},{id:'YON',ad:'Ana yöntem'},
+ {id:'SEV',ad:'Seviye'},{id:'UCR',ad:'Ücret'},{id:'YAPI',ad:'Öğrenme yapısı'},{id:'GB',ad:'Geri bildirim'},
+ {id:'OYD',ad:'Oyunlaştırma',kisa:['Oyunlaştırma yok','Hafif','Orta','Güçlü']},
+ {id:'EGTS',ad:'Eğitim bilimi puanı'},
+ {id:'INC',ad:'İnceleme önceliği',kisa:['1. öncelik','2. öncelik','3. öncelik','Yalnız istatistik']},
+ {id:'SEYS',ad:'Seyir ile ilişki',kisa:['Doğrudan rakip','Yakın benzer','Yöntem örneği','İçerik kaynağı','Farklı']},
+ {id:'MAU',ad:'Aylık kullanıcı',kisa:['1 binden az','1–10 bin','10–100 bin','100 bin–1 mn','1 mn ve üstü']}];
+const ON0=['ALAN','TUR','PLAT','YON','GB','OYD','SEYS','MAU'];
+const PAL={ALAN:['red','blue','teal'],OYD:['gray','s1','s2','s3'],EGTS:['b1','b2','b3','b4'],SEYS:['red','saf','teal','blue','gray'],INC:['red','saf','teal','gray'],GB:['gray','blue','teal','plum'],MAU:['gray','b1','b2','b3','b4']};
+const CAT=['blue','red','teal','saf','plum','olive'];
+const SEYIR={ALAN:'Her ikisi',TUR:'Uygulama ve yazılım',PLAT:'Web (tarayıcı)',YON:'Oyunla öğrenme ve yarışma',UCR:'Ücretsiz',YAPI:'Kilitli seviyeli yol',OYD:'Güçlü'};
+const MULTI=[['ARAC','Araçlar'],['QUIZ','Soru türü'],['MEK','Oyun mekaniği'],['TRK','Türk konusu'],['BTK','Batı konusu']];
+let T,S,G={},on=[...ON0],clr='ALAN',sel={},hov=null,find=-1,seyMode=false,shown=12,W=900,wm='k',dm=-1;
+const wt=s=>wm==='u'?s.t:1,sumw=a=>a.reduce((x,s)=>x+wt(s),0);
+const fmt=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1).replace('.',',')+' mn':v>=1e3?Math.round(v/1e3)+' bin':String(Math.round(v));
+const F=v=>wm==='u'?fmt(v):String(v),UN=()=>wm==='u'?'kullanıcı/ay':'kaynak';
+const tip=$('#tip');
+
+function start(D){
+  T=D.tax;S=D.src;
+  for(const l of LV){const t=T[l.id];const m={};t.gr.forEach((g,j)=>g.alt.forEach(a=>m[a]=j));G[l.id]={m,gr:t.gr.map((g,j)=>({ad:g.ad,k:(l.kisa?l.kisa[j]:g.kisa)}))};
+    S.forEach(s=>{s.g=s.g||{};s.g[l.id]=m[s.d[l.id]]})}
+  for(const [b] of MULTI){const m={};T[b].gr.forEach((g,j)=>g.alt.forEach(a=>m[a]=j));S.forEach(s=>{s.mg=s.mg||{};s.mg[b]=[...new Set(s.d[b].map(a=>m[a]))]})}
+  $('#adlar').innerHTML=S.map(s=>`<option value="${esc(s.a)}">`).join('');
+  $('#lvs').insertAdjacentHTML('beforeend',LV.map(l=>`<button class="chip" data-lv="${l.id}" aria-pressed="${on.includes(l.id)}">${esc(l.ad)}</button>`).join(''));
+  fillClr();maps();talep();
+  const ro=new ResizeObserver(()=>{const w=$('#dg').clientWidth;if(w>100&&Math.abs(w-W)>2){W=w;draw()}});ro.observe($('#dg'));
+  const ro2=new ResizeObserver(()=>{if($('#bg').clientWidth>100)basit()});ro2.observe($('#bg'));
+  W=$('#dg').clientWidth||900;draw();panel();
+}
+function fillClr(){const c=$('#clr');c.innerHTML=on.map(id=>`<option value="${id}"${id===clr?' selected':''}>${esc(LV.find(l=>l.id===id).ad)}</option>`).join('');if(!on.includes(clr)){clr=on[0];c.value=clr}}
+const col=(lv,j)=>`var(--${(PAL[lv]||CAT)[j%(PAL[lv]||CAT).length]})`;
+function match(s,excl){for(const k in sel){if(k!==excl&&s.g[k]!==sel[k])return false}return true}
+function inSub(s){if(find>=0)return s.n===find;if(!match(s))return false;if(hov&&s.g[hov.lv]!==hov.g)return false;return true}
+const anyF=()=>find>=0||Object.keys(sel).length>0||!!hov;
+
+let L=null;
+function layout(){
+  const lv=on.filter(id=>LV.some(l=>l.id===id));
+  const gut=118,mr=44,gap=16,barH=10,band=40,rib=62,top=34;
+  const rows=[{id:'ROOT',nodes:[{j:0,k:'Bütün kaynaklar',ad:'Bütün kaynaklar',v:sumw(S)}]}];
+  for(const id of lv){const c=G[id].gr.map(()=>0);S.forEach(s=>c[s.g[id]]+=wt(s));rows.push({id,nodes:G[id].gr.map((g,j)=>({j,k:g.k,ad:g.ad,v:c[j]})).filter(n=>n.v>0)})}
+  const avail=W-gut-mr;let k=Infinity;rows.forEach(r=>k=Math.min(k,(avail-gap*(r.nodes.length-1))/rows[0].nodes[0].v));
+  rows.forEach((r,i)=>{const tw=rows[0].nodes[0].v*k+gap*(r.nodes.length-1);let x=gut+(avail-tw)/2;r.y=top+i*(barH+band+rib);
+    r.nodes.forEach(n=>{n.x=x;n.w=n.v*k;x+=n.w+gap;n.cx=n.x+n.w/2});r.idx={};r.nodes.forEach((n,q)=>r.idx[n.j]=q)});
+  const links=[];
+  for(let i=0;i<rows.length-1;i++){const a=rows[i],b=rows[i+1],map=new Map();
+    S.forEach(s=>{const ga=a.id==='ROOT'?0:s.g[a.id],gb=s.g[b.id],c=s.g[clr];const key=ga+'|'+gb+'|'+c;let o=map.get(key);if(!o){o={i,ga,gb,c,v:0,ss:[]};map.set(key,o)}o.v+=wt(s);o.ss.push(s)});
+    const ls=[...map.values()];
+    const sa=[...ls].sort((p,q)=>a.idx[p.ga]-a.idx[q.ga]||b.idx[p.gb]-b.idx[q.gb]||p.c-q.c);const off={};
+    sa.forEach(l=>{const n=a.nodes[a.idx[l.ga]];off[l.ga]=off[l.ga]??n.x;l.x0=off[l.ga];off[l.ga]+=l.v*k});
+    const sb=[...ls].sort((p,q)=>b.idx[p.gb]-b.idx[q.gb]||a.idx[p.ga]-a.idx[q.ga]||p.c-q.c);const of2={};
+    sb.forEach(l=>{const n=b.nodes[b.idx[l.gb]];of2[l.gb]=of2[l.gb]??n.x;l.x1=of2[l.gb];of2[l.gb]+=l.v*k});
+    for(const l of ls){l.y0=a.y+barH+band;l.y1=b.y;links.push(l)}}
+  L={rows,links,k,gut,barH,band,H:top+rows.length*(barH+band+rib)-rib+16};
+}
+const rb=(x0,x1,w,y0,y1)=>{const m=(y0+y1)/2;return `M${x0},${y0}C${x0},${m} ${x1},${m} ${x1},${y1}L${x1+w},${y1}C${x1+w},${m} ${x0+w},${m} ${x0+w},${y0}Z`};
+const ctx=document.createElement('canvas').getContext('2d');
+const tw=(t,f)=>{ctx.font=f;return ctx.measureText(t).width};
+function draw(){
+  if(!S)return;layout();const {rows,links,k,barH,band}=L;const f=anyF();let h='';
+  h+=`<defs><linearGradient id="fadeT" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--node)" stop-opacity=".22"/><stop offset="1" stop-color="var(--node)" stop-opacity="0"/></linearGradient></defs>`;
+  links.forEach((l,q)=>{h+=`<path class="lk" data-q="${q}" d="${rb(l.x0,l.x1,Math.max(l.v*k,.6),l.y0,l.y1)}" fill="${col(clr,l.c)}" opacity="${f?.13:.62}"/>`});
+  if(f)links.forEach((l,q)=>{const v=sumw(l.ss.filter(inSub));if(v)h+=`<path class="lk" data-q="${q}" d="${rb(l.x0,l.x1,Math.max(v*k,1.2),l.y0,l.y1)}" fill="${col(clr,l.c)}" opacity=".95"/>`});
+  // Seyir yolu
+  const pts=[[rows[0].nodes[0].cx,rows[0].y-14]];
+  rows.slice(1).forEach(r=>{const v=SEYIR[r.id];if(!v)return;const n=r.nodes.find(n=>n.ad===v);if(n)pts.push([n.cx,r.y+barH/2])});
+  if(pts.length>1){let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i],m=(b+e)/2;d+=`C${a},${m} ${c},${m} ${c},${e}`}
+    h+=`<path d="${d}" fill="none" stroke="var(--bg)" stroke-width="7" opacity=".9"/><path d="${d}" fill="none" stroke="var(--gold)" stroke-width="2.6" stroke-dasharray="7 5" pointer-events="none"/>`;
+    pts.slice(1).forEach(([x,y])=>h+=`<path d="M${x},${y-7}L${x+6},${y}L${x},${y+7}L${x-6},${y}Z" fill="var(--gold)" stroke="var(--bg)" stroke-width="2" pointer-events="none"/>`);
+    h+=`<text x="${pts[0][0]+10}" y="${pts[0][1]+4}" font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="var(--gold)">Seyir</text>`}
+  rows.forEach((r,i)=>{
+    h+=`<text x="${L.gut-14}" y="${r.y+barH}" text-anchor="end" font-size="12.5" fill="var(--mut)" font-family="Nunito,sans-serif">${esc(r.id==='ROOT'?'Kök':LV.find(l=>l.id===r.id).ad)}</text>`;
+    const ends=[-1e9,-1e9];
+    r.nodes.forEach(n=>{
+      const cnt=f?sumw(S.filter(s=>inSub(s)&&(r.id==='ROOT'||s.g[r.id]===n.j))):n.v;
+      const isSel=sel[r.id]===n.j;const fill=r.id===clr?col(clr,n.j):'var(--node)';
+      const lab=n.k,num=f?`${F(cnt)}/${F(n.v)}`:F(n.v);const w=tw(lab,'700 13px Nunito')+tw(num,'600 12px Nunito')+6;
+      let x=Math.min(Math.max(n.cx-w/2,L.gut-6),W-6-w),t=0;
+      if(x<ends[0]+10){if(x>=ends[1]+10)t=1;else{t=ends[0]<=ends[1]?0:1;x=ends[t]+10}}x=Math.min(x,W-4-w);ends[t]=x+w;
+      const ty=r.y+barH+16+t*17,dim=f&&cnt===0;
+      h+=`<g class="nd" tabindex="0" role="button" aria-pressed="${isSel}" aria-label="${esc(n.ad)}: ${F(n.v)} ${UN()}" data-lv="${r.id}" data-j="${n.j}" opacity="${dim?.35:1}">`+
+        `<rect x="${n.x}" y="${r.y+barH}" width="${n.w}" height="${band}" fill="url(#fadeT)" pointer-events="none"/>`+
+        `<rect x="${n.x}" y="${r.y}" width="${Math.max(n.w,2)}" height="${barH}" rx="3" fill="${fill}"/>`+
+        (isSel?`<rect x="${n.x-3}" y="${r.y-3}" width="${Math.max(n.w,2)+6}" height="${barH+6}" rx="5" fill="none" stroke="var(--gold)" stroke-width="2"/>`:'')+
+        `<rect x="${n.cx-Math.max(n.w,14)/2}" y="${r.y-5}" width="${Math.max(n.w,14)}" height="${barH+10}" fill="transparent"/>`+`<rect x="${x-3}" y="${ty-14}" width="${w+6}" height="18" fill="transparent"/>`+
+        `<text x="${x}" y="${ty}" font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="var(--ink)">${esc(lab)}<tspan dx="6" font-family="Nunito,sans-serif" font-weight="500" font-size="12" fill="var(--mut)">${num}</tspan></text></g>`;
+    })});
+  const sv=$('#sv');sv.setAttribute('viewBox',`0 0 ${W} ${L.H}`);sv.setAttribute('height',L.H);sv.innerHTML=h;
+}
+function lvName(id){return LV.find(l=>l.id===id).ad}
+function bars(list,tot,all,wd){return list.map(([name,v,va])=>`<div class="br${wd?' w':''}"><span title="${esc(name)}">${esc(name)}</span><div class="t"><i style="width:${tot?100*v/tot:0}%"></i>${all!=null?`<u style="left:calc(${100*va/all}% - 1px)"></u>`:''}</div><em>${v}</em></div>`).join('')}
+function panel(){
+  if(!S)return;const sub=S.filter(s=>find>=0?s.n===find:match(s));const n=sub.length;let h='';
+  const keys=Object.keys(sel);
+  if(find>=0){const s=S.find(s=>s.n===find);h+=`<h3>${esc(s.a)}</h3><p class="m" style="font-size:13px;color:var(--mut);margin:6px 0">${esc(s.gel)}</p><p style="font-size:13.5px;margin:6px 0">${esc(s.ne)}</p>`+
+     (s.u&&/^https?:/.test(s.u)?`<a href="${esc(s.u)}" target="_blank" rel="noopener" style="color:var(--blue);font-size:13.5px">Kaynağa git</a>`:'')+
+     `<div class="sec"><h4>Yolu</h4>${on.map(id=>`<div class="br" style="grid-template-columns:minmax(0,8em) minmax(0,1fr)"><span style="color:var(--mut)">${esc(lvName(id))}</span><span>${esc(G[id].gr[s.g[id]].k)}</span></div>`).join('')}<div class="br" style="grid-template-columns:minmax(0,8em) minmax(0,1fr)"><span style="color:var(--mut)">Seyir puanı</span><span>${s.s} / 15</span></div></div>`+
+     `<button class="more" data-act="clr">Seçimi kaldır</button>`;$('#pn').innerHTML=h;return}
+  h+=`<h3>${keys.length?(seyMode?"Seyir'in yolu":'Seçili dallar'):'Bütün kaynaklar'}</h3>`;
+  if(keys.length)h+=`<div class="sel">${keys.map(k=>`<button data-un="${k}" aria-label="${esc(lvName(k))} seçimini kaldır">${esc(lvName(k))}: ${esc(G[k].gr[sel[k]].k)} ✕</button>`).join('')}</div>`;
+  h+=`<div class="pc">${n}<small>kaynak${keys.length?` · %${Math.round(100*n/S.length)}`:''}</small></div><div style="font-size:14px;margin-top:4px">≈ <b>${fmt(sub.reduce((x,s)=>x+s.t,0))}</b> tahmini aylık kullanıcı</div>`;
+  const ac=[0,0,0];sub.forEach(s=>ac[s.g.ALAN]++);
+  h+=`<div class="stk">${ac.map((v,j)=>v?`<i style="flex:${v};background:${col('ALAN',j)}"></i>`:'').join('')}</div><div class="leg">${ac.map((v,j)=>`<span><i style="background:${col('ALAN',j)}"></i>${G.ALAN.gr[j].k} ${v}</span>`).join('')}</div>`;
+  if(seyMode){let cur=S,parts=[];for(const id of on){if(!SEYIR[id])continue;cur=cur.filter(s=>G[id].gr[s.g[id]].ad===SEYIR[id]);parts.push(`<span>${esc(G[id].gr.find(g=>g.ad===SEYIR[id]).k)}</span><b>${cur.length}</b>`)}
+    h+=`<div class="sec"><h4>Katman katman Seyir ile aynı dalda kalanlar</h4><div class="crumb">${parts.join('<span>→</span>')}</div><p class="note">Seyir iki alanı birlikte öğreten, ücretsiz, web tabanlı, oyunla öğreten ve güçlü oyunlaştırılmış bir uygulama. Bu yolun tamamını izleyen başka kaynak ${cur.length?cur.length+' tane':'yok'}.</p></div>`}
+  if(keys.length){const last=keys[keys.length-1];const t=T[last];const gr=t.gr[sel[last]];
+    if(gr.alt.length>1){const c={};S.filter(s=>match(s)).forEach(s=>c[s.d[last]]=(c[s.d[last]]||0)+1);
+      h+=`<div class="sec"><h4>${esc(G[last].gr[sel[last]].k)}: alt dallar</h4>${bars(gr.alt.map(a=>[t.alt[a],c[a]||0]),n,null,1)}</div>`}}
+  h+=`<div class="sec"><h4>Ortak dallar (çoklu özellikler)</h4><p class="note" style="margin:0 0 6px">Çubuk: seçimdeki kaynakların payı. Altın çizgi: bütün kaynaklardaki payı.</p>`;
+  for(const [b,nm] of MULTI){const t=T[b];const c=t.gr.map(()=>0),ca=t.gr.map(()=>0);sub.forEach(s=>s.mg[b].forEach(j=>c[j]++));S.forEach(s=>s.mg[b].forEach(j=>ca[j]++));
+    h+=`<div style="margin:8px 0 2px;font-size:13px;font-weight:600">${nm}</div>`+bars(t.gr.map((g,j)=>[g.kisa,c[j],ca[j]]),n,S.length)}
+  h+='</div>';
+  const ls=[...sub].sort((a,b)=>wm==='u'?b.t-a.t||a.n-b.n:b.s-a.s||a.n-b.n);
+  h+=`<div class="sec"><h4>Kaynaklar (${wm==='u'?'tahmini kullanıcıya':'Seyir benzerliğine'} göre)</h4><ul class="src">${ls.slice(0,shown).map(s=>`<li>${s.u&&/^https?:/.test(s.u)?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.a)}</a>`:`<b>${esc(s.a)}</b>`}<span class="tag" style="box-shadow:inset 3px 0 ${col('ALAN',s.g.ALAN)}">${esc(G.ALAN.gr[s.g.ALAN].k)}</span>${s.g.INC<3?`<span class="tag">${s.g.INC+1}. öncelik</span>`:''}<div class="m">${esc(T.TUR.alt[s.d.TUR])} · ${esc(T.PLAT.alt[s.d.PLAT])} · benzerlik ${s.s}/15 · ≈ ${fmt(s.t)}/ay <button class="tag" style="border:0;cursor:pointer" data-src="${s.n}">yolu</button></div></li>`).join('')}</ul>${ls.length>shown?`<button class="more" data-act="more">Tümünü göster (${ls.length})</button>`:''}</div>`;
+  $('#pn').innerHTML=h;
+}
+function talep(){
+  const D=[['ALAN','Alan'],['TUR','Kaynak türü'],['PLAT','Ana platform'],['YON','Ana yöntem'],['OYD','Oyunlaştırma'],['SEYS','Seyir ile ilişki']];
+  const sub=S.filter(s=>dm<0||s.g.ALAN===dm),N=sub.length,U=sub.reduce((x,s)=>x+s.t,0);
+  const p=x=>{const v=100*x;return v>0&&v<.1?'%0,1 altı':v>0&&v<1?'%'+v.toFixed(1).replace('.',','):'%'+Math.round(v)};
+  $('#dem').innerHTML=D.filter(([id])=>!(dm>=0&&id==='ALAN')).map(([id,nm])=>{const c=G[id].gr.map(()=>0),u=c.slice();sub.forEach(s=>{c[s.g[id]]++;u[s.g[id]]+=s.t});
+    return `<div class="dc"><h3>${nm}</h3>${G[id].gr.map((g,j)=>c[j]?`<div class="dr"><span>${esc(g.k)}</span><div class="bb"><i style="width:${100*c[j]/N}%"></i><i style="width:${100*u[j]/U}%"></i></div><em>${p(c[j]/N)} · ${c[j]}<br>${p(u[j]/U)} · ≈ ${fmt(u[j])}</em></div>`:'').join('')}</div>`}).join('');
+}
+function maps(){
+  const B=['TUR','PLAT','YON','ARAC','QUIZ','MEK','TRK','BTK','SEV','UCR','GB','YAPI','ILK','FIK'];
+  const fld={PLAT:s=>[...new Set([s.d.PLAT,...s.d.PLATS])],YON:s=>[...new Set([s.d.YON,...s.d.YONT])]};
+  $('#maps').innerHTML=B.map(b=>{const t=T[b];const get=fld[b]||(s=>Array.isArray(s.d[b])?s.d[b]:[s.d[b]]);
+    const c=t.alt.map(()=>0);const gc=t.gr.map(()=>0);
+    S.forEach(s=>{const v=get(s);v.forEach(a=>c[a]++);new Set(v.map(a=>t.gr.findIndex(g=>g.alt.includes(a)))).forEach(j=>gc[j]++)});
+    return `<article class="card"><header><h3>${esc(t.ad.replace(' (incelenecekler için)',''))}</h3><span><b>${t.alt.length}</b> alt dal → <b>${t.gr.length}</b> üst dal</span></header><div class="tree">${t.gr.map((g,j)=>{const mx=Math.max(1,...g.alt.map(a=>c[a]));
+      return `<div class="gn"><div class="gh" title="${esc(g.ac)}">${esc(g.ad)}<em>${gc[j]} kaynak</em></div><ul class="al">${g.alt.map(a=>`<li><span>${esc(t.alt[a])}</span><b>${c[a]}</b><i style="width:${100*c[a]/mx}%"></i></li>`).join('')}</ul></div>`}).join('')}</div></article>`}).join('');
+}
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'}
+let raf=0;
+const sv=$('#sv');
+sv.addEventListener('pointermove',e=>{const nd=e.target.closest('.nd'),lk=e.target.closest('.lk');
+  if(nd){const lv=nd.dataset.lv,j=+nd.dataset.j;if(lv!=='ROOT'){const g=G[lv].gr[j];const ss=S.filter(s=>s.g[lv]===j),v=ss.length;showTip(e,`<b>${esc(g.ad)}</b><br>${v} kaynak · ≈ ${fmt(ss.reduce((x,s)=>x+s.t,0))} kullanıcı/ay · tıkla: seç`);
+    if(!hov||hov.lv!==lv||hov.g!==j){hov=find<0?{lv,g:j}:null;cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}}return}
+  if(hov){hov=null;cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+  if(lk&&L){const l=L.links[+lk.dataset.q];const a=L.rows[l.i],b=L.rows[l.i+1];const an=a.id==='ROOT'?'Bütün kaynaklar':G[a.id].gr[l.ga].k;
+    showTip(e,`${esc(an)} → ${esc(G[b.id].gr[l.gb].k)}<br><b>${F(l.v)}</b> ${UN()} · ${esc(lvName(clr))}: ${esc(G[clr].gr[l.c].k)}`)}else tip.style.opacity=0});
+sv.addEventListener('pointerleave',()=>{tip.style.opacity=0;if(hov){hov=null;draw()}});
+function pick(nd){const lv=nd.dataset.lv,j=+nd.dataset.j;if(lv==='ROOT'){sel={};}else if(sel[lv]===j)delete sel[lv];else sel[lv]=j;seyMode=false;find=-1;hov=null;shown=12;$('#ara').value='';$('#sey').setAttribute('aria-pressed','false');draw();panel()}
+sv.addEventListener('click',e=>{const nd=e.target.closest('.nd');if(nd)pick(nd)});
+sv.addEventListener('keydown',e=>{const nd=e.target.closest('.nd');if(nd&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(nd)}});
+$('#lvs').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const id=b.dataset.lv;
+  if(on.includes(id)){if(on.length<2)return;on=on.filter(x=>x!==id);delete sel[id]}else on=LV.map(l=>l.id).filter(x=>x===id||on.includes(x));
+  b.setAttribute('aria-pressed',on.includes(id));fillClr();draw();panel()});
+$('#clr').addEventListener('change',e=>{clr=e.target.value;draw()});
+$('#wmg').addEventListener('click',e=>{const b=e.target.closest('[data-wm]');if(!b)return;wm=b.dataset.wm;$('#wmg').querySelectorAll('[data-wm]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();panel()});
+$('#dmg').addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;dm=+b.dataset.dm;$('#dmg').querySelectorAll('[data-dm]').forEach(x=>x.setAttribute('aria-pressed',x===b));talep()});
+$('#sey').addEventListener('click',e=>{const p=e.currentTarget.getAttribute('aria-pressed')==='true';find=-1;$('#ara').value='';
+  if(p){sel={};seyMode=false}else{sel={};on.forEach(id=>{const v=SEYIR[id];if(v){const j=G[id].gr.findIndex(g=>g.ad===v);if(j>=0)sel[id]=j}});seyMode=true}
+  e.currentTarget.setAttribute('aria-pressed',String(!p));draw();panel()});
+$('#ara').addEventListener('change',e=>{const s=S.find(s=>s.a===e.target.value);if(s){find=s.n;sel={};seyMode=false;draw();panel()}});
+$('#pn').addEventListener('click',e=>{const u=e.target.closest('[data-un]'),a=e.target.closest('[data-act]'),sr=e.target.closest('[data-src]');
+  if(u){delete sel[u.dataset.un];seyMode=false;$('#sey').setAttribute('aria-pressed','false')}
+  else if(a&&a.dataset.act==='more')shown=1e4;
+  else if(a&&a.dataset.act==='clr'){find=-1;$('#ara').value=''}
+  else if(sr){find=+sr.dataset.src;$('#ara').value=S.find(s=>s.n===find).a}else return;draw();panel()});
+function basit(){
+  const BW=$('#bg').clientWidth;if(BW<100)return;
+  const lv=['ALAN','TUR','YON','OYD','MAU'],nm={ALAN:'Alan',TUR:'Kaynak türü',YON:'Ana yöntem',OYD:'Oyunlaştırma',MAU:'Aylık kullanıcı'};
+  const gut=110,mr=10,bh=78,gapY=92,top=10,rows=[];
+  rows.push({id:'ROOT',ad:'Kök',nodes:[{j:0,k:'Bütün kaynaklar',v:S.length,u:S.reduce((x,s)=>x+s.t,0),a:[0,1,2].map(a=>S.filter(s=>s.g.ALAN===a).length)}]});
+  lv.forEach(id=>{const n=G[id].gr.map((g,j)=>({j,k:g.k,ad:g.ad,v:0,u:0,a:[0,0,0]}));S.forEach(s=>{const o=n[s.g[id]];o.v++;o.u+=s.t;o.a[s.g.ALAN]++});rows.push({id,ad:nm[id],nodes:n.filter(x=>x.v)})});
+  const avail=BW-gut-mr;
+  rows.forEach((r,i)=>{const n=r.nodes.length,g=12,w=Math.min(170,(avail-g*(n-1))/n);const tw=n*w+g*(n-1);let x=gut+(avail-tw)/2;r.y=top+i*(bh+gapY);
+    r.nodes.forEach(o=>{o.x=x;o.w=w;o.cx=x+w/2;x+=w+g})});
+  let h='';const mx=S.length;
+  for(let i=0;i<rows.length-1;i++){const a=rows[i],b=rows[i+1],m=new Map();
+    S.forEach(s=>{const ga=a.id==='ROOT'?0:s.g[a.id],gb=s.g[b.id],c=i===0?s.g.ALAN:-1;const key=ga+'|'+gb+'|'+c;m.set(key,(m.get(key)||0)+1)});
+    [...m].sort((p,q)=>q[1]-p[1]).reverse().forEach(([key,v])=>{if(v<3&&i>0)return;const [ga,gb,c]=key.split('|').map(Number);
+      const A=a.nodes.find(o=>o.j===ga),B=b.nodes.find(o=>o.j===gb);if(!A||!B)return;
+      const x0=A.cx,y0=a.y+bh,x1=i===0?B.cx:B.cx,y1=b.y,ym=(y0+y1)/2,sw=1.2+14*Math.sqrt(v/mx);
+      const st=i===0?col('ALAN',gb):'var(--gray)';
+      h+=`<path d="M${x0},${y0}C${x0},${ym} ${x1},${ym} ${x1},${y1}" fill="none" stroke="${st}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" opacity="${i===0?.9:.55}"><title>${esc(a.id==='ROOT'?'Bütün kaynaklar':A.k)} → ${esc(B.k)}: ${v} kaynak</title></path>`})}
+  const pts=[];rows.forEach(r=>{const v=r.id==='ROOT'?null:SEYIR[r.id];const o=r.id==='ROOT'?r.nodes[0]:r.nodes.find(o=>o.ad===v);if(o)pts.push([o.cx+o.w/2-10,r.y+bh/2])});
+  if(pts.length>1){let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [p0,q0]=pts[i-1],[p1,q1]=pts[i],m=(q0+q1)/2;d+=`C${p0},${m} ${p1},${m} ${p1},${q1}`}
+    h+=`<path d="${d}" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="6 5" opacity=".95"/>`}
+  rows.forEach(r=>{h+=`<text x="${gut-14}" y="${r.y+bh/2+4}" text-anchor="end" font-size="12.5" fill="var(--mut)" font-family="Nunito,sans-serif">${esc(r.ad)}</text>`;
+    r.nodes.forEach(o=>{const lab=o.k.length*7.2>o.w-16?o.k.replace(/ (ve|\/) /,' $1\n').split('\n'):[o.k];const sey=r.id!=='ROOT'&&SEYIR[r.id]===o.ad;
+      h+=`<g class="bx"><title>${esc(o.ad||o.k)}: ${o.v} kaynak (Türk ${o.a[0]}, Batı ${o.a[1]}, iki alan ${o.a[2]})</title><rect x="${o.x}" y="${r.y}" width="${o.w}" height="${bh}" rx="10" fill="var(--bg)" stroke="${sey?'var(--gold)':'var(--line)'}" stroke-width="${sey?2:1.2}"/>`+
+        lab.map((t,q)=>`<text x="${o.x+10}" y="${r.y+18+q*14}" font-family="Nunito,sans-serif" font-weight="600" font-size="12.5" fill="var(--ink)">${esc(t)}</text>`).join('')+
+        `<text x="${o.x+o.w-10}" y="${r.y+bh-16}" text-anchor="end" font-family="Nunito,sans-serif" font-weight="600" font-size="20" fill="var(--ink)">${o.v}</text>`;
+      let x=o.x+10;const sw=o.w-20;o.a.forEach((v,k)=>{if(!v)return;const w=sw*v/o.v;h+=`<rect x="${x}" y="${r.y+bh-9}" width="${Math.max(w-1,1)}" height="4" rx="2" fill="${col('ALAN',k)}"/>`;x+=w});
+      h+=`<text x="${o.x+10}" y="${r.y+bh-16}" font-family="Nunito,sans-serif" font-size="11.5" fill="var(--mut)">≈ ${fmt(o.u)}/ay</text>`;if(sey)h+=`<text x="${o.x+o.w-10}" y="${r.y+16}" text-anchor="end" font-family="Nunito,sans-serif" font-weight="700" font-size="11" fill="var(--gold)">Seyir</text>`;h+='</g>'})});
+  const H=top+rows.length*(bh+gapY)-gapY+10;const sv=$('#bs');sv.setAttribute('viewBox',`0 0 ${BW} ${H}`);sv.setAttribute('height',H);sv.innerHTML=h;
+}
+function tab(b){const bas=b==='bas';$('#tBas').setAttribute('aria-selected',bas);$('#tAyr').setAttribute('aria-selected',!bas);$('#vBas').hidden=!bas;$('#vAyr').hidden=bas;if(bas)basit();else{W=$('#dg').clientWidth||W;draw()}}
+$('#tAyr').addEventListener('click',()=>tab('ayr'));$('#tBas').addEventListener('click',()=>tab('bas'));
+fetch('harita-veri.json').then(r=>r.json()).then(start).catch(()=>{$('#pn').textContent='Veri yüklenemedi.'});
+}
+</script>
+
+
+</body>
+</html>

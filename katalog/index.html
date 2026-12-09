@@ -163,6 +163,7 @@ footer{color:var(--quiet);font-size:14px}
 .ustSekme button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 body.okumada .ustSekme{position:sticky;top:12px}
 .sayfa[hidden]{display:none!important}
+#sHarita{max-width:1440px;margin:0 auto}#haritaCerceve{display:block;width:100%;height:85vh;border:0;background:transparent}
 .okuma{--cds-text-primary:var(--ink);--cds-text-secondary:var(--quiet);--cds-chart-axis:var(--quiet);--cds-chart-grid:var(--line);--cds-chart-categorical-1:var(--acc);
   max-width:860px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 72px;font-size:17px;line-height:1.7}
 .okuma .ubas h1{font-size:clamp(32px,4.4vw,46px);margin-bottom:8px}
@@ -228,7 +229,7 @@ body.okumada .ustSekme{position:sticky;top:12px}
 </head>
 <body>
 <div class="tema" role="group" aria-label="Tema"><button type="button" data-t="light" aria-pressed="false">☀ Açık</button><button type="button" data-t="dark" aria-pressed="false">☾ Koyu</button></div>
-<nav class="ustSekme" aria-label="Sayfalar"><button type="button" data-sayfa="katalog" aria-pressed="true">Katalog</button><button type="button" data-sayfa="rehber" aria-pressed="false">Anlatımlı rehber</button><button type="button" data-sayfa="zeka" aria-pressed="false">Zekâ ve müzik eğitimi</button></nav>
+<nav class="ustSekme" aria-label="Sayfalar"><button type="button" data-sayfa="katalog" aria-pressed="true">Katalog</button><button type="button" data-sayfa="harita" aria-pressed="false">Kaynak dal haritası</button><button type="button" data-sayfa="zeka" aria-pressed="false">Zekâ ve müzik eğitimi</button></nav>
 <div class="sayfa" data-sayfa="katalog" id="sKatalog">
 <header class="band"><div class="wrap">
   <h1>Seyir'in soru tipleri ve rakiplerin öğretim modelleri</h1>
@@ -287,258 +288,7 @@ body.okumada .ustSekme{position:sticky;top:12px}
 
 </div>
 <!--OKUMA-->
-<div class="sayfa okuma" data-sayfa="rehber" id="sRehber" hidden><header class="ubas"><h1>Zekâ türleri ve müzik eğitim yöntemleri</h1><p class="lead">Anlatımlı rehber: önce zekâ türleri ve her birinin nasıl çalıştığı, sonra müzik eğitim yöntemlerinin adım adım ilerleyişi.</p>
-<nav class="scroll"><a href="#r-kuramlar">Kuramlar</a><a href="#r-sekiz">Sekiz zekâ</a><a href="#r-birlikte">Birlikte çalışma</a><a href="#r-harita">Yöntem haritası</a><a href="#r-kodaly">Kodály</a><a href="#r-orff">Orff</a><a href="#r-dalcroze">Dalcroze</a><a href="#r-suzuki">Suzuki</a><a href="#r-gordon">Gordon</a><a href="#r-mesk">Meşk</a><a href="#r-yanyana">Yan yana</a></nav></header>
-<div class="ogovde">
-<h2 id="r-kuramlar">Zekâ nedir, kuramlar nerede ayrılır</h2>
-<p>Zekâ, yeni bir sorunu anlama, ondan öğrenme ve çözme gücüdür. Kuramlar tek bir soruda ayrılır: bu güç tek bir şey mi, yoksa birbirinden bağımsız birkaç parça mı?</p>
-<ul>
-<li><b>Tek güç görüşü (Spearman, 1904):</b> Matematikte iyi olan çoğu zaman kelime testinde de iyidir. Spearman bu ortak çekirdeğe <b>g</b> (genel zekâ) dedi. Bir bilgisayarın işlemcisi gibi düşün: hangi program açılırsa açılsın hızı hepsini etkiler.</li>
-<li><b>Katmanlı görüş (CHC, 1990'lar):</b> g en üstte durur, altında on kadar geniş yetenek vardır. Örneğin akıl yürütme (Gf), bilgi birikimi (Gc), görsel işleme (Gv) ve işitsel işleme (Ga). Perde ve ritim ayırt etmek Ga'nın içindedir. Bugün zekâ testlerinin çoğu bu modele göre kurulur.</li>
-<li><b>Çoklu zekâ görüşü (Gardner, 1983):</b> Zekâ tek değil, birbirinden görece bağımsız birkaç ayrı yetenektir. Bir kişi müzikte çok güçlü, matematikte orta olabilir. Eğitimde en çok bilinen kuram budur.</li>
-<li><b>İşlev görüşleri:</b> Sternberg zekâyı ne için kullandığımıza göre üçe ayırır: analitik (çözümlemek), yaratıcı (yeni bir şey üretmek), pratik (gündelik hayatta uygulamak). Goleman'ın duygusal zekâsı duyguyu tanıma ve yönetme gücüdür.</li>
-</ul>
-<p>Kısa değerlendirme: psikolojide en sağlam desteklenen model g ve CHC'dir. Gardner'ın kuramı ölçmede zayıf ama "bir derste hangi beceriler çalışıyor?" diye bakmak için çok kullanışlıdır. Bu rehber ikinci amaçla Gardner'ı ayrıntılı anlatıyor.</p>
-<figure class="cam"><svg viewBox="0 0 760 432" role="img" aria-label="Zekâ kuramları tek bir soruda üç yola ayrılır" font-size="13"><defs><marker id="r-km-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--cds-chart-axis)"></path></marker></defs><text x="24" y="28" font-size="15" font-weight="600" fill="var(--cds-text-primary)">Zekâ kuramları tek bir soruda üç yola ayrılır</text><g fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"><path d="M380 92V110H140V128" marker-end="url(#r-km-arrow)"></path><path d="M380 92V128" marker-end="url(#r-km-arrow)"></path><path d="M380 110H620V128" marker-end="url(#r-km-arrow)"></path><path d="M140 184V216" marker-end="url(#r-km-arrow)"></path><path d="M380 184V216" marker-end="url(#r-km-arrow)"></path><path d="M620 184V216" marker-end="url(#r-km-arrow)"></path><path d="M140 288V312" marker-end="url(#r-km-arrow)"></path><path d="M620 272V296" marker-end="url(#r-km-arrow)"></path></g><g><rect x="200" y="48" width="360" height="44" rx="8" fill="none" fill-opacity="1" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="380" y="75" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">Zekâ tek bir güç mü, birçok parça mı?</text></g><g><rect x="30" y="128" width="220" height="56" rx="8" fill="none" fill-opacity="1" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="140" y="152" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">Tek genel güç</text><text x="140" y="170" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">Ortak bir çekirdek var</text></g><g><rect x="270" y="128" width="220" height="56" rx="8" fill="none" fill-opacity="1" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="380" y="152" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">Birçok ayrı zekâ</text><text x="380" y="170" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">Yetenekler görece bağımsız</text></g><g><rect x="510" y="128" width="220" height="56" rx="8" fill="none" fill-opacity="1" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="620" y="152" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">Kullanım amacına göre</text><text x="620" y="170" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">Zekâ ne işe yarıyor?</text></g><g><rect x="30" y="216" width="220" height="72" rx="8" fill="none" fill-opacity="1" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="140" y="240" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">Spearman: g (1904)</text><text x="140" y="258" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">Bir testte iyi olan, ötekinde</text><text x="140" y="274" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">de çoğu zaman iyidir</text></g><g><rect x="30" y="312" width="220" height="72" rx="8" fill="none" fill-opacity="1" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="140" y="336" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">CHC modeli (1993)</text><text x="140" y="354" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">g altında ~10 geniş yetenek;</text><text x="140" y="370" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">işitsel işleme (Ga) dahil</text></g><g><rect x="270" y="216" width="220" height="104" rx="8" fill="var(--cds-chart-categorical-1)" fill-opacity="0.12" stroke="var(--cds-chart-categorical-1)" stroke-width="2"></rect><text x="380" y="240" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">Gardner (1983)</text><text x="380" y="258" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Sözel · Mantıksal</text><text x="380" y="274" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Uzamsal · Müziksel</text><text x="380" y="290" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Bedensel · Kişilerarası</text><text x="380" y="306" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">İçsel · Doğacı</text></g><g><rect x="510" y="216" width="220" height="56" rx="8" fill="none" fill-opacity="1" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="620" y="240" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">Sternberg (1985)</text><text x="620" y="258" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">Analitik · Yaratıcı · Pratik</text></g><g><rect x="510" y="296" width="220" height="72" rx="8" fill="none" fill-opacity="1" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="620" y="320" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">Goleman (1995)</text><text x="620" y="338" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">Duygusal zekâ: duyguyu</text><text x="620" y="354" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">tanıma ve yönetme</text></g><text x="24" y="414" font-size="11.5" fill="var(--cds-text-secondary)">Psikolojide en güçlü destek g ve CHC modelinde; eğitimde en yaygın olan Gardner.</text></svg></figure>
-<p>Rehberin devamı ortadaki dalı, Gardner'ın sekiz zekâsını açıyor.</p>
-
-<h2 id="r-sekiz">Gardner'ın sekiz zekâsı</h2>
-<p>Gardner bir yeteneği "zekâ" saymak için ölçütler koydu. Beyin hasarında tek başına kaybolabilmeli. Bazı insanlarda tek başına parlayabilmeli (dahi çocuklar, savant'lar). Kendi sembol sistemi olmalı (dil, nota, harita). Sekiz alan bu ölçütlerden geçti. 1983'te yedi alan vardı; doğacı zekâ 1990'larda eklendi.</p>
-<p>Her alanı dört soruyla anlatıyorum: neyi işler, nasıl çalışır, gündelik hayatta nasıl görünür, müzikte nasıl görünür.</p>
-<figure class="cam"><svg viewBox="0 0 760 412" role="img" aria-label="Her zekâ başka bir malzemeyi işler" font-size="13"><text x="24" y="28" font-size="15" font-weight="600" fill="var(--cds-text-primary)">Her zekâ başka bir malzemeyi işler; müzikte hepsinin karşılığı var</text><g><rect x="24" y="52" width="344" height="72" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="40" y="76" font-weight="600" fill="var(--cds-text-primary)">1. Sözel-dilsel</text><text x="40" y="94" font-size="11.5" fill="var(--cds-text-secondary)">İşler: kelime, tanım, anlatım</text><text x="40" y="110" font-size="11.5" fill="var(--cds-text-primary)">Müzikte: makamı tanımıyla öğrenmek, güfte yazmak</text></g><g><rect x="392" y="52" width="344" height="72" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="408" y="76" font-weight="600" fill="var(--cds-text-primary)">2. Mantıksal-matematiksel</text><text x="408" y="94" font-size="11.5" fill="var(--cds-text-secondary)">İşler: sayı, örüntü, kural</text><text x="408" y="110" font-size="11.5" fill="var(--cds-text-primary)">Müzikte: dörtlüde 5+12+5 komayı hesaplamak</text></g><g><rect x="24" y="140" width="344" height="72" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="40" y="164" font-weight="600" fill="var(--cds-text-primary)">3. Görsel-uzamsal</text><text x="40" y="182" font-size="11.5" fill="var(--cds-text-secondary)">İşler: biçim, konum, yön</text><text x="40" y="198" font-size="11.5" fill="var(--cds-text-primary)">Müzikte: portede ezginin yönünü görmek</text></g><g><rect x="392" y="140" width="344" height="72" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="408" y="164" font-weight="600" fill="var(--cds-text-primary)">4. Müziksel</text><text x="408" y="182" font-size="11.5" fill="var(--cds-text-secondary)">İşler: perde, ritim, tını</text><text x="408" y="198" font-size="11.5" fill="var(--cds-text-primary)">Müzikte: Hicaz ile Uzzal'ı kulaktan ayırmak</text></g><g><rect x="24" y="228" width="344" height="72" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="40" y="252" font-weight="600" fill="var(--cds-text-primary)">5. Bedensel-kinestetik</text><text x="40" y="270" font-size="11.5" fill="var(--cds-text-secondary)">İşler: hareket, dokunma, kas belleği</text><text x="40" y="286" font-size="11.5" fill="var(--cds-text-primary)">Müzikte: usulü dizine vurarak öğrenmek</text></g><g><rect x="392" y="228" width="344" height="72" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="408" y="252" font-weight="600" fill="var(--cds-text-primary)">6. Kişilerarası</text><text x="408" y="270" font-size="11.5" fill="var(--cds-text-secondary)">İşler: başkasının niyeti ve duygusu</text><text x="408" y="286" font-size="11.5" fill="var(--cds-text-primary)">Müzikte: fasıl heyetinde birbirini dinlemek</text></g><g><rect x="24" y="316" width="344" height="72" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="40" y="340" font-weight="600" fill="var(--cds-text-primary)">7. İçsel</text><text x="40" y="358" font-size="11.5" fill="var(--cds-text-secondary)">İşler: kendi gücü, hatası, amacı</text><text x="40" y="374" font-size="11.5" fill="var(--cds-text-primary)">Müzikte: kendi kaydında pes kalan perdeyi bulmak</text></g><g><rect x="392" y="316" width="344" height="72" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="408" y="340" font-weight="600" fill="var(--cds-text-primary)">8. Doğacı</text><text x="408" y="358" font-size="11.5" fill="var(--cds-text-secondary)">İşler: benzerlik, fark, sınıflama</text><text x="408" y="374" font-size="11.5" fill="var(--cds-text-primary)">Müzikte: makamları ailelere ayırmak</text></g></svg></figure>
-<h3>1. Sözel-dilsel zekâ</h3><ul>
-<li><b>Neyi işler:</b> kelimeler, anlamlar, söz dizimi, sesin ritmi.</li>
-<li><b>Nasıl çalışır:</b> Bilgiyi kelimeye çevirip saklar. Bir şeyi adıyla, tanımıyla, hikayesiyle hatırlar. Sol beyindeki dil bölgeleri (Broca ve Wernicke) zarar görünce bu yetenek tek başına kaybolabilir; Gardner'ın en güçlü dayanağı bu.</li>
-<li><b>Gündelik örnek:</b> Bir yolu "marketi geç, ikinci sokaktan sağa" diye tarif etmek. Bir tartışmada doğru kelimeyi bulmak.</li>
-<li><b>Müzikte örnek:</b> Bir makamı tanımıyla öğrenmek: "Hicaz, dugah perdesinde Hicaz dörtlüsü ve neva perdesinde Rast beşlisiyle kurulur." Koma adlarını ezberlemek, güfte yazmak.</li>
-<li><b>Kimde belirgin:</b> yazarlar, avukatlar, söz yazarları.</li></ul>
-<h3>2. Mantıksal-matematiksel zekâ</h3><ul>
-<li><b>Neyi işler:</b> sayılar, örüntüler, neden-sonuç, kurallar.</li>
-<li><b>Nasıl çalışır:</b> Parçalardan bir kural çıkarır, sonra kuralı yeni durumda dener. "Bu hep böyle oluyorsa, demek ki..." diye düşünür. Ezberden çok sistemi kavramaya dayanır.</li>
-<li><b>Gündelik örnek:</b> Bir bulmacayı çözmek, bir faturadaki hatayı bulmak, bir aracın neden çalışmadığını adım adım daraltmak.</li>
-<li><b>Müzikte örnek:</b> Dörtlünün aralıklarını toplayıp 22 koma ettiğini görmek. Bir makamı başka perdeye göçürürken hangi perdelerin değişeceğini hesaplamak. Batı'da beşlilik çemberini kurmak.</li>
-<li><b>Kimde belirgin:</b> mühendisler, bilim insanları, besteciler (özellikle form ve armoni düşünenler).</li></ul>
-<h3>3. Görsel-uzamsal zekâ</h3><ul>
-<li><b>Neyi işler:</b> biçim, konum, uzaklık, yön.</li>
-<li><b>Nasıl çalışır:</b> Zihninde resim kurar ve o resmi çevirebilir, büyütebilir, taşıyabilir. Bilgiyi "nerede duruyordu" diye hatırlar. Sağ beyin hasarında yolunu bulamama bu zekânın ayrı olduğunu gösterir.</li>
-<li><b>Gündelik örnek:</b> Bir dolabı odaya sığdırıp sığdıramayacağını gözüyle kestirmek. Haritasız bir şehirde yol bulmak.</li>
-<li><b>Müzikte örnek:</b> Porteye bakıp ezginin yükseldiğini ya da alçaldığını hemen görmek. Ud sapında bir perdenin yerini gözünü kapatıp canlandırmak.</li>
-<li><b>Kimde belirgin:</b> mimarlar, ressamlar, pilotlar, satranç oyuncuları.</li></ul>
-<h3>4. Müziksel zekâ</h3><ul>
-<li><b>Neyi işler:</b> perde, ritim, tını, ezgi.</li>
-<li><b>Nasıl çalışır:</b> Sesi örüntü olarak duyar: iki sesin arasındaki farkı, bir ritmin tekrarını, bir ezginin nereye gideceğini sezer. Ses yokken de müziği içten duyabilir; Gordon buna "audiation" der. Konuşabildiği halde müziği tanıyamayan amuzi hastaları bu zekânın dilden ayrı olduğunu gösterir.</li>
-<li><b>Gündelik örnek:</b> Telefonun zil sesini kalabalıkta ayırt etmek. Bir şarkıyı bir kez duyup mırıldanabilmek.</li>
-<li><b>Müzikte örnek:</b> Hicaz ile Uzzal'ı kulağa göre ayırmak. Bir ezgiyi dinleyip notaya dökmek. Segah perdesinin bir koma pes çalındığını fark etmek.</li>
-<li><b>Kimde belirgin:</b> icracılar, besteciler, ses mühendisleri.</li></ul>
-<h3>5. Bedensel-kinestetik zekâ</h3><ul>
-<li><b>Neyi işler:</b> hareket, denge, dokunma, el becerisi.</li>
-<li><b>Nasıl çalışır:</b> Bilgiyi kas belleğinde saklar. Önce yaparak öğrenir, sonra ne yaptığını anlar. Bir hareket tekrarlandıkça bilinç gerektirmeden yapılır hale gelir.</li>
-<li><b>Gündelik örnek:</b> Bisiklet sürmek, klavyeye bakmadan yazmak, bir yemeği ölçmeden yapmak.</li>
-<li><b>Müzikte örnek:</b> Usulü dizine vurarak öğrenmek (meşk). Ud'da Hicaz dörtlüsünün parmak düzenini, perdeleri düşünmeden çalmak. Dalcroze'da ritmi yürüyerek yaşamak.</li>
-<li><b>Kimde belirgin:</b> dansçılar, sporcular, cerrahlar, çalgıcılar.</li></ul>
-<h3>6. Kişilerarası zekâ</h3><ul>
-<li><b>Neyi işler:</b> başkalarının niyeti, duygusu, ruh hali.</li>
-<li><b>Nasıl çalışır:</b> Karşısındakinin söylemediğini sezer ve davranışını ona göre ayarlar. Birlikte çalışırken, öğreterek ve tartışarak öğrenir.</li>
-<li><b>Gündelik örnek:</b> Bir arkadaşının kötü gün geçirdiğini sesinden anlamak. Bir grubu ortak karara götürmek.</li>
-<li><b>Müzikte örnek:</b> Fasıl heyetinde hanende nefes alırken sazların beklemesi. Meşkte hocanın talebenin zorlandığı yeri fark edip tekrar ettirmesi. Koroda diğerlerine göre ses ayarlamak.</li>
-<li><b>Kimde belirgin:</b> öğretmenler, şefler, terapistler, yöneticiler.</li></ul>
-<h3>7. İçsel (öze dönük) zekâ</h3><ul>
-<li><b>Neyi işler:</b> kişinin kendi duygusu, gücü, zayıflığı, amacı.</li>
-<li><b>Nasıl çalışır:</b> Kendini dışarıdan izler: "Bunu neden yanlış yaptım, nerede zorlanıyorum?" diye sorar ve çalışmasını ona göre düzenler. Eğitim biliminde buna üst biliş (biliyorum ki biliyorum) denir.</li>
-<li><b>Gündelik örnek:</b> Sabah mı akşam mı daha iyi çalıştığını bilip planını ona göre kurmak.</li>
-<li><b>Müzikte örnek:</b> Kendi kaydını dinleyip hangi perdede hep pes kaldığını fark etmek. "Hicaz kulağıma yerleşti, başka dörtlüye geçince zorlanıyorum" diye kendi zaafını görmek.</li>
-<li><b>Kimde belirgin:</b> iyi öğrenciler, yazarlar, danışmanlar.</li></ul>
-<h3>8. Doğacı zekâ</h3><ul>
-<li><b>Neyi işler:</b> canlıların ve nesnelerin benzerlik ve farkı.</li>
-<li><b>Nasıl çalışır:</b> Ayırt edici özelliği bulup sınıflandırır: "Bu şu aileden, çünkü...". Asıl alanı doğa olsa da her türlü sınıflama işinde çalışır.</li>
-<li><b>Gündelik örnek:</b> Kuşları sesinden, mantarları şeklinden ayırmak. Arabaları markasına göre tanımak.</li>
-<li><b>Müzikte örnek:</b> Makamları ailelere ayırmak (Hicaz ailesi, Rast ailesi). Çalgıları tınısından tanımak. Bir eserin hangi döneme ait olduğunu üslubundan kestirmek.</li>
-<li><b>Kimde belirgin:</b> biyologlar, çiftçiler, koleksiyoncular, müzikologlar.</li></ul>
-
-<h2 id="r-birlikte">Zekâlar birlikte çalışır</h2>
-<p>Gerçek bir görev tek bir zekâyla yapılmaz; zekâlar bir orkestra gibi sırayla söz alır. Bir Hicaz şarkıyı dinleyip notaya almak buna iyi bir örnek:</p>
-<ol>
-<li><b>Dinlemek, ezgiyi aklında tutmak:</b> müziksel zekâ.</li>
-<li><b>Usulü bulmak için dizine vurmak:</b> bedensel zekâ.</li>
-<li><b>Sesleri porteye yerleştirmek:</b> görsel-uzamsal zekâ.</li>
-<li><b>"Bu dörtlü 5+12+5 koma, demek ki Hicaz" diye kontrol etmek:</b> mantıksal zekâ.</li>
-<li><b>Makamı ve usulü adıyla yazmak:</b> sözel zekâ.</li>
-<li><b>"Segah'ı yine yanlış duydum" diye kendi hatasını fark etmek:</b> içsel zekâ.</li></ol>
-<h3>Zekâ türü, öğrenme stili değildir</h3>
-<p>En yaygın yanılgı şu: "Ben görsel zekâlıyım, o yüzden bana her şey resimle öğretilmeli." Araştırmalar bunu desteklemiyor.</p>
-<ul>
-<li><b>Bilgi kendi biçimiyle öğretilir:</b> Bir ezgi kulağa, bir harita göze, bir dans bedene öğretilir. Kişinin tercihi ne olursa olsun Hicaz'ın sesi ancak dinleyerek öğrenilir.</li>
-<li><b>Herkese birden çok yol daha iyi:</b> Aynı konuyu hem duyup hem görüp hem yapmak herkes için daha kalıcıdır.</li>
-<li><b>Gardner'ın kendisi de</b> zekâların öğrenme stili gibi kullanılmasına karşı çıkıyor. 143 çalışmayı toplayan 2025 tarihli bir özet, stile göre öğretimin etkisini sıfıra yakın buldu (d = 0,04).</li></ul>
-<p>Kısaca: zekâ türleri kişiyi etiketlemek için değil, bir dersin hangi kapıları açık bıraktığını görmek için işe yarar.</p>
-
-<h2 id="r-harita">Müzik eğitim yöntemleri: genel harita</h2>
-<p>Müzik eğitim yöntemlerinin neredeyse hepsi aynı sırayı savunur: önce ses ve deneyim, sonra işaret ve kural. Takım takım ayrıldıkları yer üç sorudur.</p>
-<ul>
-<li><b>Neyle başlıyor?</b> Şarkıyla (Kodály), hareketle (Dalcroze), çalgı ve tekerlemeyle (Orff), kayıt dinlemekle (Suzuki), içten duymakla (Gordon), hocayı dinlemekle (meşk).</li>
-<li><b>Beden ne kadar işin içinde?</b> Dalcroze ve Orff'ta merkezde, Kodály ve meşkte destekçi, Gordon'da az.</li>
-<li><b>Grup mu, birey mi?</b> Kodály, Orff, Dalcroze sınıf için; Suzuki birebir çalgı dersi artı grup dersi; meşk hoca ile talebe arasında.</li></ul>
-<p>Bir de amaç farkı var. Kodály, Orff, Dalcroze ve Gordon <b>genel müzik eğitimi</b> için, yani herkese müzik okur-yazarlığı kazandırmak için. Suzuki ve meşk ise <b>çalgı ya da repertuvar</b> öğretmek için.</p>
-<figure class="cam"><svg viewBox="0 0 760 444" role="img" aria-label="Yöntem haritası" font-size="13"><text x="24" y="28" font-size="15" font-weight="600" fill="var(--cds-text-primary)">Yöntemlerin çoğu grupta ve bedenle çalışır; Seyir karşı köşede</text><rect x="100" y="56" width="620" height="348" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><line x1="410" y1="56" x2="410" y2="404" stroke="var(--cds-chart-grid)"></line><line x1="100" y1="230" x2="720" y2="230" stroke="var(--cds-chart-grid)"></line><text x="112" y="78" font-size="11.5" fill="var(--cds-text-secondary)">Birebir, bedenle</text><text x="708" y="78" text-anchor="end" font-size="11.5" fill="var(--cds-text-secondary)">Grupta, bedenle</text><text x="112" y="394" font-size="11.5" fill="var(--cds-text-secondary)">Birebir, kulak ve zihinle</text><text x="708" y="394" text-anchor="end" font-size="11.5" fill="var(--cds-text-secondary)">Grupta, kulak ve zihinle</text><text x="92" y="72" text-anchor="end" font-size="11.5" fill="var(--cds-text-secondary)">çok</text><text x="92" y="402" text-anchor="end" font-size="11.5" fill="var(--cds-text-secondary)">az</text><text x="0" y="0" transform="translate(64 230) rotate(-90)" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Beden ne kadar işin içinde?</text><text x="100" y="426" font-size="11.5" fill="var(--cds-text-secondary)">Birebir</text><text x="410" y="426" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Kiminle öğreniliyor?</text><text x="720" y="426" text-anchor="end" font-size="11.5" fill="var(--cds-text-secondary)">Grup</text><g><circle cx="150" cy="140" r="5" fill="var(--cds-chart-axis)"></circle><text x="160" y="144" font-weight="600" fill="var(--cds-text-primary)">Meşk</text><text x="160" y="160" font-size="11.5" fill="var(--cds-text-secondary)">hocayı dinleyerek</text></g><g><circle cx="250" cy="190" r="5" fill="var(--cds-chart-axis)"></circle><text x="260" y="194" font-weight="600" fill="var(--cds-text-primary)">Suzuki</text><text x="260" y="210" font-size="11.5" fill="var(--cds-text-secondary)">kayıt dinleyerek</text></g><g><circle cx="440" cy="150" r="5" fill="var(--cds-chart-axis)"></circle><text x="450" y="154" font-weight="600" fill="var(--cds-text-primary)">Orff</text><text x="450" y="170" font-size="11.5" fill="var(--cds-text-secondary)">tekerleme ve çalgıyla</text></g><g><circle cx="560" cy="100" r="5" fill="var(--cds-chart-axis)"></circle><text x="570" y="104" font-weight="600" fill="var(--cds-text-primary)">Dalcroze</text><text x="570" y="120" font-size="11.5" fill="var(--cds-text-secondary)">hareketle başlar</text></g><g><circle cx="560" cy="196" r="5" fill="var(--cds-chart-axis)"></circle><text x="570" y="200" font-weight="600" fill="var(--cds-text-primary)">Kodály</text><text x="570" y="216" font-size="11.5" fill="var(--cds-text-secondary)">şarkıyla başlar</text></g><g><circle cx="300" cy="300" r="5" fill="var(--cds-chart-axis)"></circle><text x="310" y="304" font-weight="600" fill="var(--cds-text-primary)">Gordon</text><text x="310" y="320" font-size="11.5" fill="var(--cds-text-secondary)">içten duyarak</text></g><g><circle cx="520" cy="286" r="5" fill="var(--cds-chart-axis)"></circle><text x="530" y="290" font-weight="600" fill="var(--cds-text-primary)">Willems</text><text x="530" y="306" font-size="11.5" fill="var(--cds-text-secondary)">çanlarla dinleyerek</text></g><g><circle cx="540" cy="346" r="5" fill="var(--cds-chart-axis)"></circle><text x="550" y="350" font-weight="600" fill="var(--cds-text-primary)">Kapsamlı Müzisyenlik</text><text x="550" y="366" font-size="11.5" fill="var(--cds-text-secondary)">besteleyerek</text></g><g><circle cx="140" cy="340" r="7" fill="var(--cds-chart-categorical-1)" fill-opacity="0.25" stroke="var(--cds-chart-categorical-1)" stroke-width="2"></circle><text x="152" y="344" font-weight="600" fill="var(--cds-text-primary)">Seyir (bugün)</text><text x="152" y="360" font-size="11.5" fill="var(--cds-text-secondary)">işaret ve kuramla</text></g></svg></figure>
-<p class="note">Noktaların yeri kesin bir ölçüm değil, yöntemlerin tanımına dayanan bir yerleştirme. Her noktanın altında yöntemin neyle başladığı yazıyor.</p>
-
-<h2 id="r-kodaly">Kodály: şarkı söyleyerek okur-yazar olmak</h2>
-<p>Zoltán Kodály (Macaristan, 1940'lar) "müzik herkesindir" dedi ve hedefi her çocuğun notayı bir kitap gibi okuyabilmesi oldu. Araç sesin kendisi: şarkı söylemek. Öğretim çocuğun kendi kültürünün halk şarkılarıyla başlar.</p>
-<p><b>Araçları:</b></p><ul>
-<li><b>Hareketli do:</b> Do her tonda başka bir sese kayar; öğrenci perdeyi değil, sesler arasındaki ilişkiyi öğrenir.</li>
-<li><b>El işaretleri:</b> Her heceye bir el biçimi. So için avuç içi düz, do için yumruk. Yükseklik elin yüksekliğiyle de görünür.</li>
-<li><b>Ritim heceleri:</b> Dörtlük = "ta", iki sekizlik = "ti-ti", ikilik = "ta-a".</li></ul>
-<h3>Adım adım ilerleyiş</h3>
-<p>Her yeni bilgi dört aşamadan geçer:</p><ol>
-<li><b>Hazırla:</b> Çocuk yeni sesi ya da ritmi içeren şarkıları haftalarca adını bilmeden söyler.</li>
-<li><b>Bilince çıkar:</b> Öğretmen sorar: "Bu iki ses aynı mı?" Sonra adını ve el işaretini verir.</li>
-<li><b>Pekiştir:</b> Aynı ses ve ritim okunur, yazılır, dikte edilir, doğaçlanır.</li>
-<li><b>Değerlendir:</b> Çocuk yeni bir şarkıda bu öğeyi kendi başına bulur.</li></ol>
-<p>Ezgi dalı ve ritim dalı bu dört aşamayı yan yana izler:</p>
-<div class="scroll"><table><thead><tr><th>Basamak</th><th>Ezgi dalı</th><th>Ritim dalı</th></tr></thead><tbody>
-<tr><td>1</td><td>so–mi (çocuk şarkılarındaki iki ses)</td><td>ta, ti-ti</td></tr>
-<tr><td>2</td><td>la eklenir (so–mi–la)</td><td>sus (ses yok)</td></tr>
-<tr><td>3</td><td>do eklenir</td><td>ta-a (ikilik)</td></tr>
-<tr><td>4</td><td>re eklenir: beş sesli pentatonik</td><td>onaltılık, noktalı ritimler</td></tr>
-<tr><td>5</td><td>fa ve si: tam diyatonik dizi</td><td>3/4, 6/8 ölçüleri</td></tr>
-<tr><td>6</td><td>Minör, modlar, değişim</td><td>Senkop, karışık ölçüler</td></tr></tbody></table></div>
-<h3>Örnek ders: "mi" sesiyle tanışma</h3><ol>
-<li>Sınıf iki notalı bir çocuk şarkısını söyler (hazırla).</li>
-<li>Öğretmen şarkıyı yavaşça söyler, çocuklar yüksek ses gelince elini kaldırır. "Yüksek sese so, alçak sese mi diyelim" (bilince çıkar).</li>
-<li>Şarkı el işaretleriyle söylenir, sonra iki çizgili porteye yazılır (pekiştir).</li>
-<li>Öğretmen yeni bir ezgi çalar; çocuklar so–mi'yi içinde bulur (değerlendir).</li></ol>
-<p><b>Türk müziğine uyarlarken:</b> Hareketli do ve el işaretleri 12 eşit sese göre kurulu, koma aralıklarını göstermez. İlke (önce şarkı, sonra ad ve işaret) doğrudan taşınabilir. Ritim heceleri yerine düm-tek usul heceleri zaten aynı işi görür.</p>
-
-<h2 id="r-orff">Orff Schulwerk: önce yap, sonra anla</h2>
-<p>Carl Orff ve Gunild Keetman (Almanya, 1920–50'ler) müziği söz, hareket ve çalgının birleşimi olarak gördü. Çocuk müziği oynarken keşfeder, öğretmen yol gösterir. Yazılı bir müfredat değil, bir yaklaşımdır.</p>
-<p><b>Araçları:</b></p><ul>
-<li><b>Beden perküsyonu:</b> şıklatma, el çırpma, dize vurma, ayak vurma. Dört ses düzeyi gibi kullanılır.</li>
-<li><b>Orff çalgıları:</b> ksilofon, metalofon, glockenspiel. Çubukları çıkarılabilir; çocuğa yalnız beş sesli pentatonik dizi bırakılır, böylece ne çalarsa çalsın kulağa hoş gelir.</li>
-<li><b>Ostinato ve bordun:</b> Sürekli tekrar eden kısa bir kalıp ve iki sesli sabit bir eşlik. Herkes başarılı bir tabana basar.</li></ul>
-<h3>Adım adım ilerleyiş</h3>
-<p>Orff'ta hem araç hem öğrencinin rolü aşama aşama büyür.</p>
-<p><b>Araç dalı (kolaydan zora):</b></p><ol>
-<li>Söz: tekerleme, isim, saymaca. Ritim kelimenin içinde.</li>
-<li>Beden: aynı ritmi el ve ayakla çalmak.</li>
-<li>Vurmalı çalgı: ritmi davul ya da tef ile çalmak.</li>
-<li>Ezgili çalgı: ksilofonda bordun ve pentatonik ezgi.</li>
-<li>Form: rondo (A-B-A-C-A) gibi parçalarla küçük bir eser kurmak.</li></ol>
-<p><b>Öğrencinin rolü dalı:</b></p><ol>
-<li><b>Taklit:</b> Öğretmenin yaptığını yankı gibi tekrar et.</li>
-<li><b>Keşif:</b> "Bu çalgıyla yağmur sesi nasıl yapılır?"</li>
-<li><b>Doğaçlama:</b> Kalıbın içinde kendi küçük cevabını üret.</li>
-<li><b>Yaratma:</b> Kendi ritmini ya da ezgisini kur, yaz, grupla çal.</li></ol>
-<h3>Örnek ders: isimlerle ritim</h3><ol>
-<li>Her çocuk adını söyler; "Bu-rak" iki eşit hece, "Meh-met A-li" dört hece (söz).</li>
-<li>Herkes adını el çırparak söyler (beden).</li>
-<li>Sınıf bir ostinato tutar (dize-dize-el-el), çocuklar sırayla adlarını üstüne çalar (doğaçlama).</li>
-<li>İsimler ksilofona taşınır: her hece bir pentatonik ses. Küçük bir "isim rondosu" çıkar (yaratma).</li></ol>
-<p><b>Zekâ açısından:</b> Orff bedensel, kişilerarası ve müziksel zekâyı birlikte çalıştırır. Okuma-yazma Kodály'deki kadar sistemli değildir; bu yüzden okullar çoğu zaman ikisini birlikte kullanır.</p>
-
-<h2 id="r-dalcroze">Dalcroze: beden ilk çalgıdır</h2>
-<p>Émile Jaques-Dalcroze Cenevre Konservatuvarı'nda armoni hocasıyken (1900'ler) öğrencilerinin notayı doğru çaldığını ama müziği hissetmediğini gördü. Çözümü ritmi önce bedenle yaşatmak oldu. Yöntem bugün de konservatuvarlarda kullanılır; yalnız çocuk yöntemi değildir.</p>
-<h3>Üç dalı</h3>
-<p>Dalcroze üç dalın birlikte çalıştırılmasını ister:</p><ul>
-<li><b>Euritmi (ritmik hareket):</b> Müzik çalarken yürümek, koşmak, durmak, kolları sallamak. Dörtlük nota yürüyüş, sekizlik koşu, ikilik uzun adımdır. Tempo hızlanınca adım da hızlanır.</li>
-<li><b>Solfej:</b> Sabit do ile ses ve aralık eğitimi. Kulak ve ses birlikte çalışır; hareketle bağlanır (yükselen ezgide kollar kalkar).</li>
-<li><b>Doğaçlama:</b> Önce hareketle, sonra sesle, sonra piyanoda. Öğretmen de piyanoda sürekli doğaçlayarak sınıfı yönlendirir.</li></ul>
-<h3>Adım adım ilerleyiş</h3><ol>
-<li><b>Dinle ve hareket et:</b> Müzik çalar, öğrenci adımını müziğe uydurur.</li>
-<li><b>Tepki ver:</b> Öğretmen "hop" der ya da müziği değiştirir; öğrenci anında yön ya da hız değiştirir. Bu, dikkat ve iç zamanlamayı eğitir.</li>
-<li><b>İki katman:</b> Ayaklar bir ritmi, eller başka bir ritmi tutar (örneğin ayaklar dörtlük, eller sekizlik).</li>
-<li><b>Bilinçlendir:</b> Bedenin yaptığı şey adlandırılır ve notaya yazılır.</li>
-<li><b>Yarat:</b> Öğrenci kendi hareket ya da ses doğaçlamasını yapar.</li></ol>
-<h3>Örnek ders: aksak usulü yürümek</h3>
-<p>Bu örnek Dalcroze ilkesini Türk müziğine uygular.</p><ol>
-<li>Öğretmen 9/8 bir Roman havası çalar; öğrenciler serbestçe yürür.</li>
-<li>"Uzun adımı nerede atıyorsun?" diye sorulur. Öğrenciler 2+2+2+3'teki son uzun adımı bedenle fark eder.</li>
-<li>Ayaklar usulü tutar, eller her vuruşta alkış yapar (iki katman).</li>
-<li>Kalıp düm-tek heceleriyle söylenir ve notaya yazılır.</li>
-<li>Her öğrenci uzun adımın yerini değiştirerek kendi 9/8'ini kurar (2+3+2+2 gibi).</li></ol>
-<p><b>Kanıt notu:</b> Dalcroze'un en güçlü deneysel kanıtı müzik dışından geliyor: 65 yaş üstü 142 kişilik bir deneyde bir yılda %42 daha az düşme görüldü. Bedenle zamanlama çalışması dengeyi de geliştiriyor.</p>
-
-<h2 id="r-suzuki">Suzuki: müziği anadil gibi öğrenmek</h2>
-<p>Shinichi Suzuki (Japonya, 1940'lar) her çocuğun anadilini zorlanmadan öğrendiğini fark etti. Çocuk önce dinler, sonra taklit eder, okumayı en son öğrenir. Suzuki müziği de bu sırayla öğretmeyi önerdi. Adı "Yetenek Eğitimi"dir: yetenek doğuştan değil, ortamdan gelir.</p>
-<p><b>Üçgen:</b> Çocuk, öğretmen ve ebeveyn. Ebeveyn her derse girer, evde "ikinci öğretmen" olur.</p>
-<h3>Adım adım ilerleyiş</h3><ol>
-<li><b>Dinleme ortamı:</b> Çocuk çalacağı parçaların kaydını her gün dinler, daha çalgıya dokunmadan. Bir çocuğun anadilini doğmadan duyması gibi.</li>
-<li><b>Ebeveyn önce başlar:</b> Bazı okullarda anne ya da baba ilk dersleri kendisi alır, çocuk izler.</li>
-<li><b>Hazırlık:</b> Duruş, selam, çalgıyı tutma. Küçük çocuklarda kartondan bir kemanla başlanır.</li>
-<li><b>Kulaktan ilk parça:</b> "Twinkle" ritim çeşitlemeleri, notasız ve taklitle.</li>
-<li><b>Ortak repertuvar sırayla:</b> Kitap 1'den 10'a aynı parçalar. Öğrenilen parça bırakılmaz, sürekli tekrar edilir ve yeni tekniğin zemini olur.</li>
-<li><b>Grup dersi:</b> Farklı düzeydeki çocuklar ortak parçaları birlikte çalar; küçükler büyüklerden örnek alır.</li>
-<li><b>Okuma:</b> Nota okuma, çocuk çalmayı rahatça bildikten sonra eklenir.</li></ol>
-<h3>Örnek: dört yaşında keman</h3><ul>
-<li><b>1.–2. ay:</b> Çocuk her gün Kitap 1 kaydını dinler. Derste yalnız selam ve duruş çalışılır.</li>
-<li><b>3. ay:</b> Öğretmen "ta-ka ta-ka ta ta" ritmini tek tel üzerinde çalar; çocuk taklit eder.</li>
-<li><b>6. ay:</b> Twinkle tamam, çocuk ilk grup konserinde çalar.</li>
-<li><b>1. yıl:</b> Kitap 1'in yarısı kulaktan çalınıyor; nota henüz yok.</li></ul>
-<p><b>Meşkle benzerliği:</b> Dinleme, taklit, sürekli tekrar ve hoca ilişkisi meşkte de var. Farkı Suzuki'nin ortak repertuvarı, ebeveyn rolü ve grup dersi.</p>
-
-<h2 id="r-gordon">Gordon: içten duymayı öğrenmek</h2>
-<p>Edwin Gordon (ABD, 1970–80'ler) müzik öğrenmeyi dil öğrenmeye benzetti ve kilit kavramı <b>audiation</b> olarak koydu: ses yokken müziği içten duyup anlamak. Dil için "içinden düşünmek" neyse, müzik için audiation odur. Notayı okuyup sesini kafasında duyamayan biri, Gordon'a göre notayı okumuş sayılmaz.</p>
-<p><b>Araçları:</b> Kelimesiz kısa ton kalıpları (örneğin do-mi-so) ve ritim kalıpları (du-de du-de). Öğretmen söyler, öğrenci yankı gibi tekrar eder. Gordon ayrıca müzik yeteneğini ölçen testler yazdı (PMMA, IMMA, AMMA).</p>
-<h3>Adım adım ilerleyiş</h3>
-<p>Gordon'un basamakları iki büyük dala ayrılır. İlk dalda öğretmen öğretir; ikinci dalda öğrenci kendi başına bilinmeyene uygular.</p>
-<p><b>Ayırt ederek öğrenme (öğretmen öğretir):</b></p><ol>
-<li><b>İşitsel-sözel:</b> Kalıbı dinle ve sesle tekrar et. "Ben söyleyeceğim, sen yankı ol."</li>
-<li><b>Sözel ilişkilendirme:</b> Kalıba ad ver: "Bu do-mi-so, bu bir majör kalıp."</li>
-<li><b>Kısmi bütünleme:</b> Kalıpları dizi halinde duy ve tonu ya da ölçüyü tanı.</li>
-<li><b>Sembolik ilişkilendirme:</b> Şimdi notasını gör, okumaya ve yazmaya başla.</li>
-<li><b>Bütünleştirme:</b> Kalıp dizilerini okuyup tonu ve ölçüyü birlikte tanı.</li></ol>
-<p><b>Çıkarımla öğrenme (öğrenci kendisi bulur):</b></p><ol start="6">
-<li><b>Genelleme:</b> Hiç duymadığı bir kalıbı tanı.</li>
-<li><b>Yaratıcılık ve doğaçlama:</b> Kendi kalıbını üret.</li>
-<li><b>Kuramsal anlama:</b> En sonda kuralı ve teoriyi öğren.</li></ol>
-<p>Gordon öğrenciyi bu basamaklarda ileri geri gezdirir; ama bir basamağı atlatmaz. Bebek ve okul öncesi için bu basamaklardan önce "hazırlık audiation'ı" gelir: çocuk müziği bol bol duyar, karşılık vermeye zorlanmaz.</p>
-<h3>Örnek: Hicaz dörtlüsünü Gordon yoluyla öğrenmek</h3><ol>
-<li>Öğretmen dörtlüden üç seslik kalıplar söyler; öğrenci sesle tekrar eder (işitsel-sözel).</li>
-<li>"Bu Hicaz kalıbı" diye ad verilir (sözel ilişkilendirme).</li>
-<li>Rast ve Hicaz kalıpları karışık söylenir; öğrenci hangisinin hangisi olduğunu söyler (kısmi bütünleme).</li>
-<li>Kalıpların notası gösterilir, öğrenci okur ve yazar (sembolik).</li>
-<li>Öğrenci yeni bir eserde Hicaz kalıbını kendi bulur (genelleme).</li>
-<li>En sonda 5+12+5 koma yapısı anlatılır (kuramsal anlama).</li></ol>
-<p><b>Seyir'le farka dikkat:</b> Seyir çoğu dalda 6. adımla (kuram) başlıyor; Gordon sırası bunun tam tersi.</p>
-
-<h2 id="r-mesk">Meşk: hocanın sesinden öğrenmek</h2>
-<p>Meşk, Türk müziğinin yüzyıllardır süren geleneksel öğretim yoludur. Kelime "örnek, yazı alıştırması" anlamına gelir; hat sanatında da kullanılır. Bilgi kitaptan değil, hocanın icrasından geçer. Notanın yaygın olmadığı dönemlerde binlerce eser bu yolla kuşaktan kuşağa taşındı.</p>
-<h3>Adım adım ilerleyiş</h3><ol>
-<li><b>Hocaya bağlanmak:</b> Talebe bir hocanın halkasına katılır. İlişki uzun sürelidir.</li>
-<li><b>Usul:</b> İlk iş usulü dizine vurarak öğrenmektir. Düm sağ elle, tek sol elle vurulur.</li>
-<li><b>Parça parça geçmek:</b> Hoca eserin bir bölümünü usul vurarak okur, talebe aynı şekilde tekrar eder. Bölüm oturunca bir sonrakine geçilir.</li>
-<li><b>Ezber ve tekrar:</b> Eser tamamen ezberlenir. Her derste eski eserler de tekrar edilir; unutulan eser yeniden geçilir.</li>
-<li><b>Birlikte icra:</b> Talebe fasıl heyetinde ya da hocasının yanında okur.</li>
-<li><b>İcazet:</b> Hoca talebeyi yeterli görünce ona eseri başkasına geçme izni verir.</li></ol>
-<p><b>Örnek:</b> Bir talebe Dede Efendi'nin bir şarkısını meşk eder. Hoca ilk mısrayı aksak usulü vurarak okur. Talebe aynı mısrayı usul vurarak tekrar eder, hoca bir perdeyi düzeltir. Ertesi hafta talebe önce geçen haftaki mısrayı okur, sonra yenisine geçilir.</p>
-<p><b>Güçlü yanı:</b> Kulak, bellek ve üslup çok iyi gelişir; perdelerin kaydıraçlı incelikleri notada olmasa bile aktarılır. <b>Zayıf yanı:</b> Okuma-yazma ve kuram geri planda kalır; hocaya ulaşamayan öğrenemez.</p>
-
-<h2>Diğer iki yaklaşım</h2>
-<h3>Willems: dinlemenin üç katmanı</h3>
-<p>Edgar Willems (İsviçre, 1950'ler) dinlemeyi üç katmanlı gördü ve öğretimi bu sırayla kurdu:</p><ol>
-<li><b>Duyusal dinleme:</b> Sesi algılamak. Çanlar, düdükler, farklı yükseklikte nesnelerle "hangisi daha ince?" oyunları.</li>
-<li><b>Duygusal dinleme:</b> Ezgiyi sevmek ve hissetmek. Şarkı söylemek.</li>
-<li><b>Zihinsel dinleme:</b> Duyduğunu anlamak. Aralık, armoni, nota.</li></ol>
-<p><b>Örnek:</b> Okul öncesi bir sınıfta çocuklar önce iki çanın hangisinin daha ince olduğunu bulur, sonra aynı iki sesle bir şarkı söyler, en sonda iki sesi porteye yerleştirir.</p>
-<h3>Kapsamlı Müzisyenlik ve MMCP: öğrenci bir besteci gibi düşünür</h3>
-<p>ABD'de 1960'larda ortaya çıktı. Dinleme, çalma ve besteleme ayrı dersler değil, aynı işin üç yüzüdür. Müfredat <b>spiral</b> ilerler: aynı kavramlar (yükseklik, süre, gürlük, tını, biçim) her yıl daha derin bir düzeyde yeniden ele alınır.</p>
-<p><b>Örnek:</b> Öğrenciye "yalnız üç ses ve iki gürlük düzeyi kullanarak 30 saniyelik bir parça yaz" görevi verilir. Gruplar parçalarını çalar, sınıf dinleyip tartışır. Ertesi yıl aynı görev armoni ile tekrar edilir.</p>
-
-<h2 id="r-yanyana">Yöntemlerin ilerleyişi yan yana</h2>
-<figure class="cam"><svg viewBox="0 0 760 476" role="img" aria-label="Yöntemlerin ilerleyişi" font-size="13"><defs><marker id="r-ln-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--cds-chart-axis)"></path></marker><marker id="r-ln-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--cds-chart-categorical-1)"></path></marker></defs><text x="24" y="28" font-size="15" font-weight="600" fill="var(--cds-text-primary)">Hepsi sesle ya da bedenle başlar, işarete ve kurama sonra varır</text><line x1="136" y1="64" x2="734" y2="64" stroke="var(--cds-chart-categorical-1)" stroke-width="1.5" marker-end="url(#r-ln-accent)"></line><text x="136" y="54" font-size="11.5" fill="var(--cds-text-secondary)">önce ses ve beden</text><text x="736" y="54" text-anchor="end" font-size="11.5" fill="var(--cds-text-secondary)">sonra simge, kuram ve yaratma</text><line x1="24" y1="140" x2="736" y2="140" stroke="var(--cds-chart-grid)"></line><line x1="24" y1="204" x2="736" y2="204" stroke="var(--cds-chart-grid)"></line><line x1="24" y1="268" x2="736" y2="268" stroke="var(--cds-chart-grid)"></line><line x1="24" y1="332" x2="736" y2="332" stroke="var(--cds-chart-grid)"></line><line x1="24" y1="396" x2="736" y2="396" stroke="var(--cds-chart-grid)"></line><g><text x="24" y="112" font-weight="600" fill="var(--cds-text-primary)">Kodály</text><g><rect x="136" y="84" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="205" y="105" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Şarkı söyle</text><text x="205" y="121" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">(adını bilmeden)</text><path d="M274 108H288" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="290" y="84" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="359" y="105" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Fark et, adlandır</text><text x="359" y="121" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">el işareti ver</text><path d="M428 108H442" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="444" y="84" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="513" y="105" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Oku, yaz,</text><text x="513" y="121" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">dikte et</text><path d="M582 108H596" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="598" y="84" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="667" y="105" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Yeni şarkıda</text><text x="667" y="121" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">kendin bul</text></g></g><g><text x="24" y="176" font-weight="600" fill="var(--cds-text-primary)">Orff</text><g><rect x="136" y="148" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="205" y="169" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Taklit et</text><text x="205" y="185" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">(yankı gibi)</text><path d="M274 172H288" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="290" y="148" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="359" y="169" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Keşfet</text><text x="359" y="185" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">sesleri dene</text><path d="M428 172H442" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="444" y="148" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="513" y="169" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Doğaçla</text><text x="513" y="185" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">kalıbın içinde</text><path d="M582 172H596" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="598" y="148" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="667" y="169" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Yarat</text><text x="667" y="185" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">kendi parçanı kur</text></g></g><g><text x="24" y="240" font-weight="600" fill="var(--cds-text-primary)">Dalcroze</text><g><rect x="136" y="212" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="205" y="233" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Dinle ve</text><text x="205" y="249" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">hareket et</text><path d="M274 236H288" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="290" y="212" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="359" y="233" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Tepki ver</text><text x="359" y="249" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">yön, hız değiştir</text><path d="M428 236H442" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="444" y="212" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="513" y="233" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Adlandır,</text><text x="513" y="249" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">notaya yaz</text><path d="M582 236H596" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="598" y="212" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="667" y="233" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Doğaçla</text><text x="667" y="249" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">hareketle ve sesle</text></g></g><g><text x="24" y="304" font-weight="600" fill="var(--cds-text-primary)">Suzuki</text><g><rect x="136" y="276" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="205" y="297" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Her gün</text><text x="205" y="313" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">kaydı dinle</text><path d="M274 300H288" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="290" y="276" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="359" y="297" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Kulaktan taklit</text><text x="359" y="313" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">ilk parça</text><path d="M428 300H442" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="444" y="276" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="513" y="297" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Repertuvarı</text><text x="513" y="313" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">tekrarla, grupla</text><path d="M582 300H596" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="598" y="276" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="667" y="297" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">En son</text><text x="667" y="313" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">nota oku</text></g></g><g><text x="24" y="368" font-weight="600" fill="var(--cds-text-primary)">Gordon</text><g><rect x="136" y="340" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="205" y="361" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Kalıbı dinle,</text><text x="205" y="377" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">sesle tekrarla</text><path d="M274 364H288" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="290" y="340" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="359" y="361" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Ad ver,</text><text x="359" y="377" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">karşılaştır</text><path d="M428 364H442" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="444" y="340" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="513" y="361" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Notasını</text><text x="513" y="377" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">oku ve yaz</text><path d="M582 364H596" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="598" y="340" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="667" y="361" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Genelle, doğaçla</text><text x="667" y="377" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">en son kuram</text></g></g><g><text x="24" y="432" font-weight="600" fill="var(--cds-text-primary)">Meşk</text><g><rect x="136" y="404" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="205" y="425" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Usulü dizine</text><text x="205" y="441" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">vurarak öğren</text><path d="M274 428H288" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="290" y="404" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="359" y="425" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Hocadan dinle,</text><text x="359" y="441" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">parça parça tekrar</text><path d="M428 428H442" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="444" y="404" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="513" y="425" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Ezberle,</text><text x="513" y="441" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">eskileri de tekrarla</text><path d="M582 428H596" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25" marker-end="url(#r-ln-arrow)"></path></g><g><rect x="598" y="404" width="138" height="48" rx="8" fill="none" stroke="var(--cds-chart-axis)" stroke-width="1.25"></rect><text x="667" y="425" text-anchor="middle" font-size="11.5" fill="var(--cds-text-primary)">Heyette icra,</text><text x="667" y="441" text-anchor="middle" font-size="11.5" fill="var(--cds-text-secondary)">icazet</text></g></g></svg></figure>
-<p>Altı yöntemin altısı da aynı yöne gidiyor: sesle ya da bedenle başlıyor, adlandırma ve okuma-yazma ortada geliyor, kuram ve yaratma en sonda. Seyir'in çoğu dalı ise bu şeridin sağ ucundan, kuram ve işaretle başlıyor.</p>
-
-<h2>Kaynaklar</h2><ul class="src">
-<li><a href="https://www.gse.harvard.edu/ideas/news/13/10/multiple-intelligences-are-not-learning-styles">Harvard GSE: Gardner, çoklu zekâ öğrenme stili değildir</a></li>
-<li><a href="https://informahealthcare.com/doi/full/10.1207/s15326985ep4104_5">Waterhouse 2006, çoklu zekâ eleştirisi</a></li>
-<li><a href="https://link.springer.com/article/10.1007/s10648-025-10002-w">Hattie ve O'Leary 2025, öğrenme stilleri</a></li>
-<li><a href="https://www.loyola.edu/school-education/academics/graduate/kodaly-music-education/about.html">Loyola: Kodály</a></li>
-<li><a href="https://aosa.org/about-aosa/the-orff-schulwerk-approach/">AOSA: Orff Schulwerk</a></li>
-<li><a href="https://dalcrozeusa.org/about/what-is-dalcroze/">Dalcroze Society of America</a></li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12175750/">EPHYCOS, Dalcroze ve düşme deneyi</a></li>
-<li><a href="https://www.bu.edu/articles/2018/suzuki-method-in-childhood-education/">Boston University: Suzuki</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Gordon_music_learning_theory">Gordon music learning theory</a></li>
-<li><a href="https://islamansiklopedisi.org.tr/mesk">TDV İslâm Ansiklopedisi: Meşk</a></li></ul>
-</div></div>
+<div class="sayfa" data-sayfa="harita" id="sHarita" hidden><iframe id="haritaCerceve" title="Kaynak dal haritası" loading="lazy"></iframe></div>
 <div class="sayfa okuma" data-sayfa="zeka" id="sZeka" hidden><header class="ubas"><h1>Zekâ ve müzik eğitimi</h1>
 <p class="lead">Zekâ nedir, hangi türleri vardır, bunların müzikte karşılığı nedir ve müzik nasıl öğretilir? Baştan sona, örneklerle ve şekillerle bir başlangıç rehberi.</p>
 <nav class="scroll" aria-label="Bölümler"><a href="#z-1">Zekâ nedir?</a><a href="#z-2">Kuramların tarihi</a><a href="#z-3">Katmanlı model</a><a href="#z-4">Gardner</a><a href="#z-5">Sternberg ve duygusal zekâ</a><a href="#z-6">Öğrenme stilleri</a><a href="#z-7">Müzikteki karşılıklar</a><a href="#z-8">Müzik eğitimi yöntemleri</a><a href="#z-9">Yöntemlerin farkları</a><a href="#z-10">Özet ve kaynaklar</a></nav></header>
@@ -950,12 +700,13 @@ window.addEventListener('hashchange', hashAc);
     document.querySelectorAll('.sayfa').forEach(s => { s.hidden = s.dataset.sayfa !== ad; });
     dug.forEach(b => b.setAttribute('aria-pressed', b.dataset.sayfa === ad));
     document.body.classList.toggle('okumada', ad !== 'katalog');
-    document.title = ad === 'katalog' ? 'Seyir soru kataloğu' : ad === 'rehber' ? 'Anlatımlı rehber · Seyir soru kataloğu' : 'Zekâ ve müzik eğitimi · Seyir soru kataloğu';
+    if (ad === 'harita') { const f = document.getElementById('haritaCerceve'); if (!f.getAttribute('src')) f.src = 'harita.html'; }
+    document.title = ad === 'katalog' ? 'Seyir soru kataloğu' : ad === 'harita' ? 'Kaynak dal haritası · Seyir soru kataloğu' : 'Zekâ ve müzik eğitimi · Seyir soru kataloğu';
   }
   function rota() {
     const h = decodeURIComponent(location.hash.slice(1));
     let ad = 'katalog', hedef = null;
-    if (h === 'rehber' || h === 'zeka') ad = h;
+    if (h === 'harita' || h === 'zeka') ad = h;
     else if (h) { const el = document.getElementById(h); const s = el && el.closest('.sayfa'); if (s) { ad = s.dataset.sayfa; if (ad !== 'katalog') hedef = el; } }
     const degisti = ad !== aktif; aktif = ad; goster(ad);
     if (hedef) hedef.scrollIntoView(); else if (degisti) scrollTo(0, 0);
