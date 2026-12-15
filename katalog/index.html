@@ -232,6 +232,19 @@ body.okumada .ustSekme{position:sticky;top:12px}
   .adim{flex-direction:column;gap:18px}.adim li+li::before{content:'↓';left:50%;top:-17px;transform:translateX(-50%)}
   .ucbakis{grid-template-columns:minmax(0,1fr)}.ucbakis svg{max-width:240px;margin:0 auto}.okuma figure{padding:12px;margin-inline:-6px}
   .okuma table.genis td:first-child{white-space:normal}}
+/* İçindekiler */
+.icKartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 10px}
+.icKart{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+.icKart:hover{transform:translateY(-2px);border-color:var(--acc)}.icKart:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.icKart h3{margin:2px 0 0!important;font-size:20px}.icKart p{margin:0!important;font-size:15.5px;line-height:1.55;color:var(--quiet);flex:1}
+.icKart.ana{background:var(--accs)}
+.icSimge{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;font:800 16px Nunito,sans-serif}
+.icGit{font-weight:800;font-size:14.5px;color:var(--acc);margin-top:6px}
+.icBolum{padding:16px 20px;border-radius:18px;margin:0 0 12px}
+.icBolum h3{margin:0 0 6px!important}.icBolum h3 a{color:var(--acc);text-decoration:none}.icBolum h3 a::after{content:' →'}
+.icBolum p{font-size:16px;margin-bottom:8px!important}
+.icAlt{font-size:15.5px;line-height:1.55;margin:0!important}.icAlt a{color:var(--acc)}
+@media(max-width:820px){.icKartlar{grid-template-columns:minmax(0,1fr)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cam,.kart{background:var(--panel)}}
 @media(max-width:600px){.iki{grid-template-columns:minmax(0,1fr)}.ilke{margin-left:0}table{font-size:13px}.cubuk{grid-template-columns:6.4em minmax(0,1fr) 3em}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -239,7 +252,7 @@ body.okumada .ustSekme{position:sticky;top:12px}
 </head>
 <body>
 <div class="tema" role="group" aria-label="Tema"><button type="button" data-t="light" aria-pressed="false">☀ Açık</button><button type="button" data-t="dark" aria-pressed="false">☾ Koyu</button></div>
-<nav class="ustSekme" aria-label="Sayfalar"><button type="button" data-sayfa="katalog" aria-pressed="true">Katalog</button><button type="button" data-sayfa="harita" aria-pressed="false">Kaynak dal haritası</button><button type="button" data-sayfa="zeka" aria-pressed="false">Zekâ ve müzik eğitimi</button></nav>
+<nav class="ustSekme" aria-label="Sayfalar"><button type="button" data-sayfa="icindekiler" aria-pressed="false">İçindekiler</button><button type="button" data-sayfa="katalog" aria-pressed="true">Katalog</button><button type="button" data-sayfa="harita" aria-pressed="false">Kaynak dal haritası</button><button type="button" data-sayfa="zeka" aria-pressed="false">Zekâ ve müzik eğitimi</button></nav>
 <div class="sayfa" data-sayfa="katalog" id="sKatalog">
 <header class="band"><div class="wrap">
   <h1>Seyir'in soru tipleri ve rakiplerin öğretim modelleri</h1>
@@ -297,6 +310,64 @@ body.okumada .ustSekme{position:sticky;top:12px}
 </div></section>
 
 </div>
+<!--ICINDEKILER-->
+<div class="sayfa okuma" data-sayfa="icindekiler" id="sIcindekiler" hidden><header class="ubas"><h1>İçindekiler</h1>
+<p class="lead">Seyir, Türk müziği teorisini oyunla öğreten ücretsiz bir web uygulaması. Batı müziğinin temellerini ve konservatuvar birinci sınıf ortak derslerini de kapsıyor. Bu sayfa, projeyle ilgili her şeyin nerede olduğunu ve ne işe yaradığını kısaca anlatıyor.</p>
+<nav class="scroll" aria-label="Bölümler"><a href="#ic-uygulama">Uygulama</a><a href="#ic-site">Bu sitedeki sayfalar</a><a href="#ic-kopya">Claude'daki kopyalar</a><a href="#ic-ipucu">Gezinme ipuçları</a></nav></header>
+<div class="ogovde">
+
+<h2 id="ic-uygulama"><span class="no">1</span>Uygulama</h2>
+<p class="giris">Oynamak için buradan başla. İkisi de tarayıcıda açılır, kurulum gerekmez; telefonda ana ekrana da eklenebilir.</p>
+<div class="icKartlar">
+<a class="kart icKart ana" href="https://burakbastas.github.io/perde-oyunu/" target="_blank" rel="noopener"><span class="icSimge" aria-hidden="true">▶</span><h3>Seyir</h3><p>Uygulamanın yayındaki sürümü. Perdeler, aralıklar, dörtlü-beşli, makamlar, usuller, koma, kulak eğitimi ve dikte, yol üzerinde ünite ünite ilerler. Yanında Tekrar, Sonsuz Meşk ve araçlar var.</p><span class="icGit">Seyir'i aç ↗</span></a>
+<a class="kart icKart" href="https://burakbastas.github.io/perde-test/" target="_blank" rel="noopener"><span class="icSimge" aria-hidden="true">⚗</span><h3>Test sürümü</h3><p>Yeni sürümler yayına çıkmadan önce burada denenir. Henüz bitmemiş ya da hatalı bir şey görebilirsin; düzenli kullanım için yukarıdaki sürüm daha uygundur.</p><span class="icGit">Test sürümünü aç ↗</span></a>
+</div>
+
+<h2 id="ic-site"><span class="no">2</span>Bu sitedeki sayfalar</h2>
+<p class="giris">Sayfanın üstündeki sekmeler bunlar. Her birinin içinde ne olduğu ve nereden başlanacağı aşağıda.</p>
+
+<div class="kart icBolum">
+<h3><a href="#katalog">Katalog</a></h3>
+<p>Seyir'deki 40 soru tipi, 10 araç ve 5 öğretim modeli ile 12 rakip kaynağın öğretme biçimi, tek tek örnek ekranlarıyla. Her örneğin yanında hangi zekâ alanlarına seslendiği (Gardner, Sternberg, katmanlı model) ve hangi eğitim yöntemlerini ne kadar karşıladığı yazar.</p>
+<ul class="icAlt">
+<li><a href="#vitrin"><b>Örnekler</b></a>: Soldaki listeden bir soru tipi ya da rakip seç. Ortada telefon çerçevesinde görünür, sağda etiketi çıkar. Liste konuya, zekâ kuramlarına, yöntemlere ya da rakiplere göre sıralanabilir; arama kutusu da var.</li>
+<li><b>Canlı oyna</b>: Bu sitede telefon çerçevesinin içinde Seyir'in bir kopyası çalışır, yani örneği gerçekten çözebilirsin. Hiçbir şey kaydedilmez, ilerlemeni etkilemez. "↻ Yeni sorular" aynı tipten yeni sorular getirir. Claude'daki kopyada çerçevede ekran görüntüsü durur; "▶ Canlı oyna" düğmesi seni buraya getirir.</li>
+<li><a href="#karsilastirma"><b>Karşılaştırma</b></a>: Seyir ile rakiplerin bütün olarak yan yana durduğu iki tablo: eğitim yöntemlerini karşılama yüzdesi ve Gardner zekâ alanları.</li>
+<li><a href="#yontem"><b>Nasıl puanlandı?</b></a>: Puanların neye göre verildiği ve sınırları.</li>
+</ul>
+</div>
+
+<div class="kart icBolum">
+<h3><a href="#harita">Kaynak dal haritası</a></h3>
+<p>413 müzik teorisi kaynağının tür, platform ve yöntem dallarına göre yukarıdan aşağı ayrıldığı etkileşimli diyagram. Türk ve Batı kaynaklarının hangi dallarda buluştuğunu ve Türk müziğinde oyunla öğreten kaynağın neredeyse hiç olmadığını gösterir. Bir dalın üstüne gelince ya da dokununca o daldan geçen kaynaklar parlar.</p>
+</div>
+
+<div class="kart icBolum">
+<h3><a href="#zeka">Zekâ ve müzik eğitimi</a></h3>
+<p>Zekâ nedir, hangi türleri vardır, bunların müzikte karşılığı nedir ve müzik nasıl öğretilir? Şekillerle anlatılan, baştan sona okunabilen bir başlangıç rehberi. Katalogdaki puanların dayandığı kavramlar burada açıklanıyor.</p>
+<ul class="icAlt">
+<li><a href="#z-1"><b>Zekâ nedir?</b></a>, <a href="#z-2"><b>kuramların tarihi</b></a> ve <a href="#z-3"><b>katmanlı model</b></a> (CHC)</li>
+<li><a href="#z-4"><b>Gardner'ın sekiz zekâsı</b></a>, <a href="#z-5"><b>Sternberg ve duygusal zekâ</b></a>, <a href="#z-6"><b>öğrenme stilleri</b></a> efsanesi</li>
+<li><a href="#z-7"><b>Müzikteki karşılıklar</b></a>: her zekâ türünün müzikte nereye düştüğü</li>
+<li><a href="#z-8"><b>Müzik eğitimi yöntemleri</b></a>: Dalcroze, Kodály, Orff, Suzuki, Gordon, Willems, meşk ve konservatuvar; ardından <a href="#z-9"><b>farkları</b></a> ve <a href="#z-10"><b>özet ile kaynaklar</b></a></li>
+</ul>
+</div>
+
+<h2 id="ic-kopya"><span class="no">3</span>Claude'daki kopyalar</h2>
+<p class="giris">Bu sitenin içeriği Claude'da da yayımlandı. Aynı şeyi gösterirler; bağlantıyı paylaşmak istediğin yere göre birini seçebilirsin.</p>
+<div class="icKartlar">
+<a class="kart icKart" href="https://claude.ai/artifact/QiFCDywbsFzbDLVVrvUHMF" target="_blank" rel="noopener"><span class="icSimge" aria-hidden="true">▦</span><h3>Seyir soru kataloğu</h3><p>Bu sayfanın Claude'daki kopyası: katalog, kaynak dal haritası ve zekâ rehberi. Örnekler ekran görüntüsüyle durur.</p><span class="icGit">Claude'da aç ↗</span></a>
+<a class="kart icKart" href="https://claude.ai/artifact/Pxn9ZUVunqxvQcAuHLy3iG" target="_blank" rel="noopener"><span class="icSimge" aria-hidden="true">⑂</span><h3>Kaynak dal haritası</h3><p>Diyagramın tek başına açılan sürümü; tam ekranda incelemek için.</p><span class="icGit">Claude'da aç ↗</span></a>
+</div>
+
+<h2 id="ic-ipucu"><span class="no">4</span>Gezinme ipuçları</h2>
+<ul>
+<li>Sağ üstteki <b>☀ Açık / ☾ Koyu</b> düğmesi temayı değiştirir; seçimin hatırlanır.</li>
+<li>Katalogda bir örnek seçince adres çubuğundaki bağlantı o örneği gösterir. Kopyalayıp paylaşırsan karşı taraf doğrudan o örneği açar. Sekmeler ve bölümler için de aynısı geçerli (örneğin <a href="#harita">…/katalog/#harita</a>).</li>
+<li>Bu sayfaya her zaman üstteki <b>İçindekiler</b> sekmesinden dönebilirsin.</li>
+</ul>
+</div></div>
+<!--/ICINDEKILER-->
 <!--OKUMA-->
 <div class="sayfa" data-sayfa="harita" id="sHarita" hidden><iframe id="haritaCerceve" title="Kaynak dal haritası" loading="lazy"></iframe></div>
 <div class="sayfa okuma" data-sayfa="zeka" id="sZeka" hidden><header class="ubas"><h1>Zekâ ve müzik eğitimi</h1>
@@ -712,19 +783,20 @@ window.addEventListener('hashchange', hashAc);
     dug.forEach(b => b.setAttribute('aria-pressed', b.dataset.sayfa === ad));
     document.body.classList.toggle('okumada', ad !== 'katalog');
     if (ad === 'harita') { const f = document.getElementById('haritaCerceve'); if (!f.getAttribute('src')) f.src = 'harita.html'; }
-    document.title = ad === 'katalog' ? 'Seyir soru kataloğu' : ad === 'harita' ? 'Kaynak dal haritası · Seyir soru kataloğu' : 'Zekâ ve müzik eğitimi · Seyir soru kataloğu';
+    document.title = ad === 'katalog' ? 'Seyir soru kataloğu' : ad === 'icindekiler' ? 'İçindekiler · Seyir soru kataloğu' : ad === 'harita' ? 'Kaynak dal haritası · Seyir soru kataloğu' : 'Zekâ ve müzik eğitimi · Seyir soru kataloğu';
   }
   function rota() {
     const h = decodeURIComponent(location.hash.slice(1));
     let ad = 'katalog', hedef = null;
-    if (h === 'harita' || h === 'zeka') ad = h;
-    else if (h) { const el = document.getElementById(h); const s = el && el.closest('.sayfa'); if (s) { ad = s.dataset.sayfa; if (ad !== 'katalog') hedef = el; } }
+    if (!h) ad = 'icindekiler';
+    else if (h === 'harita' || h === 'zeka' || h === 'icindekiler' || h === 'katalog') ad = h;
+    else if (h) { const el = document.getElementById(h); const s = el && el.closest('.sayfa'); if (s) { ad = s.dataset.sayfa; hedef = el; } }
     const degisti = ad !== aktif; aktif = ad; goster(ad);
     if (hedef) hedef.scrollIntoView(); else if (degisti) scrollTo(0, 0);
   }
   dug.forEach(b => b.onclick = () => {
     const ad = b.dataset.sayfa;
-    if (ad === 'katalog') { history.pushState(null, '', location.pathname + location.search); rota(); }
+    if (ad === 'icindekiler') { history.pushState(null, '', location.pathname + location.search); rota(); }
     else location.hash = ad;
   });
   addEventListener('hashchange', rota); addEventListener('popstate', rota);
