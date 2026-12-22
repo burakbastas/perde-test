@@ -340,6 +340,15 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 .uyg th,.uyg td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}.uyg td:first-child{min-width:8em}.uyg th.n,.uyg td.n{text-align:right}
 .uyg .hap{display:inline-block;background:var(--panel);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;font-size:13px}.uyg .hap b{color:var(--acc)}
 @media(max-width:900px){.uyg .iki{grid-template-columns:minmax(0,1fr)}.uyg .statlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.buyuk{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(0,0,0,.92);color:#e8e8ea;overflow:auto}
+.buyuk[open]{display:grid;grid-template:1fr auto/1fr;place-items:center}
+.buyuk img{display:block;width:min(96vw,calc((100vh - 90px)*var(--oran)),var(--en));height:auto;margin:auto;cursor:zoom-in;border-radius:8px}
+.buyuk.tam img{width:var(--en);max-width:none;cursor:zoom-out}
+.buyuk .alt{position:sticky;bottom:0;left:0;display:flex;gap:10px;align-items:center;justify-content:center;width:100%;padding:8px;background:rgba(0,0,0,.75);font:600 14px Nunito,sans-serif}
+.buyuk .alt span{max-width:60vw;text-align:center}
+.buyuk button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #555;background:#222;color:#eee;font-size:20px;cursor:pointer}
+.buyuk button:focus-visible{outline:3px solid #0a84ff;outline-offset:2px}
+.uyg figure a{cursor:zoom-in}
 /* /Musicca */
 
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cam,.kart{background:var(--panel)}}
@@ -945,6 +954,41 @@ window.addEventListener('hashchange', hashAc);
   new MutationObserver(() => { son = null; isaretle(); }).observe(sayfa, { attributes: true, attributeFilter: ['hidden'] });
   });
   esitle();
+})();
+// Görsele tıklayınca büyük görünüm: tıkla gerçek boyut, oklarla gez, Esc ile kapat
+(function () {
+  const d = document.createElement('dialog');
+  d.className = 'buyuk'; d.setAttribute('aria-label', 'Büyük görsel');
+  d.innerHTML = '<img alt=""><div class="alt"><button type="button" data-yon="-1" aria-label="Önceki">‹</button><span></span><button type="button" data-yon="1" aria-label="Sonraki">›</button><button type="button" data-kapat aria-label="Kapat">×</button></div>';
+  document.body.appendChild(d);
+  const img = d.querySelector('img'), yazi = d.querySelector('span');
+  let liste = [], sira = 0;
+  function goster(n) {
+    sira = (n + liste.length) % liste.length;
+    const k = liste[sira].querySelector('img');
+    d.classList.remove('tam');
+    img.style.setProperty('--en', k.getAttribute('width') + 'px');
+    img.style.setProperty('--oran', k.getAttribute('width') / k.getAttribute('height'));
+    img.src = liste[sira].href; img.alt = k.alt;
+    yazi.textContent = liste[sira].parentElement.querySelector('figcaption').textContent;
+    d.scrollTo(0, 0);
+  }
+  document.addEventListener('click', olay => {
+    const a = olay.target.closest('.uyg figure a');
+    if (!a || olay.ctrlKey || olay.metaKey || olay.shiftKey) return;
+    olay.preventDefault();
+    liste = [...a.closest('.uyg').querySelectorAll('figure a')];
+    goster(liste.indexOf(a)); d.showModal();
+  });
+  d.addEventListener('click', olay => {
+    olay.stopPropagation();
+    const b = olay.target.closest('button');
+    if (b) return b.dataset.yon ? goster(sira + +b.dataset.yon) : d.close();
+    if (olay.target === img) d.classList.toggle('tam');
+    else if (olay.target === d) d.close();
+  });
+  d.addEventListener('keydown', olay => { if (olay.key === 'ArrowLeft') goster(sira - 1); if (olay.key === 'ArrowRight') goster(sira + 1); });
+  addEventListener('hashchange', () => d.close());
 })();
 // /Musicca
 // Karşılaştırma tabloları
