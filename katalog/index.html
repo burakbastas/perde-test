@@ -432,6 +432,19 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 .kr td.m{text-align:center;font-weight:800}.kr td.y{text-align:center;color:var(--quiet)}
 .kr :is(#krTipTablo,#krSayilar) :is(td,th).sA{background:color-mix(in srgb,var(--a) 13%,transparent)}.kr :is(#krTipTablo,#krSayilar) :is(td,th).sB{background:color-mix(in srgb,var(--b) 15%,transparent)}
 .kr #krSayilar{min-width:980px}.kr #krTipTablo{min-width:760px}.kr :is(#krTipTablo,#krSayilar) :is(th:first-child,td:first-child){position:sticky;left:0;background:var(--bg);z-index:1}
+/* soru biçimi penceresi */
+.krTd{font:inherit;text-align:left;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline dotted color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}.krTd:hover{color:var(--acc);text-decoration-style:solid}
+.kr td.m .krTd{width:100%;min-height:30px;text-align:center;text-decoration:none;border-radius:8px}.kr td.m .krTd:hover{background:var(--cam2)}
+.krKume li .krTd{width:100%}
+.krPen{border:0;padding:0;margin:4vh auto auto;width:min(1180px,96vw);max-width:none;max-height:92vh;max-height:92dvh;border-radius:22px;background:var(--panel);color:var(--ink);overflow:hidden}.krPen::backdrop{background:rgba(0,0,0,.6)}
+.krPenKutu{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
+.krPen header{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;padding:16px 20px 12px;border-bottom:1px solid var(--line)}.kr .krPen h3{margin:0;font-size:24px;line-height:1.15}.krPen header p{margin:4px 0 0;color:var(--quiet)}
+.krPenDug{display:flex;gap:6px;align-items:center;flex:none}.krPenDug span{font-weight:700;font-size:14px;color:var(--quiet);font-variant-numeric:tabular-nums;min-width:3.6em;text-align:center}.krPenDug button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.krPenIc{overflow:auto;padding:16px 20px 20px;overscroll-behavior:contain}
+.krPenIz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.krPenIz.n1{grid-template-columns:minmax(0,520px);justify-content:center}.krPenIz.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.krPk{border-top:5px solid var(--line);border-radius:6px 6px 14px 14px;background:var(--bg);padding:10px 12px 12px}.krPk.a{border-top-color:var(--a)}.krPk.b{border-top-color:var(--b)}.krPk.vur{box-shadow:0 0 0 2px var(--acc)}
+.krPk h4{margin:0 0 8px;font:800 17px/1.15 'Baloo 2',Nunito,sans-serif}.kr .krPk figure{margin:0;max-width:none}.kr .krPk figure a{display:flex;justify-content:center;align-items:center;height:300px;border-radius:10px;background:var(--ize);overflow:hidden}.kr .krPk figure img{width:auto;height:auto;max-width:100%;max-height:100%;border:0;border-radius:6px}.kr .krPk figcaption{text-align:left;font-size:14px;line-height:1.4;margin-top:8px;color:var(--ink)}
+.krPenIz.n1 figure a{height:min(58vh,520px)!important}.krPenIz.n2 figure a{height:min(54vh,440px)!important}
 /* pay ve tahmin */
 .krPs{display:grid;grid-template-columns:minmax(0,1fr) 3.6em 12.5em 3.6em minmax(0,1fr);gap:8px;align-items:center;padding:4px 0;font-size:15px}.krPs .t{text-align:center;font-weight:700;line-height:1.15}.krPs b{font-variant-numeric:tabular-nums}.krPs b.l{text-align:right}
 .krPs.bas{font-weight:800;padding-bottom:8px}.krPs.bas .l{grid-column:1/3;text-align:right}.krPs.bas .r{grid-column:4/6}
@@ -443,7 +456,8 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 .kr .krSn figure{margin:0}.kr .krSn figure img{display:block;width:auto;max-width:100%;max-height:340px;margin:0 auto}
 @keyframes krDon{from{transform:rotateY(-88deg)}to{transform:none}}.kk.yeni{animation:krDon .45s cubic-bezier(.2,.8,.3,1)}
 @media(max-width:1080px){.krSahne{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.krSahne .krGrafik{grid-column:1/3;grid-row:2}.krKart{max-width:300px;width:100%;margin:0 auto}.krKonuDuzen,.krUzay{grid-template-columns:minmax(0,1fr)}#krKonuDetay{position:static}.krDeste{grid-template-columns:repeat(4,minmax(0,1fr))}.krCubuk{flex-wrap:wrap}.krCubuk nav{margin-left:0;width:100%}.krCubuk label{flex:1}.krCubuk select{max-width:none}.kr section{scroll-margin-top:170px}}
-@media(max-width:640px){.krHedef>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}.krHedef>div button{flex:none}.krHedef>div{max-width:100vw;min-width:0}.krCubuk{gap:6px;padding:6px 8px}.krCubuk select{font-size:14px;padding:6px 4px}.krCubuk nav a{padding:5px 8px}.krSahne{gap:10px}.kk{padding:10px 10px 24px;border-radius:18px 18px 40px 40px}.kk .kUst{gap:8px}.kk .kPuan{font-size:40px}.kk .kHedef{font-size:11.5px}.kk .kResim{height:78px}.kk .kAd{font-size:17px;margin-top:8px}.kk dl{gap:0 8px}.kk dl div{flex-direction:column;gap:1px;align-items:flex-start}.kk dt{font-size:11.5px}.kk dd{font-size:17px;order:0}.kk .kCip span{font-size:11px;padding:2px 7px}.krGrafik{padding:8px 4px 12px}.krGrafik .krNot{padding:0 10px}.krDeste{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.krPenIz,.krPenIz.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.krPenIz,.krPenIz.n2,.krPenIz.n3{grid-template-columns:minmax(0,1fr)}.kr .krPk figure a,.krPenIz.n2 figure a{height:auto!important;max-height:52vh}.kr .krPk figure img{max-height:52vh}.krPen header{padding:12px 14px 10px;flex-direction:column-reverse;gap:8px}.krPenDug{width:100%}.krPenDug [data-kapat]{margin-left:auto}.krPenIc{padding:12px 14px 16px}.krHedef>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}.krHedef>div button{flex:none}.krHedef>div{max-width:100vw;min-width:0}.krCubuk{gap:6px;padding:6px 8px}.krCubuk select{font-size:14px;padding:6px 4px}.krCubuk nav a{padding:5px 8px}.krSahne{gap:10px}.kk{padding:10px 10px 24px;border-radius:18px 18px 40px 40px}.kk .kUst{gap:8px}.kk .kPuan{font-size:40px}.kk .kHedef{font-size:11.5px}.kk .kResim{height:78px}.kk .kAd{font-size:17px;margin-top:8px}.kk dl{gap:0 8px}.kk dl div{flex-direction:column;gap:1px;align-items:flex-start}.kk dt{font-size:11.5px}.kk dd{font-size:17px;order:0}.kk .kCip span{font-size:11px;padding:2px 7px}.krGrafik{padding:8px 4px 12px}.krGrafik .krNot{padding:0 10px}.krDeste{grid-template-columns:repeat(2,minmax(0,1fr))}
 .krAl summary{grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr) 2.2em;gap:6px 8px}.krAl .ad{grid-column:1/5;grid-row:1}.krAl .p{font-size:22px}
 .krOl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;font-size:14px}.krOl .o{grid-column:1/3;border-top:1px solid var(--line);padding-bottom:0}.krOl .s{text-align:left}.krOl .dz,.krOl .s .dz{display:flex;margin:0 0 5px}.krOl .s{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .krIkili,.krKume{grid-template-columns:minmax(0,1fr)}.krPs{grid-template-columns:minmax(0,1fr) 2.7em 2.7em minmax(0,1fr);gap:3px 12px}.krPs .t{grid-column:1/5;grid-row:1}.krPs.bas .l{grid-column:1/3}.krPs.bas .r{grid-column:3/5}.krTh{grid-template-columns:minmax(0,1fr) 5em}.krTh .krCb{grid-column:1/3;grid-row:2}.krTh small{grid-column:1/3}.krSn{grid-template-columns:minmax(0,1fr)}
@@ -600,7 +614,7 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 <div class="krKonuDuzen"><div class="kaydir"><table id="krHarita"></table></div><div id="krKonuDetay" aria-live="polite"></div></div></section>
 
 <section id="kr-tip"><h2>Hangi soru biçimleri var?</h2>
-<p class="krGiris">Yirmi dört soru biçimini ortak adlar altında topladık. Seyir’in listesi kodundan, ötekilerinki gezerken gördüklerimizden geliyor; görmediğimiz bir biçim yine de olabilir.</p>
+<p class="krGiris">Yirmi dört soru biçimini ortak adlar altında topladık. Seyir’in listesi kodundan, ötekilerinki gezerken gördüklerimizden geliyor; görmediğimiz bir biçim yine de olabilir. Bir biçime dokununca uygulamalarda nasıl göründüğü açılır.</p>
 <div id="krKume" class="krKume"></div>
 <details class="krAc"><summary>Yedi uygulamanın tam tablosu</summary><div class="kaydir"><table id="krTipTablo"></table></div></details></section>
 
@@ -625,6 +639,9 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 
 <section id="kr-sonuc"><h2>Seyir için ne çıkıyor?</h2>
 <div class="krSonuc" id="krSonuc"></div></section>
+<dialog class="uyg krPen" id="krPen" aria-labelledby="krPenAd"><div class="krPenKutu"><header><div><h3 id="krPenAd"></h3><p id="krPenAcik"></p></div>
+<div class="krPenDug"><button type="button" data-yon="-1" aria-label="Önceki soru biçimi">‹</button><span id="krPenNo"></span><button type="button" data-yon="1" aria-label="Sonraki soru biçimi">›</button><button type="button" data-kapat aria-label="Kapat">×</button></div></header>
+<div id="krPenIc" class="krPenIc" tabindex="0"></div></div></dialog>
 
 <section id="kr-yontem"><h2>Puanlar nasıl verildi?</h2>
 <p>Her alanda beş ölçüt var. Her ölçüte 0 ile 3 arasında bir düzey verildi: 0 görmedik, 1 değiniyor, 2 düzenli işliyor, 3 derin işliyor. Alan puanı bu düzeylerin toplamının 15’e bölünüp 100’e çevrilmiş hâli; genel puan, seçtiğin hedefe göre alanların ağırlıklı ortalaması.</p>
@@ -1417,6 +1434,71 @@ const KR_TIP = [
   ['Tur biçimi', 'Süreye karşı', '1101100']
 ];
 
+// Soru biçimlerinin açılır penceresi: [açıklama, {uygulama: [görsel, bu ekranda ne isteniyor]}]
+// KR_TIP ile aynı sırada. Listede ✓ olup burada olmayan uygulamanın ekran görüntüsü alınmadı.
+const KR_TIP_G = [
+  ['Portede bir nota durur, adı şıklardan seçilir.', {
+    se: ['karsilastirma/st-porte-ad.jpg', 'Nota adı yerine perde adı seçiliyor.'], mu: ['musicca/solanahtari.jpg', 'Yedi şık var, yalnız çalışılan üçü açık.'],
+    hi: ['herkesicinmuzik/nota.jpg', 'Harften sonra değiştirme işareti de seçiliyor.'], mi: ['mirasisaz/kulak-nota.jpg', 'Kulak eğitiminin içinde, sesle birlikte.'],
+    mt: ['musictheory/al-nota.jpg', 'Yirmi bir şık, hepsi baştan açık.'], ko: ['konservatuvar/perde.jpg', 'Komalı işaretlerle perde adı; şıklar komşu perdeler.'],
+    mo: ['muzikogretmeni/oyun-avci.jpg', 'Oyun olarak: 90 saniyede notaları yakala.'] }],
+  ['Bu kez ad verilir, dört yazımdan doğrusu seçilir.', { se: ['karsilastirma/st-ad-porte.jpg', 'Muhayyer’in dört porteden hangisi olduğu soruluyor.'] }],
+  ['Nota ile piyano tuşu eşleştirilir.', {
+    se: ['karsilastirma/st-klavye.jpg', 'Donanımın karar sesi klavyede bulunuyor.'], mu: ['musicca/il-yaz.jpg', 'Adı verilen notanın tuşuna basılıyor.'],
+    hi: ['herkesicinmuzik/klavyesoru.jpg', 'Ters yönde: yanan tuşun adı soruluyor.'], mt: ['musictheory/al-klavye.jpg', 'Portedeki notanın tuşuna basılıyor.'],
+    ko: ['konservatuvar/al-dikte.jpg', 'Duyulan notanın tuşuna basılıyor.'], mo: ['muzikogretmeni/al-piyano.jpg', 'Adı verilen notanın tuşuna basılıyor.'] }],
+  ['Cetvel, kalıp ya da çizim okunur; nota yoktur.', { se: ['karsilastirma/st-sema.jpg', 'Bakiyenin kaç koma olduğu kutucuklardan okunuyor.'] }],
+  ['Fotoğraf ya da çizimdeki çalgının adı seçilir.', { mu: ['musicca/calgi.jpg', 'Beş çalgı adından biri seçiliyor.'], mo: ['muzikogretmeni/halat.jpg', 'Halat çekme oyununda, takım yarışı içinde.'] }],
+  ['Kuram bilgisi yazılı şıklarla sorulur.', {
+    se: ['karsilastirma/st-bilgi.jpg', 'Komanın simge harfi soruluyor.'], hi: ['herkesicinmuzik/il-ritim-test.jpg', 'Ders sonu testi; soru Türkçe ve İngilizce birlikte.'],
+    ko: ['konservatuvar/quiz-soru.jpg', 'On altı soruluk bilgi testinden.'], mo: ['muzikogretmeni/quiz.jpg', 'Ders sonu kısa testi.'] }],
+  ['Bir önermeye ya da örneğe iki seçenekle karşılık verilir.', {
+    se: ['karsilastirma/st-dogru-yanlis.jpg', 'Yazılı önerme doğru mu, yanlış mı?'], mu: ['musicca/ileri-calgi.jpg', 'Trompet duyuluyor mu: evet ya da hayır.'],
+    mo: ['karsilastirma/mo-dogru-yanlis.jpg', 'Yazılı önerme doğru mu, yanlış mı?'] }],
+  ['Birkaç öğe tek soruda doğru karşılıklarıyla eşleştirilir.', { se: ['karsilastirma/st-sinif.jpg', 'Dört işaret simge harfleriyle eşleştiriliyor.'] }],
+  ['Doğru görünen satırlar arasındaki yanlış bulunur.', { se: ['karsilastirma/st-hata-bul.jpg', 'Dört perde yazımından yanlış olanı bul.'] }],
+  ['İpuçları birer birer açılır; erken bilmek daha çok puan getirir.', { se: ['karsilastirma/st-ben-kimim.jpg', 'Makam, karar perdesinden başlayan ipuçlarıyla bulunuyor.'] }],
+  ['Cevap seçilmez, nota porteye yerleştirilir.', {
+    se: ['karsilastirma/st-porteye-yaz.jpg', 'Yegâh’ın yerine porteye dokunuluyor.'], mu: ['musicca/yazporte.jpg', 'Yanlışta hangi notanın yazıldığını söylüyor.'],
+    hi: ['herkesicinmuzik/aralik.jpg', 'Aralığın ikinci sesi oklarla yerleştiriliyor.'], mt: ['musictheory/y-nota-kur.jpg', 'Nota oklarla taşınıyor, işareti ayrıca seçiliyor.'],
+    mo: ['muzikogretmeni/al-porte.jpg', 'Adı verilen nota çizgi ya da aralığa konuyor.'] }],
+  ['Bir bölümü verilmiş örneğin boşluğu doldurulur.', {
+    se: ['karsilastirma/st-gocur-kur.jpg', 'Göçürülmüş dörtlünün eksik notası yazılıyor.'], mu: ['musicca/gamporte.jpg', 'Gamın eksik notası; aralık sayıları üstte.'],
+    hi: ['herkesicinmuzik/olcu.jpg', 'Ölçüdeki eksik süre seçiliyor.'], mt: ['musictheory/y-iskelet.jpg', 'Akorun notaları hazır, işaretler ekleniyor.'],
+    mo: ['muzikogretmeni/oyun-olcu.jpg', 'Ölçü süre taşlarıyla dolduruluyor.'] }],
+  ['Dizi, usul ya da kalıp parçalarından kurulur.', {
+    se: ['karsilastirma/st-dizi-kur.jpg', 'Makam, alt ve üst parçası dizilerek kuruluyor.'], mu: ['musicca/y-iskelesiz.jpg', 'Yalnız ilk nota verili, gamın kalanı yazılıyor.'],
+    mi: ['mirasisaz/oyun-kasnak.jpg', 'Usul, kasnağa düm ve tek koyarak kuruluyor.'], mt: ['musictheory/y-gam-kur.jpg', 'Gamın gereken işaretleri ekleniyor.'],
+    mo: ['muzikogretmeni/oyun-dizi.jpg', 'Majör dizinin yedi sesi sırayla seçiliyor.'] }],
+  ['Duyulan aralık, dizi ya da makamın adı seçilir.', {
+    se: ['karsilastirma/st-makam-kulak.jpg', 'Duyulan dizinin makamı seçiliyor.'], mu: ['musicca/aralikkulak.jpg', 'Aralık; porte bilerek boş bırakılıyor.'],
+    mi: ['mirasisaz/kulak-aralik.jpg', 'Bakiye, tanini ya da artık ikili.'], mt: ['musictheory/al-kulak-aralik.jpg', 'On üç aralığın hepsi baştan açık.'],
+    ko: ['konservatuvar/al-aralik.jpg', 'Aralık; cevaptan sonra notası görünüyor.'], mo: ['muzikogretmeni/isitme.jpg', 'İşitme stüdyosu: referans sesten sonra gelen nota.'] }],
+  ['İki ya da üç ses art arda çalınır, aradaki fark sorulur.', {
+    se: ['karsilastirma/st-ince.jpg', 'İki beşlinin tek sesi 1 koma farklı.'], mu: ['musicca/sesperde.jpg', 'İki sesten hangisi daha tiz?'],
+    mi: ['mirasisaz/kulak-sent.jpg', 'Fark, doğru bildikçe küçülüyor.'], mo: ['muzikogretmeni/dinle.jpg', 'Ders testindeki ikinci soru.'] }],
+  ['Duyulan ezginin yazımı porteler arasından bulunur.', { se: ['karsilastirma/st-hangisi-dikte.jpg', 'Hicaz dörtlüsünden iki kısa ezgi.'], hi: ['herkesicinmuzik/melodi.jpg', 'Duyulan ezgi iki yazımdan hangisi?'] }],
+  ['Soru, alıştırma için üretilmiş sesle değil gerçek repertuvarla sorulur.', {
+    se: ['karsilastirma/st-eser.jpg', 'Gerçek bir seyir örneğinin son cümlesinden makam.'], mu: ['musicca/turler.jpg', 'Kayıttan müzik türü.'], mi: ['mirasisaz/kulak-eser.jpg', 'Ezgiden eserin adı.'] }],
+  ['Ritim dinlenir, sonra dokunarak tekrarlanır.', {
+    se: ['karsilastirma/st-usul-vur.jpg', 'Usul iki elle, düm ve tek ayrı vuruluyor.'], mu: ['musicca/taklit.jpg', 'Dinle, sonra kutuya dokun.'],
+    mi: ['mirasisaz/usulvur.jpg', 'Usul düm ve tek alanlarıyla vuruluyor.'], mo: ['muzikogretmeni/oyun-hafiza.jpg', 'Duyulan sıra dört vurmalıyla tekrarlanıyor.'] }],
+  ['Önce dinlemeden, yazılı ritim okunarak vurulur.', {
+    se: ['karsilastirma/st-desifre.jpg', 'İki ölçülük ritim; dinleme düğmesi yok.'], mu: ['musicca/ileri-swing.jpg', 'Yazılı ritim kutuya dokunarak vuruluyor.'],
+    mi: ['mirasisaz/oyun-merdiven.jpg', 'Ritim basamakları; “Sen de vur” açılınca vuruluyor.'] }],
+  ['Duyulan ezgi notaya alınır.', { se: ['karsilastirma/st-ezgi-dikte.jpg', 'İlk ses verili, kalanı porteye yazılıyor.'], hi: ['herkesicinmuzik/dikte.jpg', 'İlk nota verili, kalanı oklarla yazılıyor.'], mo: ['muzikogretmeni/dikte.jpg', 'Üç notalık ezgi, düğmelerle yazılıyor.'] }],
+  ['Duyulan ritim süre değerleriyle yazılır.', {
+    se: ['karsilastirma/st-tartim-dikte.jpg', 'Vuruşlar şehir adlarıyla diziliyor.'], mu: ['musicca/dikte.jpg', 'Süre ve sus düğmeleriyle yazılıyor.'],
+    ko: ['konservatuvar/al-ritim.jpg', 'Sonuç ekranı: seçilen ve doğru kalıp yan yana.'], mo: ['muzikogretmeni/ritim-isitme.jpg', 'Kalıp kartlarıyla; “Dikte” düğmesi ortada.'] }],
+  ['Cevap sesle verilir, uygulama perdeyi dinler.', { hi: ['herkesicinmuzik/il-keman-akort.jpg', 'Kemanın açık teli mikrofona çalınıyor.'], mi: ['mirasisaz/y-calis.jpg', 'Dizi söyleniyor ya da perde tutuluyor.'], ko: ['konservatuvar/al-ezgi.jpg', 'Ezgi dinlenip söylenerek tekrarlanıyor.'] }],
+  ['Cevap ekrandaki çalgıya dokunarak verilir.', {
+    se: ['karsilastirma/st-klavye.jpg', 'Tek tuşa dokunuluyor.'], mu: ['musicca/gampiyano.jpg', 'Gam piyanoda tamamlanıyor.'],
+    mt: ['musictheory/al-kulak-klavye.jpg', 'Duyulan ses klavyede bulunuyor.'], mo: ['muzikogretmeni/al-piyano.jpg', 'Tek tuşa dokunuluyor.'] }],
+  ['Soru başına ya da tur boyunca süre işler.', {
+    se: ['karsilastirma/st-sureli.jpg', 'Üniteyi altınlama turu: üstteki çubuk azalıyor.'], mu: ['musicca/sureli.jpg', 'Özet turu: iki dakikada on nota.'],
+    mi: ['mirasisaz/kulak-hizli.jpg', 'Hızlı test, sağ üstte süre.'], mt: ['musictheory/meydan.jpg', 'Süre sınırı ayarlardan açılıyor.'] }]
+];
+
 // İçerik dağılımı. birim: neyin sayıldığı
 const KR_PAY_AD = ['Koma, perde, çeşni', 'Makam, göçürme, ahenk', 'Usul', 'Nota ve porte', 'Ritim', 'Aralık', 'Akor ve armoni', 'Gam ve donanım', 'Dikte ve solfej', 'Çalgı, tarih, dinleme'];
 const KR_PAY = {
@@ -1470,7 +1552,7 @@ const KR_EKRAN = [
 
   const kok = document.getElementById('s-karsilastirma'), $ = id => document.getElementById(id), S = KR_SIRA, U = KR_UYG;
   const e = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const boyut = {"herkesicinmuzik/aralik.jpg":[1272,931],"herkesicinmuzik/ders.jpg":[1272,931],"herkesicinmuzik/dikte.jpg":[1272,931],"herkesicinmuzik/gitar.jpg":[1272,931],"herkesicinmuzik/il-akor-ders.jpg":[502,355],"herkesicinmuzik/il-aralik-uclu.jpg":[644,466],"herkesicinmuzik/il-doku-katman.jpg":[825,730],"herkesicinmuzik/il-keman-tini.jpg":[502,472],"herkesicinmuzik/il-makam-rast.jpg":[825,725],"herkesicinmuzik/il-ritim-konusma.jpg":[1288,931],"herkesicinmuzik/il-tarih-urmevi.jpg":[502,494],"herkesicinmuzik/melodi.jpg":[1272,931],"herkesicinmuzik/nota.jpg":[1272,931],"herkesicinmuzik/pano.jpg":[1272,931],"herkesicinmuzik/profil.jpg":[1272,931],"herkesicinmuzik/yanlis.jpg":[1272,931],"herkesicinmuzik/yol.jpg":[1272,931],"karsilastirma/se-cember.jpg":[585,1200],"karsilastirma/se-ders.jpg":[585,1200],"karsilastirma/se-dinle-tanis.jpg":[585,1200],"karsilastirma/se-donanim.jpg":[585,1200],"karsilastirma/se-ezgi-dikte.jpg":[585,1200],"karsilastirma/se-formlar.jpg":[585,1200],"karsilastirma/se-gocur-kur.jpg":[585,1200],"karsilastirma/se-hata.jpg":[585,1200],"karsilastirma/se-hesapla.jpg":[585,1200],"karsilastirma/se-isaret.jpg":[585,1200],"karsilastirma/se-kimlik.jpg":[585,1200],"karsilastirma/se-koma-dairesi.jpg":[585,1200],"karsilastirma/se-makam-kulak.jpg":[585,1200],"karsilastirma/se-porte-ad.jpg":[585,1200],"karsilastirma/se-profil.jpg":[585,1200],"karsilastirma/se-tartim-dikte.jpg":[585,1200],"karsilastirma/se-usul-vur.jpg":[585,1200],"karsilastirma/se-yol.jpg":[585,1200],"konservatuvar/al-aralik.jpg":[718,597],"konservatuvar/al-dikte.jpg":[718,597],"konservatuvar/al-ritim.jpg":[738,550],"konservatuvar/ana.jpg":[1290,888],"konservatuvar/arac-akor.jpg":[772,478],"konservatuvar/arac-gam.jpg":[772,478],"konservatuvar/calgi.jpg":[1080,783],"konservatuvar/mahur-kart.jpg":[718,612],"konservatuvar/makam-cevap.jpg":[718,642],"konservatuvar/makam.jpg":[730,629],"konservatuvar/panel.jpg":[718,685],"konservatuvar/perde.jpg":[740,760],"konservatuvar/quiz.jpg":[772,478],"konservatuvar/sinav.jpg":[738,704],"konservatuvar/temel.jpg":[772,478],"konservatuvar/usul-yazi.jpg":[738,767],"konservatuvar/usul.jpg":[728,605],"mirasisaz/ana.jpg":[1272,931],"mirasisaz/arac-aralikornek.jpg":[772,456],"mirasisaz/arac-cesni.jpg":[772,456],"mirasisaz/arac-gocurme.jpg":[772,456],"mirasisaz/arac-komadaire.jpg":[772,456],"mirasisaz/arac-perde.jpg":[772,456],"mirasisaz/formlar.jpg":[643,379],"mirasisaz/kanun.jpg":[1272,931],"mirasisaz/koma.jpg":[1272,931],"mirasisaz/kulak-nota.jpg":[772,456],"mirasisaz/kulak-seyir.jpg":[772,456],"mirasisaz/makam.jpg":[1272,931],"mirasisaz/meskhane-oda.jpg":[772,533],"mirasisaz/segah-cal.jpg":[772,456],"mirasisaz/usulvur.jpg":[1272,931],"mirasisaz/y-kasnak-ipucu.jpg":[690,378],"mirasisaz/y-merdiven.jpg":[690,432],"mirasisaz/y-yol-ilerleme.jpg":[690,345],"musicca/araclar.jpg":[1070,800],"musicca/aralikkulak.jpg":[1060,540],"musicca/aralikpiyano.jpg":[1060,560],"musicca/basarim.jpg":[773,818],"musicca/calgi.jpg":[1060,570],"musicca/dikte.jpg":[1060,580],"musicca/donanim.jpg":[1060,600],"musicca/hub.jpg":[1080,888],"musicca/solanahtari.jpg":[1060,490],"musicca/taklit.jpg":[1060,510],"musicca/turler.jpg":[1060,410],"musicca/y-akor-yaz.jpg":[664,270],"musicca/y-iskele.jpg":[664,270],"musicca/y-porte-yanlis.jpg":[664,270],"musictheory/al-akor.jpg":[784,533],"musictheory/al-kulak-aralik.jpg":[784,533],"musictheory/al-nota.jpg":[784,533],"musictheory/ders-aralik.jpg":[784,533],"musictheory/dersler.jpg":[772,533],"musictheory/y-d-aksak.jpg":[522,190],"musictheory/y-d-canada.jpg":[522,190],"musictheory/y-gam-kur.jpg":[361,321],"musictheory/y-hesap.jpg":[361,321],"musictheory/y-rapor.jpg":[540,821],"musictheory/y-reveal.jpg":[361,321],"musictheory/y-sap-akor.jpg":[239,213],"musictheory/y-surgu.jpg":[600,534],"muzikogretmeni/akor.jpg":[606,489],"muzikogretmeni/al-porte.jpg":[606,489],"muzikogretmeni/ana.jpg":[606,489],"muzikogretmeni/anim.jpg":[606,489],"muzikogretmeni/atlas.jpg":[606,489],"muzikogretmeni/calgi.jpg":[606,489],"muzikogretmeni/dikte.jpg":[606,489],"muzikogretmeni/isitme.jpg":[606,489],"muzikogretmeni/ist-karisan.jpg":[606,489],"muzikogretmeni/ist-rozet.jpg":[606,489],"muzikogretmeni/nota-yazma.jpg":[606,489],"muzikogretmeni/oyun-dizi.jpg":[606,489],"muzikogretmeni/oyun-macera.jpg":[606,489],"muzikogretmeni/ritim-atolye.jpg":[606,489],"muzikogretmeni/sinav-rapor.jpg":[606,489],"muzikogretmeni/solfej.jpg":[606,489],"muzikogretmeni/tm-anim.jpg":[606,489],"muzikogretmeni/tm-anlat.jpg":[606,489],"muzikogretmeni/tm-atolye.jpg":[606,489],"muzikogretmeni/tm-perde.jpg":[606,489]};
+  const boyut = {"herkesicinmuzik/aralik.jpg":[1272,931],"herkesicinmuzik/ders.jpg":[1272,931],"herkesicinmuzik/dikte.jpg":[1272,931],"herkesicinmuzik/gitar.jpg":[1272,931],"herkesicinmuzik/il-akor-ders.jpg":[502,355],"herkesicinmuzik/il-aralik-uclu.jpg":[644,466],"herkesicinmuzik/il-doku-katman.jpg":[825,730],"herkesicinmuzik/il-keman-akort.jpg":[837,786],"herkesicinmuzik/il-keman-tini.jpg":[502,472],"herkesicinmuzik/il-makam-rast.jpg":[825,725],"herkesicinmuzik/il-ritim-konusma.jpg":[1288,931],"herkesicinmuzik/il-ritim-test.jpg":[1288,931],"herkesicinmuzik/il-tarih-urmevi.jpg":[502,494],"herkesicinmuzik/klavyesoru.jpg":[1272,931],"herkesicinmuzik/melodi.jpg":[1272,931],"herkesicinmuzik/nota.jpg":[1272,931],"herkesicinmuzik/olcu.jpg":[1272,931],"herkesicinmuzik/pano.jpg":[1272,931],"herkesicinmuzik/profil.jpg":[1272,931],"herkesicinmuzik/yanlis.jpg":[1272,931],"herkesicinmuzik/yol.jpg":[1272,931],"karsilastirma/mo-dogru-yanlis.jpg":[598,153],"karsilastirma/se-cember.jpg":[585,1200],"karsilastirma/se-ders.jpg":[585,1200],"karsilastirma/se-dinle-tanis.jpg":[585,1200],"karsilastirma/se-donanim.jpg":[585,1200],"karsilastirma/se-ezgi-dikte.jpg":[585,1200],"karsilastirma/se-formlar.jpg":[585,1200],"karsilastirma/se-gocur-kur.jpg":[585,1200],"karsilastirma/se-hata.jpg":[585,1200],"karsilastirma/se-hesapla.jpg":[585,1200],"karsilastirma/se-isaret.jpg":[585,1200],"karsilastirma/se-kimlik.jpg":[585,1200],"karsilastirma/se-koma-dairesi.jpg":[585,1200],"karsilastirma/se-makam-kulak.jpg":[585,1200],"karsilastirma/se-porte-ad.jpg":[585,1200],"karsilastirma/se-profil.jpg":[585,1200],"karsilastirma/se-tartim-dikte.jpg":[585,1200],"karsilastirma/se-usul-vur.jpg":[585,1200],"karsilastirma/se-yol.jpg":[585,1200],"karsilastirma/st-ad-porte.jpg":[585,612],"karsilastirma/st-ben-kimim.jpg":[585,647],"karsilastirma/st-bilgi.jpg":[585,552],"karsilastirma/st-desifre.jpg":[585,895],"karsilastirma/st-dizi-kur.jpg":[585,1103],"karsilastirma/st-dogru-yanlis.jpg":[585,520],"karsilastirma/st-eser.jpg":[585,550],"karsilastirma/st-ezgi-dikte.jpg":[585,828],"karsilastirma/st-gocur-kur.jpg":[585,1096],"karsilastirma/st-hangisi-dikte.jpg":[585,708],"karsilastirma/st-hata-bul.jpg":[585,691],"karsilastirma/st-ince.jpg":[585,642],"karsilastirma/st-klavye.jpg":[585,757],"karsilastirma/st-makam-kulak.jpg":[585,555],"karsilastirma/st-porte-ad.jpg":[585,705],"karsilastirma/st-porteye-yaz.jpg":[585,750],"karsilastirma/st-sema.jpg":[585,584],"karsilastirma/st-sinif.jpg":[585,796],"karsilastirma/st-sureli.jpg":[585,787],"karsilastirma/st-tartim-dikte.jpg":[585,700],"karsilastirma/st-usul-vur.jpg":[585,1000],"konservatuvar/al-aralik.jpg":[718,597],"konservatuvar/al-dikte.jpg":[718,597],"konservatuvar/al-ezgi.jpg":[718,629],"konservatuvar/al-ritim.jpg":[738,550],"konservatuvar/ana.jpg":[1290,888],"konservatuvar/arac-akor.jpg":[772,478],"konservatuvar/arac-gam.jpg":[772,478],"konservatuvar/calgi.jpg":[1080,783],"konservatuvar/mahur-kart.jpg":[718,612],"konservatuvar/makam-cevap.jpg":[718,642],"konservatuvar/makam.jpg":[730,629],"konservatuvar/panel.jpg":[718,685],"konservatuvar/perde.jpg":[740,760],"konservatuvar/quiz-soru.jpg":[772,478],"konservatuvar/quiz.jpg":[772,478],"konservatuvar/sinav.jpg":[738,704],"konservatuvar/temel.jpg":[772,478],"konservatuvar/usul-yazi.jpg":[738,767],"konservatuvar/usul.jpg":[728,605],"mirasisaz/ana.jpg":[1272,931],"mirasisaz/arac-aralikornek.jpg":[772,456],"mirasisaz/arac-cesni.jpg":[772,456],"mirasisaz/arac-gocurme.jpg":[772,456],"mirasisaz/arac-komadaire.jpg":[772,456],"mirasisaz/arac-perde.jpg":[772,456],"mirasisaz/formlar.jpg":[643,379],"mirasisaz/kanun.jpg":[1272,931],"mirasisaz/koma.jpg":[1272,931],"mirasisaz/kulak-aralik.jpg":[772,456],"mirasisaz/kulak-eser.jpg":[772,456],"mirasisaz/kulak-hizli.jpg":[772,456],"mirasisaz/kulak-nota.jpg":[772,456],"mirasisaz/kulak-sent.jpg":[772,456],"mirasisaz/kulak-seyir.jpg":[772,456],"mirasisaz/makam.jpg":[1272,931],"mirasisaz/meskhane-oda.jpg":[772,533],"mirasisaz/oyun-kasnak.jpg":[772,456],"mirasisaz/oyun-merdiven.jpg":[772,456],"mirasisaz/segah-cal.jpg":[772,456],"mirasisaz/usulvur.jpg":[1272,931],"mirasisaz/y-calis.jpg":[1148,539],"mirasisaz/y-kasnak-ipucu.jpg":[690,378],"mirasisaz/y-merdiven.jpg":[690,432],"mirasisaz/y-yol-ilerleme.jpg":[690,345],"musicca/araclar.jpg":[1070,800],"musicca/aralikkulak.jpg":[1060,540],"musicca/aralikpiyano.jpg":[1060,560],"musicca/basarim.jpg":[773,818],"musicca/calgi.jpg":[1060,570],"musicca/dikte.jpg":[1060,580],"musicca/donanim.jpg":[1060,600],"musicca/gampiyano.jpg":[1060,515],"musicca/gamporte.jpg":[1060,490],"musicca/hub.jpg":[1080,888],"musicca/il-yaz.jpg":[1290,640],"musicca/ileri-calgi.jpg":[784,533],"musicca/ileri-swing.jpg":[784,533],"musicca/sesperde.jpg":[1060,490],"musicca/solanahtari.jpg":[1060,490],"musicca/sureli.jpg":[1060,520],"musicca/taklit.jpg":[1060,510],"musicca/turler.jpg":[1060,410],"musicca/y-akor-yaz.jpg":[664,270],"musicca/y-iskele.jpg":[664,270],"musicca/y-iskelesiz.jpg":[664,270],"musicca/y-porte-yanlis.jpg":[664,270],"musicca/yazporte.jpg":[1060,490],"musictheory/al-akor.jpg":[784,533],"musictheory/al-klavye.jpg":[784,533],"musictheory/al-kulak-aralik.jpg":[784,533],"musictheory/al-kulak-klavye.jpg":[784,533],"musictheory/al-nota.jpg":[784,533],"musictheory/ders-aralik.jpg":[784,533],"musictheory/dersler.jpg":[772,533],"musictheory/meydan.jpg":[784,533],"musictheory/y-d-aksak.jpg":[522,190],"musictheory/y-d-canada.jpg":[522,190],"musictheory/y-gam-kur.jpg":[361,321],"musictheory/y-hesap.jpg":[361,321],"musictheory/y-iskelet.jpg":[600,450],"musictheory/y-nota-kur.jpg":[600,450],"musictheory/y-rapor.jpg":[540,821],"musictheory/y-reveal.jpg":[361,321],"musictheory/y-sap-akor.jpg":[239,213],"musictheory/y-surgu.jpg":[600,534],"muzikogretmeni/akor.jpg":[606,489],"muzikogretmeni/al-piyano.jpg":[606,489],"muzikogretmeni/al-porte.jpg":[606,489],"muzikogretmeni/ana.jpg":[606,489],"muzikogretmeni/anim.jpg":[606,489],"muzikogretmeni/atlas.jpg":[606,489],"muzikogretmeni/calgi.jpg":[606,489],"muzikogretmeni/dikte.jpg":[606,489],"muzikogretmeni/dinle.jpg":[606,489],"muzikogretmeni/halat.jpg":[606,489],"muzikogretmeni/isitme.jpg":[606,489],"muzikogretmeni/ist-karisan.jpg":[606,489],"muzikogretmeni/ist-rozet.jpg":[606,489],"muzikogretmeni/nota-yazma.jpg":[606,489],"muzikogretmeni/oyun-avci.jpg":[606,489],"muzikogretmeni/oyun-dizi.jpg":[606,489],"muzikogretmeni/oyun-hafiza.jpg":[606,489],"muzikogretmeni/oyun-macera.jpg":[606,489],"muzikogretmeni/oyun-olcu.jpg":[606,489],"muzikogretmeni/quiz.jpg":[606,489],"muzikogretmeni/ritim-atolye.jpg":[606,489],"muzikogretmeni/ritim-isitme.jpg":[606,489],"muzikogretmeni/sinav-rapor.jpg":[606,489],"muzikogretmeni/solfej.jpg":[606,489],"muzikogretmeni/tm-anim.jpg":[606,489],"muzikogretmeni/tm-anlat.jpg":[606,489],"muzikogretmeni/tm-atolye.jpg":[606,489],"muzikogretmeni/tm-perde.jpg":[606,489]};
   const azHareket = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const puan = (u, a) => Math.round(KR_ALAN[a].o.reduce((t, o) => t + o[S.indexOf(u) + 1][0], 0) / 15 * 100);
   const P = {}; S.forEach(u => { P[u] = KR_ALAN.map((_, a) => puan(u, a)); });
@@ -1589,12 +1671,36 @@ const KR_EKRAN = [
   }
 
   // ---- soru biçimleri ----
+  const tipDug = (t, u) => { const n = KR_TIP.indexOf(t); return `<button type="button" class="krTd" data-t="${n}"${u ? ` data-u="${u}" aria-label="${e(U[u].ad)}: ${t[1]}, ekranı göster"` : ''} aria-haspopup="dialog">${u ? '✓' : t[1]}</button>`; };
+  // biçimin her uygulamadaki ekranı: seçili çift önde, sonra ötekiler
+  const pen = $('krPen');
+  let penSira = 0;
+  function pencere(n, u) {
+    penSira = (n + KR_TIP.length) % KR_TIP.length;
+    const t = KR_TIP[penSira], [acik, g] = KR_TIP_G[penSira], sira = [D.a, D.b, ...S.filter(x => x !== D.a && x !== D.b)];
+    const var_ = sira.filter(x => t[2][S.indexOf(x)] === '1'), gor = var_.filter(x => g[x]), siz = var_.filter(x => !g[x]), yok = sira.filter(x => !var_.includes(x)), ad = L => L.map(x => e(U[x].ad)).join(', ');
+    $('krPenAd').textContent = t[1]; $('krPenAcik').textContent = acik; $('krPenNo').textContent = `${penSira + 1} / ${KR_TIP.length}`;
+    $('krPenIc').innerHTML = `<div class="krPenIz n${Math.min(gor.length, 4)}">${gor.map(x => `<div class="krPk ${sinif(x)}${x === u ? ' vur' : ''}" data-u="${x}"><h4>${e(U[x].ad)}</h4>${fig(g[x][0], g[x][1])}</div>`).join('')}</div>`
+      + (siz.length ? `<p class="krNot">${ad(siz)}: bu biçim var, ekran görüntüsü elimizde yok.</p>` : '') + (yok.length ? `<p class="krNot">Bu biçimi görmediklerimiz: ${ad(yok)}.</p>` : '');
+    if (!pen.open) pen.showModal();
+    $('krPenIc').scrollTop = 0;
+    const h = u && $('krPenIc').querySelector(`[data-u=${u}]`);
+    if (h) h.scrollIntoView({ block: 'nearest' });
+  }
+  $('kr-tip').addEventListener('click', o => { const b = o.target.closest('.krTd'); if (b) pencere(+b.dataset.t, b.dataset.u); });
+  pen.addEventListener('click', o => {
+    const b = o.target.closest('button');
+    if (o.target === pen || (b && b.dataset.kapat !== undefined)) pen.close();
+    else if (b && b.dataset.yon) pencere(penSira + +b.dataset.yon);
+  });
+  pen.addEventListener('keydown', o => { if (o.key === 'ArrowLeft') pencere(penSira - 1); if (o.key === 'ArrowRight') pencere(penSira + 1); });
+  addEventListener('hashchange', () => pen.close());
   function tipler() {
-    const v = u => t => t[2][S.indexOf(u)] === '1', A = v(D.a), B = v(D.b), li = L => L.length ? `<ul>${L.map(t => `<li>${t[1]}</li>`).join('')}</ul>` : '<p class="krNot">Yok</p>';
+    const v = u => t => t[2][S.indexOf(u)] === '1', A = v(D.a), B = v(D.b), li = L => L.length ? `<ul>${L.map(t => `<li>${tipDug(t)}</li>`).join('')}</ul>` : '<p class="krNot">Yok</p>';
     const kutu = (c, ad, L) => `<div class="${c}"><h3><b>${L.length}</b>${ad}</h3>${li(L)}</div>`;
     $('krKume').innerHTML = kutu('yA', `yalnız ${e(U[D.a].ad)}`, KR_TIP.filter(t => A(t) && !B(t))) + kutu('yO', 'ikisinde de', KR_TIP.filter(t => A(t) && B(t))) + kutu('yB', `yalnız ${e(U[D.b].ad)}`, KR_TIP.filter(t => !A(t) && B(t)));
     let g = '';
-    $('krTipTablo').innerHTML = basS('Soru biçimi') + '<tbody>' + KR_TIP.map(t => { const b = t[0] !== g ? `<tr><th colspan="8">${t[0]}</th></tr>` : ''; g = t[0]; return b + `<tr><td>${t[1]}</td>${S.map((u, i) => `<td class="${t[2][i] === '1' ? 'm' : 'y'}${hucre(u)}">${t[2][i] === '1' ? '✓' : '–'}</td>`).join('')}</tr>`; }).join('') + `<tr><th>Toplam</th>${S.map((u, i) => `<th class="m${hucre(u)}">${KR_TIP.filter(t => t[2][i] === '1').length}</th>`).join('')}</tr></tbody>`;
+    $('krTipTablo').innerHTML = basS('Soru biçimi') + '<tbody>' + KR_TIP.map(t => { const b = t[0] !== g ? `<tr><th colspan="8">${t[0]}</th></tr>` : ''; g = t[0]; return b + `<tr><td>${tipDug(t)}</td>${S.map((u, i) => `<td class="${t[2][i] === '1' ? 'm' : 'y'}${hucre(u)}">${t[2][i] === '1' ? tipDug(t, u) : '–'}</td>`).join('')}</tr>`; }).join('') + `<tr><th>Toplam</th>${S.map((u, i) => `<th class="m${hucre(u)}">${KR_TIP.filter(t => t[2][i] === '1').length}</th>`).join('')}</tr></tbody>`;
   }
   const basS = ilk => `<thead><tr><th>${ilk}</th>${S.map(u => `<th class="${hucre(u).trim()}">${e(U[u].ad)}</th>`).join('')}</tr></thead>`;
 
