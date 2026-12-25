@@ -14,18 +14,50 @@ const DK_DO = 28;
 const DK_SURE = { 1: 'sekizlik', 2: 'dörtlük', 3: 'noktalı dörtlük', 4: 'ikilik' };
 const DK_OLCU = { '2/4': 4, '4/4': 8, '3/4': 6, '5/8': 5, '7/8': 7, '9/8': 9 };   // sekizlik sayısı (3.5: Semai ve aksak usuller)
 
-function dkHz(s) {
+// 0.37: Batı yarım sesleri. Notada a: '#' | 'b' | null = duyulan (etkin) değiştirme. Yazıcıda w = öğrencinin yazdığı işaret
+// ('#', 'b', 'n' natürel, null işaretsiz); bir işaret ölçü sonuna kadar (ölçüsüz ezgide ezgi sonuna kadar) aynı notayı etkiler.
+const DK_ARIZA = { '#': 1, 'b': -1 };
+const DK_ARIZA_AD = { '#': '♯', 'b': '♭', 'n': '♮' };
+function dkYarim(s, a) {
   const o = Math.floor(s / 7), h = ((s % 7) + 7) % 7;
-  const midi = 12 * (o + 1) + YARIM_TABAN[h];
-  return 440 * Math.pow(2, (midi - 69) / 12);
+  return 12 * (o + 1) + YARIM_TABAN[h] + (DK_ARIZA[a] || 0);
 }
-function dkAd(s) { return HARF_AD[((s % 7) + 7) % 7] + (s >= 35 ? '’' : ''); }
+function dkHz(s, a) { return 440 * Math.pow(2, (dkYarim(s, a) - 69) / 12); }
+function dkAd(s, a) { return HARF_AD[((s % 7) + 7) % 7] + (a === '#' || a === 'b' ? DK_ARIZA_AD[a] : '') + (s >= 35 ? '’' : ''); }
+// Yazılan işaretlerden duyulan değiştirmeleri çıkar (ölçü çizgisinde sıfırlanır)
+function dkEtkin(notalar, olcu) {
+  const uz = olcu ? DK_OLCU[olcu] : 0;
+  let durum = {}, t = 0;
+  return notalar.map(function (n) {
+    if (uz && t % uz === 0) durum = {};
+    t += n.d;
+    if (n.s == null) return null;
+    if (n.w === '#' || n.w === 'b') durum[n.s] = n.w;
+    else if (n.w === 'n') durum[n.s] = null;
+    return durum[n.s] || null;
+  });
+}
+// Porteye yazılacak işaretler. Notalarda w varsa (yazıcı) o, yoksa duyulandan: gerekli işaret ve geri dönüşte ♮
+function dkIsaretler(M) {
+  const L = M.notalar;
+  if (L.some(function (n) { return n.w !== undefined; })) return L.map(function (n) { return n.w || null; });
+  const uz = M.olcu ? DK_OLCU[M.olcu] : 0;
+  let durum = {}, t = 0;
+  return L.map(function (n) {
+    if (uz && t % uz === 0) durum = {};
+    t += n.d;
+    if (n.s == null) return null;
+    const e = n.a || null, onceki = durum[n.s] || null;
+    durum[n.s] = e;
+    return e === onceki ? null : (e || 'n');
+  });
+}
 // 3.5: Türk müziği diktesi. M.sis = { don: [donanım notaları], a: { harf: işaret }, kararK, kararAd, ad } ise sesler komayla çalınır,
 // donanım anahtardan sonra çizilir ve notalar perde adıyla anılır. M.grup = [2, 3…] aksak usulün sekizlik grupları.
 function dkNota(M, s) { const hh = ((s % 7) + 7) % 7; return { h: hh, o: Math.floor(s / 7), a: (M && M.sis && M.sis.a[hh]) || null }; }
 function dkKoma(M, s) { return komaOf(dkNota(M, s)); }
-function dkAdM(M, s) {
-  if (!M || !M.sis) return dkAd(s);
+function dkAdM(M, s, a) {
+  if (!M || !M.sis) return M && M.ton && typeof bdAd === 'function' ? bdAd(M.ton, s, a) : dkAd(s, a);
   const p = KOMADAN_PERDE[dkKoma(M, s)];
   return p ? p.ad : dkAd(s);
 }
@@ -38,7 +70,7 @@ function dkVurusBaslari(M) {
 }
 function dkOnsetler(L) { const o = []; let t = 0; L.forEach(function (n) { o.push(t); t += n.d; }); return o; }
 function dkToplam(L) { return L.reduce(function (t, n) { return t + n.d; }, 0); }
-function dkKopya(M) { return { olcu: M.olcu, sis: M.sis, grup: M.grup, notalar: M.notalar.map(function (n) { return { s: n.s, d: n.d }; }) }; }
+function dkKopya(M) { return { olcu: M.olcu, sis: M.sis, grup: M.grup, ton: M.ton, notalar: M.notalar.map(function (n) { return n.a ? { s: n.s, d: n.d, a: n.a } : { s: n.s, d: n.d }; }) }; }
 
 // ---------- ÇİZİM ----------
 // M: { olcu: '2/4' | '4/4' | null, notalar: [{s, d}] }
@@ -48,10 +80,12 @@ function dkYerlesim(M, o) {
   const olcuUz = M.olcu ? DK_OLCU[M.olcu] : 0;
   let x = (M.olcu ? 82 : 64) + dkDonEn(M);
   const kol = [], cizgi = [];
+  const isr = o.isaretler || dkIsaretler(M);   // 0.37: işaretli nota için yer aç
   let t = 0;
   M.notalar.forEach(function (n, i) {
-    const w = 26 + 8 * n.d;
-    kol.push({ i: i, x: x + 12, w: w, t: t });
+    const ek = isr[i] ? 13 : 0;
+    const w = 26 + 8 * n.d + ek;
+    kol.push({ i: i, x: x + 12 + ek, w: w, t: t, isaret: isr[i] || null });
     x += w; t += n.d;
     if (olcuUz && t % olcuUz === 0 && i < M.notalar.length - 1) { cizgi.push(x + 2); x += 12; }
   });
@@ -105,6 +139,7 @@ function dkCiz(M, o) {
     const ns = bosNota ? 32 : n.s;
     const y = notaY(ns);
     ekCizgiler(g, nx, y, null);
+    if (k.isaret && !bosNota) svgGlif(g, ARIZA_GLIF[k.isaret], nx - 16, y, null, 36);   // 0.37: ♯ ♭ ♮
     const bos = n.d >= 4;
     g.appendChild(svgEl('ellipse', { cx: nx, cy: y, rx: 6.6, ry: 4.9, transform: 'rotate(-20 ' + nx + ' ' + y + ')', fill: bos ? 'none' : 'currentColor', stroke: 'currentColor', 'stroke-width': bos ? 1.8 : 1, 'stroke-dasharray': bosNota ? '3 2' : 'none' }));
     if (n.d === 3) g.appendChild(svgEl('circle', { cx: nx + 11, cy: y - (ns % 2 === 0 ? 5 : 0), r: 2, fill: 'currentColor' }));
@@ -176,7 +211,7 @@ function dkOlaylar(M, o) {
     sekSay += n.d;
     const sure = i === M.notalar.length - 1 ? Math.max(d, 1.0) : d * 0.92;
     if (M.sis && o.s == null) L.push({ k: dkKoma(M, n.s), t: t, d: sure });
-    else L.push({ hz: dkHz(o.s != null ? o.s : n.s), t: t, d: sure, v: vurgu });
+    else L.push({ hz: o.s != null ? dkHz(o.s) : dkHz(n.s, n.a), t: t, d: sure, v: vurgu });
     t += d;
   });
   return L;
@@ -185,6 +220,11 @@ function dkDinle(M, o) {
   const ol = dkOlaylar(M, o);
   if (M.sis && !(o && o.s != null)) return kulakDinle([{ olaylar: ol }], { karar: M.sis.kararK, oto: kulakArdArda([ol, ol], 1.1), ara: 1.1 });
   if (o && o.kararsiz) { const dd = kulakDinle([{ olaylar: ol }], { bati: true, oto: kulakArdArda([ol, ol], 1.1), ara: 1.1 }); return dd; }
+  // 0.37: Batı dikte aracı. M.ton = { karar, kararAd, kadans: [olay] | null }: karar sesi tonun durağı; ilk çalışta istenirse önce kadans
+  if (M.ton) {
+    const T = M.ton;
+    return kulakDinle([{ olaylar: ol }], { bati: true, kararOlay: [{ hz: dkHz(T.karar), t: 0, d: 1.2 }], kararAd: T.kararAd, oto: kulakArdArda(T.kadans ? [T.kadans, ol, ol] : [ol, ol], 1.1), ara: 1.1 });
+  }
   return kulakDinle([{ olaylar: ol }], { bati: true, kararOlay: [{ hz: dkHz(DK_DO), t: 0, d: 1.2 }], kararAd: 'Do', oto: kulakArdArda([ol, ol], 1.1), ara: 1.1 });
 }
 function dkGeri(M, o, yazilanF) {
@@ -301,20 +341,28 @@ function dkEzgi(L) {
       if (!sure) continue;
       const ses = dkSesler(sure.length, L.ses);
       if (!ses) continue;
-      return { olcu: R.olcu, sis: L.sis, grup: R.grup, notalar: sure.map(function (x, i) { return { s: ses[i], d: x }; }) };
+      const M1 = { olcu: R.olcu, sis: L.sis, grup: R.grup, notalar: sure.map(function (x, i) { return { s: ses[i], d: x }; }) };
+      if (L.ton) M1.ton = L.ton;
+      if (L.donustur && !L.donustur(M1, L)) continue;   // 0.37: yarım sesler (bdikte.js)
+      return M1;
     }
     const say = L.say[0] + Math.floor(Math.random() * (L.say[1] - L.say[0] + 1));
     const ses = dkSesler(say, L.ses);
-    if (ses) return { olcu: null, sis: L.sis, notalar: ses.map(function (s) { return { s: s, d: 2 }; }) };
+    if (!ses) continue;
+    const M2 = { olcu: null, sis: L.sis, notalar: ses.map(function (s) { return { s: s, d: 2 }; }) };
+    if (L.ton) M2.ton = L.ton;
+    if (L.donustur && !L.donustur(M2, L)) continue;
+    return M2;
   }
   throw new Error('dikte: ezgi üretilemedi');
 }
-function dkMetin(M) { return M.notalar.map(function (n) { return dkAdM(M, n.s) + (M.olcu ? ' (' + DK_SURE[n.d] + ')' : ''); }).join(', '); }
-function dkKisa(M) { return M.notalar.map(function (n) { return dkAdM(M, n.s); }).join(' – '); }
-function dkIlkAd(M) { return M.sis ? dkAdM(M, M.notalar[0].s) : 'Do'; }
+function dkMetin(M) { return M.notalar.map(function (n) { return dkAdM(M, n.s, n.a) + (M.olcu ? ' (' + DK_SURE[n.d] + ')' : ''); }).join(', '); }
+function dkKisa(M) { return M.notalar.map(function (n) { return dkAdM(M, n.s, n.a); }).join(' – '); }
+function dkIlkAd(M) { return M.sis || M.ton ? dkAdM(M, M.notalar[0].s, M.notalar[0].a) : 'Do'; }
 function dkBaslik(L) { return L.sis && L.sis.ad ? L.sis.ad + ' · ' : ''; }
 // Bir notanın sesini (ilk nota hariç) küme içinde komşu bir sesle değiştir
 function dkDegistir(M, L, yasak) {
+  if (L.degistir) { const Y = L.degistir(M, L, yasak); if (Y) return Y; }   // 0.37: yarım seste değişiklik (bdikte.js)
   const kume = L.ses.kume;
   for (let d = 0; d < 40; d++) {
     const i = 1 + Math.floor(Math.random() * (M.notalar.length - 1));
@@ -323,13 +371,14 @@ function dkDegistir(M, L, yasak) {
     if (!ad.length) continue;
     const V = dkKopya(M);
     V.notalar[i].s = rastgele(ad);
-    const im = V.notalar.map(function (n) { return n.s; }).join(',');
+    delete V.notalar[i].a;
+    const im = dkImza(V);
     if (yasak && yasak.indexOf(im) >= 0) continue;
     return { M: V, i: i, imza: im };
   }
   return null;
 }
-function dkImza(M) { return M.notalar.map(function (n) { return n.s; }).join(','); }
+function dkImza(M) { return M.notalar.map(function (n) { return n.s + (n.a || ''); }).join(','); }
 
 // ---------- SORU TİPLERİ ----------
 function dqYon(L) {
@@ -387,7 +436,7 @@ function dqHata(L) {
     alt: '👂 ' + (L.sis ? dkBaslik(L) + 'çalınan bir notada farklı. Hangisi?' : 'Çalınan, yazılandan bir notada farklı. Hangisi?'),
     dinle: dkDinle(v.M, o),
     siklar: siklar, sirali: true, dogru: 'n' + (v.i + 1), dogruMetin: (v.i + 1) + '. nota',
-    aciklama: (v.i + 1) + '. nota yazıda <b>' + dkAdM(M, M.notalar[v.i].s) + '</b>, çalınan <b>' + dkAdM(M, v.M.notalar[v.i].s) + '</b>.',
+    aciklama: (v.i + 1) + '. nota yazıda <b>' + dkAdM(M, M.notalar[v.i].s, M.notalar[v.i].a) + '</b>, çalınan <b>' + dkAdM(M, v.M.notalar[v.i].s, v.M.notalar[v.i].a) + '</b>.',
     geriEk: function (q) {
       const kap = dkGeri(v.M, o)(q);
       const b = h('button', { class: 'cip kulakParca', type: 'button' }, '🔊 Yazılan');
@@ -409,7 +458,7 @@ function dqEksik(L, kac) {
     soru: { metin: L.sis ? '👂 ' + dkBaslik(L) + (bos.length > 1 ? bos.length + ' eksik nota' : 'eksik nota') : '👂 Eksik ' + (bos.length > 1 ? bos.length + ' notayı' : 'notayı') + ' yaz', kucuk: true },
     alt: L.sis ? 'Soru işaretine dokun, sürükleyerek sesi bul' : 'Soru işaretli yere dokun, sesi yukarı-aşağı sürükleyerek bul',
     dinle: dkDinle(M, o),
-    melodi: { mod: 'eksik', M: M, bos: bos, sMin: L.sMin || 26, sMax: L.sMax || 37 },
+    melodi: { mod: 'eksik', M: M, bos: bos, sMin: L.sMin || 26, sMax: L.sMax || 37, isaret: !!L.isaret },
     dogruMetin: dkKisa(M), aciklama: 'Ezgi: <b>' + dkKisa(M) + '</b>.',
     geriEk: dkGeri(M, o, function (q) { return q.dikteDeger ? { olcu: M.olcu, notalar: q.dikteDeger } : null; })
   };
@@ -435,9 +484,9 @@ function dqTam(L) {
   return {
     oge: null, kulak: true, tip: 'melodi',
     soru: { metin: L.sis ? '👂 ' + dkBaslik(L) + (ritimli ? (L.usulAd ? L.usulAd(M) + ' ' : '') + M.olcu + ' · ' + (dkToplam(M.notalar) / DK_OLCU[M.olcu]) + ' ölçü yaz' : M.notalar.length + ' nota yaz') : '👂 Duyduğun ezgiyi yaz' + (ritimli ? ' · ' + M.olcu + ' · ' + (dkToplam(M.notalar) / DK_OLCU[M.olcu]) + ' ölçü' : ' · ' + M.notalar.length + ' nota'), kucuk: true },
-    alt: L.sis ? 'İlk ses ' + dkIlkAd(M) + (ritimli ? '. Süreyi seç, + sütununa dokun' : '. + sütununa dokun, sürükleyerek düzelt') : ritimli ? 'İlk ses Do. Süreyi seç, porteye dokunarak notayı ekle, sürükleyerek yerini düzelt' : 'İlk ses Do verildi. Porteye dokunarak notaları ekle, sürükleyerek düzelt',
+    alt: L.sis ? 'İlk ses ' + dkIlkAd(M) + (ritimli ? '. Süreyi seç, + sütununa dokun' : '. + sütununa dokun, sürükleyerek düzelt') : ritimli ? 'İlk ses ' + dkIlkAd(M) + '. Süreyi seç, porteye dokunarak notayı ekle, sürükleyerek yerini düzelt' : 'İlk ses ' + dkIlkAd(M) + ' verildi. Porteye dokunarak notaları ekle, sürükleyerek düzelt',
     dinle: dkDinle(M, o),
-    melodi: { mod: 'tam', M: M, sureler: ritimli ? L.sureler : null, sMin: L.sMin || 26, sMax: L.sMax || 37 },
+    melodi: { mod: 'tam', M: M, sureler: ritimli ? L.sureler : null, sMin: L.sMin || 26, sMax: L.sMax || 37, isaret: !!L.isaret },
     dogruMetin: dkKisa(M), aciklama: 'Ezgi: <b>' + dkMetin(M) + '</b>.',
     geriEk: dkGeri(M, o, function (q) { return q.dikteDeger ? { olcu: M.olcu, notalar: q.dikteDeger } : null; })
   };
@@ -458,16 +507,18 @@ function dkUretici(L, tipler) {
 }
 
 // ---------- PORTEYE YAZMA BİLEŞENİ (motor.js: tip 'melodi') ----------
-// cfg: { mod: 'tam' | 'eksik' | 'tartim', M (beklenen), bos, sureler, sMin, sMax, degisince }
+// cfg: { mod: 'tam' | 'eksik' | 'tartim', M (beklenen), bos, sureler, sMin, sMax, isaret (0.37: ♯ ♭ ♮ paleti), degisince }
 function melodiYazici(cfg) {
   const M = cfg.M, olcu = M.olcu, olcuUz = olcu ? DK_OLCU[olcu] : 0;
   const hedef = dkToplam(M.notalar);
   const sureli = !!cfg.sureler;
-  let N;   // [{s, d, kS, kD, bos}]
-  if (cfg.mod === 'eksik') N = M.notalar.map(function (n, i) { const b = cfg.bos.indexOf(i) >= 0; return { s: b ? null : n.s, d: n.d, kS: !b, kD: true, bos: b }; });
+  const gor = dkIsaretler(M);   // verilen notaların yazılı işaretleri
+  let N;   // [{s, d, w, kS, kD, bos}]
+  if (cfg.mod === 'eksik') N = M.notalar.map(function (n, i) { const b = cfg.bos.indexOf(i) >= 0; return { s: b ? null : n.s, d: n.d, w: b ? null : gor[i], kS: !b, kD: true, bos: b }; });
   else if (cfg.mod === 'tartim') N = [];
-  else N = [{ s: M.notalar[0].s, d: sureli ? 2 : 2, kS: true, kD: !sureli }];
+  else N = [{ s: M.notalar[0].s, d: sureli ? 2 : 2, w: gor[0], kS: true, kD: !sureli }];
   let aktif = cfg.mod === 'eksik' ? N.findIndex(function (n) { return n.bos; }) : -1;
+  let son = -1;   // 0.37: en son eklenen ya da düzeltilen nota; işaret düğmesi ona uygulanır
   let secSure = 2, kilitli = false, renk = null;
   const kap = h('div', { class: 'yerlestir dkYazici' });
   const svgKap = h('div', { class: 'dkPorteKap' });
@@ -485,6 +536,7 @@ function melodiYazici(cfg) {
     return t <= hedef;
   };
   const sigar = function (d) { const t = toplam(); if (t + d > hedef) return false; return !olcuUz || (t % olcuUz) + d <= olcuUz; };
+  const cizimNotalari = function () { return N.map(function (n) { return cfg.mod === 'tartim' ? { s: n.s, d: n.d } : { s: n.s, d: n.d, w: n.w || null }; }); };
   let svg = null;
   function ciz() {
     bosalt(svgKap);
@@ -493,24 +545,26 @@ function melodiYazici(cfg) {
     const R = {};
     if (renk) Object.assign(R, renk);
     else N.forEach(function (n, i) { if (n.bos && n.s != null) R[i] = 'var(--secim)'; else if (!n.kS && cfg.mod === 'tam') R[i] = 'var(--secim)'; });
-    svg = dkCiz({ olcu: olcu, sis: M.sis, grup: M.grup, notalar: N.map(function (n) { return { s: n.s, d: n.d }; }) }, { etkilesim: !kilitli, aktif: kilitli ? null : aktif, hayalet: !kilitli && hayaletVar(), bos: bosMap, renk: R, enAz: 240 });
+    svg = dkCiz({ olcu: olcu, sis: M.sis, grup: M.grup, notalar: cizimNotalari() }, { etkilesim: !kilitli, aktif: kilitli ? null : aktif, hayalet: !kilitli && hayaletVar(), bos: bosMap, renk: R, enAz: 240 });
     svgKap.appendChild(svg);
     baglaSvg();
     bilgiYaz();
     paletGuncelle();
     if (cfg.degisince) cfg.degisince();
   }
+  function notaAdi(i) { const E = dkEtkin(N, olcu); return dkAdM(M, N[i].s, E[i]); }
   function bilgiYaz() {
     if (kilitli) { bilgi.textContent = ''; return; }
     const kalan = hedef - toplam();
     let m = '';
     if (cfg.mod === 'tartim') m = kalan > 0 ? 'Süre düğmelerine sırayla dokun · kalan ' + kalanMetni(kalan) : 'Tamam; kontrol et';
-    else if (cfg.mod === 'eksik') { const n = N[aktif]; m = n ? (aktif + 1) + '. nota: ' + (n.s == null ? 'porteye dokun' : dkAdM(M, n.s) + ' (sürükleyerek düzelt)') : ''; }
+    else if (cfg.mod === 'eksik') { const n = N[aktif]; m = n ? (aktif + 1) + '. nota: ' + (n.s == null ? 'porteye dokun' : notaAdi(aktif) + ' (sürükleyerek düzelt)') : ''; }
     else {
       const n = aktif >= 0 ? N[aktif] : null;
-      if (n) m = (aktif + 1) + '. nota: ' + dkAdM(M, n.s) + (sureli ? ' · ' + DK_SURE[n.d] : '') + (n.kS ? ' (ilk ses verildi' + (sureli ? '; süresini seçebilirsin)' : ')') : ' · sürükleyerek düzelt');
+      if (n) m = (aktif + 1) + '. nota: ' + notaAdi(aktif) + (sureli ? ' · ' + DK_SURE[n.d] : '') + (n.kS ? ' (ilk ses verildi' + (sureli ? '; süresini seçebilirsin)' : ')') : ' · sürükleyerek düzelt');
       else m = kalan > 0 ? (sureli ? 'Süreyi seç, + sütununa dokun' : '+ sütununa dokunarak sonraki notayı ekle') + ' · kalan ' + kalanMetni(kalan) : 'Tamam; kontrol et';
     }
+    if (cfg.isaret && cfg.mod === 'tam' && aktif < 0) { const t = isaretHedef(); if (t >= 0) m += ' · ♯ ♭ ♮ → ' + (t + 1) + '. nota'; }
     bilgi.textContent = m;
   }
   function kalanMetni(k) { return M.grup ? k + ' sekizlik' : olcu ? (k % 2 === 0 ? (k / 2) + ' vuruş' : (k / 2).toLocaleString('tr') + ' vuruş') : (k / 2) + ' nota'; }
@@ -534,7 +588,7 @@ function melodiYazici(cfg) {
     const p = noktadan(e);
     if (!p) return;
     if (ilk) {
-      const Y = dkYerlesim({ olcu: olcu, sis: M.sis, grup: M.grup, notalar: N }, { hayalet: hayaletVar() });
+      const Y = dkYerlesim({ olcu: olcu, sis: M.sis, grup: M.grup, notalar: cizimNotalari() }, { hayalet: hayaletVar() });
       let en = null, ed = 1e9;
       Y.kol.forEach(function (k) { const dd = Math.abs(p.x - k.x); if (dd < ed) { ed = dd; en = k.i; } });
       if (Y.hayalet) { const dd = Math.abs(p.x - Y.hayalet.x); if (dd < ed) { ed = dd; en = -1; } }
@@ -542,12 +596,13 @@ function melodiYazici(cfg) {
       if (en === -1) {
         const d = sureli ? secSure : 2;
         if (!sigar(d)) { toast(olcuUz ? 'Bu süre ölçüye sığmıyor: daha kısa bir süre seç' : 'Nota sayısı tamam'); return; }
-        N.push({ s: M.notalar[0].s, d: d });
+        N.push({ s: M.notalar[0].s, d: d, w: null });
         aktif = N.length - 1; ekleme = true;
       } else {
         aktif = en;
         if (cfg.mod === 'eksik' && !N[aktif].bos) { ciz(); return; }
       }
+      if (N[aktif] && !N[aktif].kS) son = aktif;
     }
     if (!sesAyarla(p) && !ilk) return;   // 3.3.1: sürüklerken satır değişmediyse yeniden çizme
     ciz();
@@ -589,6 +644,32 @@ function melodiYazici(cfg) {
     });
     palet.appendChild(satir);
   }
+  // 0.37: değiştirme işaretleri (♯ ♭ ♮). Seçili notaya, seçili nota yoksa en son yazılana uygulanır; aynı düğme işareti kaldırır.
+  const isaretDugmeler = [];
+  let isaretPalet = null;
+  function isaretHedef() {
+    if (aktif >= 0 && N[aktif] && !N[aktif].kS && N[aktif].s != null) return aktif;
+    if (son >= 0 && son < N.length && N[son] && !N[son].kS && N[son].s != null) return son;
+    return -1;
+  }
+  if (cfg.isaret && cfg.mod !== 'tartim') {
+    isaretPalet = h('div', { class: 'palet dkIsaret' });
+    const satirI = h('div', { class: 'paletSatir' });
+    [['#', 'diyez'], ['b', 'bemol'], ['n', 'natürel']].forEach(function (x) {
+      const b = h('button', { class: 'paletDugme', type: 'button', 'aria-label': x[1] }, h('span', { class: 'bravura' }, glifStr(ARIZA_GLIF[x[0]])), h('small', null, x[1]));
+      b.onclick = function () {
+        if (kilitli) return;
+        const t = isaretHedef();
+        if (t < 0) { toast('Önce bir nota yaz ya da notaya dokun'); return; }
+        N[t].w = N[t].w === x[0] ? null : x[0];
+        son = t;
+        ciz();
+      };
+      isaretDugmeler.push({ b: b, kod: x[0] });
+      satirI.appendChild(b);
+    });
+    isaretPalet.appendChild(satirI);
+  }
   const sil = cfg.mod !== 'eksik' ? h('button', { class: 'dugme ince dkSil', type: 'button' }, '⌫ Sil') : null;
   if (sil) sil.onclick = function () {
     if (kilitli) return;
@@ -600,10 +681,13 @@ function melodiYazici(cfg) {
     if (!gecerli(yeni)) {   // ortadan silince ölçü kayıyorsa sondan sil
       N.splice(N.length - 1, 1);
     } else N.splice(i, 1);
-    aktif = -1;
+    aktif = -1; son = -1;
     ciz();
   };
-  if (palet || sil) kap.appendChild(h('div', { class: 'dkAraclar' }, palet, sil));
+  if (isaretPalet) {
+    if (palet) kap.appendChild(h('div', { class: 'dkAraclar' }, palet));
+    kap.appendChild(h('div', { class: 'dkAraclar' }, isaretPalet, sil));
+  } else if (palet || sil) kap.appendChild(h('div', { class: 'dkAraclar' }, palet, sil));
   function paletGuncelle() {
     const n = aktif >= 0 ? N[aktif] : null;
     const gos = n && !n.kD ? n.d : secSure;
@@ -611,43 +695,60 @@ function melodiYazici(cfg) {
       x.b.classList.toggle('secili', cfg.mod !== 'tartim' && x.d === gos);
       x.b.disabled = kilitli;
     });
+    if (isaretDugmeler.length) {
+      const t = isaretHedef();
+      isaretDugmeler.forEach(function (x) { x.b.classList.toggle('secili', t >= 0 && N[t].w === x.kod); x.b.disabled = kilitli || t < 0; });
+    }
     if (sil) sil.disabled = kilitli || !N.some(function (m) { return !m.kS || cfg.mod === 'tartim'; });
   }
   ciz();
   return {
     el: kap,
     tamamMi: function () { return cfg.mod === 'eksik' ? N.every(function (n) { return n.s != null; }) : toplam() === hedef; },
-    deger: function () { return N.map(function (n) { return { s: n.s, d: n.d }; }); },
-    kilitle: function (r) { kilitli = true; renk = r || null; aktif = null; ciz(); if (palet) palet.classList.add('kilitli'); }
+    // deger: a = duyulan (etkin) değiştirme, w = yazılan işaret
+    deger: function () { const E = cfg.mod === 'tartim' ? [] : dkEtkin(N, olcu); return N.map(function (n, i) { const x = { s: n.s, d: n.d }; if (E[i]) x.a = E[i]; if (n.w) x.w = n.w; return x; }); },
+    kilitle: function (r) { kilitli = true; renk = r || null; aktif = null; ciz(); if (palet) palet.classList.add('kilitli'); if (isaretPalet) isaretPalet.classList.add('kilitli'); },
+    // denetim için: yazılacak notaları doğrudan kur ([{s, d, w}]; eksik modunda boş notaların sırasıyla; ilkSure: tartımlı tam diktede ilk notanın süresi)
+    kur: function (L, ilkSure) {
+      if (kilitli) return;
+      if (cfg.mod === 'eksik') { let j = 0; N.forEach(function (n) { if (n.bos && L[j]) { n.s = L[j].s; n.w = L[j].w || null; j++; } }); }
+      else if (cfg.mod === 'tartim') N = L.map(function (x) { return { s: 32, d: x.d, kS: true }; });
+      else { if (ilkSure && !N[0].kD) N[0].d = ilkSure; N = [N[0]].concat(L.map(function (x) { return { s: x.s, d: x.d || 2, w: x.w || null }; })); }
+      aktif = -1; son = -1;
+      ciz();
+    }
   };
 }
-// Değerlendirme: aynı başlangıç anındaki nota aynı ses (tartımda önemsiz) ve aynı süreyse doğru
+// Değerlendirme: aynı başlangıç anındaki nota aynı ses (tartımda önemsiz) ve aynı süreyse doğru.
+// 0.37: sesle birlikte duyulan değiştirme de tutmalı; ses doğru, yazım farklıysa (Fa♯ yerine Sol♭) enarmonik sayılır.
 function dkDegerlendir(beklenen, yazilan, mod, sayilan) {
   const ob = dkOnsetler(beklenen), oy = dkOnsetler(yazilan);
   const yMap = {};
   yazilan.forEach(function (n, i) { yMap[oy[i]] = i; });
-  let dogru = 0, top = 0;
+  const esit = function (u, e) { return e && u.d === e.d && (mod === 'tartim' || (u.s === e.s && (u.a || null) === (e.a || null))); };
+  let dogru = 0, top = 0, enarmonik = 0;
   const renk = {};
   beklenen.forEach(function (e, i) {
     if (sayilan && !sayilan(i)) return;
     top++;
     const j = yMap[ob[i]];
     const u = j != null ? yazilan[j] : null;
-    if (u && u.d === e.d && (mod === 'tartim' || u.s === e.s)) dogru++;
+    if (u && esit(u, e)) dogru++;
+    else if (u && mod !== 'tartim' && u.d === e.d && u.s != null && dkYarim(u.s, u.a) === dkYarim(e.s, e.a)) enarmonik++;
   });
   const bMap = {};
   beklenen.forEach(function (e, i) { bMap[ob[i]] = e; });
   yazilan.forEach(function (u, j) {
     const e = bMap[oy[j]];
-    const ok = e && e.d === u.d && (mod === 'tartim' || u.s === e.s);
-    renk[j] = ok ? 'var(--dogru)' : 'var(--yanlis)';
+    renk[j] = esit(u, e) ? 'var(--dogru)' : 'var(--yanlis)';
   });
-  return { dogru: dogru, toplam: top, renk: renk };
+  return { dogru: dogru, toplam: top, renk: renk, enarmonik: enarmonik };
 }
 function melodiCiz(alan, veri, q, kontrol) {
   const y = veri.melodi;
   let bil = null;
   bil = melodiYazici(Object.assign({}, y, { degisince: function () { kontrol.disabled = !bil || !bil.tamamMi(); } }));
+  q.dikteYazici = bil;   // denetim için
   alan.appendChild(bil.el);
   kontrol.hidden = false;
   kontrol.disabled = !bil.tamamMi();
@@ -666,7 +767,8 @@ function melodiCiz(alan, veri, q, kontrol) {
     const oran = D.toplam ? D.dogru / D.toplam : 1;
     const sonuc = oran >= 0.999 ? true : (D.toplam >= 3 && oran >= 0.6 ? 'yarim' : false);
     const ad = y.mod === 'tartim' ? 'süre' : 'nota';
-    const mesaj = sonuc === true ? null : sonuc === 'yarim' ? '≈ ' + D.dogru + '/' + D.toplam + ' ' + ad + ' doğru · yarım kalp' : D.toplam > 1 ? D.dogru + '/' + D.toplam + ' ' + ad + ' doğru' : null;
+    let mesaj = sonuc === true ? null : sonuc === 'yarim' ? '≈ ' + D.dogru + '/' + D.toplam + ' ' + ad + ' doğru · yarım kalp' : D.toplam > 1 ? D.dogru + '/' + D.toplam + ' ' + ad + ' doğru' : null;
+    if (sonuc !== true && D.enarmonik) mesaj = (mesaj ? mesaj + ' · ' : '') + D.enarmonik + ' notada ses doğru, yazım farklı';
     cevapla(sonuc, mesaj, sonuc === true ? null : dkCiz(y.M, { enAz: 200 }));
   };
 }

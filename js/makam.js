@@ -119,12 +119,24 @@ function makamAciklama(m) {
   return '<b>' + m.ad + '</b> = ' + m.altAd + ' + ' + m.ustAd + '<br>Karar: ' + m.karar + ' · Güçlü: ' + m.guclu + ' · Yeden: ' + m.yeden +
     '<br><span class="soluk">Donanım: ' + (m.donanimYazilmaz ? 'yazılmaz' : (m.donanimNota.length ? m.donanimNota.map(function (n) { return HARF_AD[n.h] + ' ' + isaretAdi(n.a); }).join(', ') : 'yok')) + '</span>';
 }
+// Aynı iki parçadan kurulan makamlar (Hüseyni/Muhayyer, Kürdi/Muhayyerkürdi/Acemkürdi) birleşimden ayırt edilemez
+function parcaAnahtar(m) { return m.altAd + '+' + m.ustAd; }
+function kimlikAnahtar(m) { return m.karar + '|' + m.guclu + '|' + parcaAnahtar(m); }
+// Kaynakların ikinci güçlü saydığı perdeler: "güçlüsü hangisi?" sorusunda yanlış şık olarak verilmez
+const MAKAM_GUCLU2 = { acemasiran: ['Acem', 'Dügâh'], muhayyer: ['Hüseyni'], muhayyerkurdi: ['Hüseyni', 'Neva'], acemkurdi: ['Çargâh'], hicazkar: ['Neva'], sultaniyegah: ['Dügâh'], mahur: ['Neva'], kurdilihicazkar: ['Çargâh', 'Neva'] };
+function gucluMu(m, perde) { return m.guclu === perde || (MAKAM_GUCLU2[m.id] || []).indexOf(perde) >= 0; }
 function makamCeldirici(m, havuz, sayi, ayirt) {
   return karistir(havuz.filter(function (x) { return x !== m && (!ayirt || ayirt(x) !== ayirt(m)); })).slice(0, sayi);
 }
 function parcaKey(c, yer) { return c + '@' + yer; }
 function parcaMetin(key) { const p = key.split('@'); return CESNI[p[0]].ad + ' · ' + p[1]; }
 
+// İpucu yolu gösterir, perdenin adını söylemez: alt parça kaç sesse karardan o kadar ses sayılır
+function gucluIpucu(m) {
+  if (m.gucluFarkli) return 'Bu makamın güçlüsü iki parçanın birleştiği ses değil; seyrine göre belirlenir.';
+  const c = CESNI[m.alt[0]], n = c.notalar.length;
+  return 'Güçlü, iki parçanın birleştiği perdedir. Alt parça bir ' + (n === 5 ? 'beşli' : 'dörtlü') + ': ' + m.karar + ' ilk ses, ' + n + '. sesi bul.';
+}
 function makamSoru(tip, m, havuz) {
   const q = { oge: m.oge, tip: 'secim', aciklama: makamAciklama(m), ipucu: 'Karar: ' + m.karar + ', güçlü: ' + m.guclu };
   const adSik = function (L) { return L.map(function (x) { return { key: x.id, metin: x.ad }; }); };
@@ -136,20 +148,20 @@ function makamSoru(tip, m, havuz) {
     const alan = tip.replace('Porte', ''), ad = { karar: 'karar', guclu: 'güçlü', yeden: 'yeden' }[alan], dogru = m[alan];
     if (!perdeNota(dogru)) return makamSoru(alan, m, havuz);
     const kd = PERDE[dogru].koma;
-    const yakin = MAKAM_PERDE_SECENEK.filter(function (x) { return x !== dogru && perdeNota(x) && Math.abs(PERDE[x].koma - kd) <= 31; });
+    const yakin = MAKAM_PERDE_SECENEK.filter(function (x) { return x !== dogru && !(alan === 'guclu' && gucluMu(m, x)) && perdeNota(x) && Math.abs(PERDE[x].koma - kd) <= 31; });
     const dis = karistir(yakin).slice(0, 3);
     q.soru = { metin: m.ad }; q.alt = 'Bu makamın ' + ad + ' perdesi portede hangisi?';
     q.siklar = [dogru].concat(dis).map(function (x) { return { key: x, porte: { notalar: [perdeNota(x)], enAz: 130 } }; });
     q.dogru = dogru; q.dogruMetin = dogru;
-    q.ipucu = alan === 'guclu' ? (m.gucluFarkli ? 'Bu makamın güçlüsü iki parçanın birleştiği ses değil; seyrine göre belirlenir.' : 'Güçlü, alt ve üst parçanın birleştiği perdedir: ' + m.ustAd) : alan === 'karar' ? 'Alt parçanın yeri' : 'Kararın hemen altındaki ses';
+    q.ipucu = alan === 'guclu' ? gucluIpucu(m) : alan === 'karar' ? 'Alt parçanın yeri' : 'Kararın hemen altındaki ses';
   } else if (tip === 'gucluDokun') {
     // 3.5: dizi portede, güçlü perdeye dokun
     const gk = PERDE[m.guclu] ? PERDE[m.guclu].koma : null;
     const gi = m.dizi.findIndex(function (n) { return komaOf(n) === gk; });
     if (gi < 0) return makamSoru('guclu', m, havuz);
-    q.soru = { metin: m.ad }; q.alt = 'Dizide güçlü perdeye dokun';
+    q.soru = { metin: m.ad }; q.alt = (MAKAM_GUCLU2[m.id] || []).some(function (p) { return m.dizi.some(function (n) { return komaOf(n) === PERDE[p].koma; }); }) ? 'Dizide birinci güçlü perdeye dokun' : 'Dizide güçlü perdeye dokun';
     q.dogruMetin = m.guclu;
-    q.ipucu = m.gucluFarkli ? 'Bu makamın güçlüsü iki parçanın birleştiği ses değil; seyrine göre belirlenir.' : 'Güçlü, alt ve üst parçanın birleştiği perdedir: ' + m.ustAd;
+    q.ipucu = gucluIpucu(m);
     porteDokunSoru(q, { notalar: m.dizi.map(function (n) { return { h: n.h, o: n.o, a: n.a || null }; }), aralik: 36, enAz: 330, hedef: [gi], coklu: false });
   } else if (tip === 'makamDiziSec') {
     // 3.5: makam adından dizi; şıklar başka makamların dizileri
@@ -165,16 +177,18 @@ function makamSoru(tip, m, havuz) {
     q.soru = { metin: m.altAd + ' + ' + m.ustAd, kucuk: true }; q.alt = 'Bu birleşim hangi makamın dizisi?';
     // 3.5: birleşim portede de görünür; alt parça mavi, üst parça turuncu, birleşme sesi (güçlü) koyu
     q.soru.porte = { notalar: m.dizi.map(function (n, i) { return Object.assign({ renk: i < m.gucluIdx ? 'var(--kobalt)' : i > m.gucluIdx ? 'var(--vurgu)' : null }, n); }), aralik: 33, enAz: 320, kirp: true, ayrac: [] };
-    q.siklar = adSik([m].concat(makamCeldirici(m, havuz, 3)));
+    // Parçanın adını taşıyan makam (Uşşak Dörtlüsü → Uşşak) hep şıklarda: ad benzerliğinden seçmek yetmesin
+    const cel = makamCeldirici(m, havuz, havuz.length, parcaAnahtar), adli = cel.filter(function (x) { return q.soru.metin.indexOf(x.ad + ' ') >= 0; });
+    q.siklar = adSik([m].concat(benzersiz(adli.concat(cel), function (x) { return x.id; }).slice(0, 3)));
     q.dogru = m.id; q.dogruMetin = m.ad;
   } else if (tip === 'karar' || tip === 'guclu' || tip === 'yeden') {
     const ad = { karar: 'karar', guclu: 'güçlü', yeden: 'yeden' }[tip];
     q.soru = { metin: m.ad }; q.alt = 'Bu makamın ' + ad + ' perdesi hangisi?';
     const dogru = m[tip];
-    const dis = karistir(MAKAM_PERDE_SECENEK.filter(function (x) { return x !== dogru; })).slice(0, 3);
+    const dis = karistir(MAKAM_PERDE_SECENEK.filter(function (x) { return x !== dogru && !(tip === 'guclu' && gucluMu(m, x)); })).slice(0, 3);
     q.siklar = [dogru].concat(dis).map(function (x) { return { key: x, metin: x }; });
     q.dogru = dogru; q.dogruMetin = dogru;
-    q.ipucu = tip === 'guclu' ? (m.gucluFarkli ? 'Bu makamın güçlüsü iki parçanın birleştiği ses değil; seyrine göre belirlenir.' : 'Güçlü, alt ve üst parçanın birleştiği perdedir: ' + m.ustAd) : tip === 'karar' ? 'Alt parçanın yeri' : 'Kararın hemen altındaki ses';
+    q.ipucu = tip === 'guclu' ? gucluIpucu(m) : tip === 'karar' ? 'Alt parçanın yeri' : 'Kararın hemen altındaki ses';
   } else if (tip === 'donanimMakam') {
     q.soru = { porte: { notalar: [], donanim: m.donanimNota, enAz: 160 } }; q.alt = 'Bu donanım hangi makamın?';
     q.siklar = adSik([m].concat(makamCeldirici(m, havuz.filter(function (x) { return !x.donanimYazilmaz; }), 3, donanimAnahtar)));
@@ -197,15 +211,17 @@ function makamSoru(tip, m, havuz) {
       'Alt parçam: ' + m.altAd + '.',
       'Üst parçam: ' + m.ustAd + '.'
     ];
-    q.siklar = adSik([m].concat(makamCeldirici(m, havuz, 3)));
+    q.siklar = adSik([m].concat(makamCeldirici(m, havuz, 3, kimlikAnahtar)));
     q.dogru = m.id; q.dogruMetin = m.ad;
     q.ipucu = null;
   } else if (tip === 'kimlik3') {
     q.soru = { metin: 'Karar: ' + m.karar + ' · Güçlü: ' + m.guclu, kucuk: true };
     if (!m.donanimYazilmaz) q.soru.porte = { notalar: [], donanim: m.donanimNota, enAz: 170 };
     q.alt = m.donanimYazilmaz ? 'Donanıma işaret yazılmıyor. Hangi makam?' : 'Donanımı bu. Hangi makam?';
-    const imza = function (x) { return x.karar + '|' + x.guclu + '|' + (x.donanimYazilmaz ? 'y' : donanimAnahtar(x)); };
-    q.siklar = adSik([m].concat(makamCeldirici(m, havuz, 3, imza)));
+    // Karar, donanım ve güçlü üçü de tutan makam şık olamaz (Hüseyni sorulurken Muhayyer: ikinci güçlüsü Hüseyni)
+    const donanimi = function (x) { return x.donanimYazilmaz ? 'y' : donanimAnahtar(x); };
+    const uygun = havuz.filter(function (x) { return !(x.karar === m.karar && gucluMu(x, m.guclu) && donanimi(x) === donanimi(m)); });
+    q.siklar = adSik([m].concat(makamCeldirici(m, uygun, 3)));
     q.dogru = m.id; q.dogruMetin = m.ad; q.ipucu = null;
   } else if (tip === 'diziDogru') {
     const yanlislar = [];
@@ -231,12 +247,13 @@ function makamSoru(tip, m, havuz) {
     const dogru = [parcaKey(m.alt[0], m.alt[1]), parcaKey(m.ust[0], m.ust[1])];
     const kabul = [dogru];
     if (m.ust2) kabul.push([dogru[0], parcaKey(m.ust2[0], m.ust2[1])]);
-    let parcalar = [];
-    MAKAMLAR.forEach(function (x) {
-      parcalar.push(parcaKey(x.alt[0], x.alt[1]));
-      parcalar.push(parcaKey(x.ust[0], x.ust[1]));
-    });
-    parcalar = karistir(benzersiz(parcalar).filter(function (k) { return dogru.indexOf(k) < 0 && !(m.ust2 && k === parcaKey(m.ust2[0], m.ust2[1])); })).slice(0, 4);
+    // Çeldirici parçalar önce öğrenilen makamlardan gelir; Saba gibi henüz işlenmemiş çeşniler yalnızca havuz yetmezse
+    const parcaTopla = function (L) {
+      const P = [];
+      L.forEach(function (x) { P.push(parcaKey(x.alt[0], x.alt[1]), parcaKey(x.ust[0], x.ust[1])); });
+      return karistir(benzersiz(P).filter(function (k) { return dogru.indexOf(k) < 0 && !(m.ust2 && k === parcaKey(m.ust2[0], m.ust2[1])); }));
+    };
+    const parcalar = benzersiz(parcaTopla(havuz || []).concat(parcaTopla(MAKAMLAR))).slice(0, 4);
     if (m.ust2) parcalar[0] = parcaKey(m.ust2[0], m.ust2[1]);   // Bûselik’in ikinci dizisi de seçilebilir ve doğru sayılır
     q.dizi = { havuz: karistir(dogru.concat(parcalar)).map(function (k) { return { key: k, metin: parcaMetin(k) }; }), uzunluk: 2, beklenen: dogru, kabul: kabul, tekrarli: false, genis: true };
     q.dogruMetin = m.altAd + ' + ' + m.ustAd;
@@ -257,8 +274,15 @@ function makamUretici(o) {
         m = rastgele(yeni.length && Math.random() < (o.yeniOran || 0.65) ? yeni : havuz);
         if (m !== onceki) break;
       }
-      onceki = m;
       let tip = o.tipler[j % o.tipler.length];
+      // Makamların çoğunda karar Dügâh, güçlü Neva'dır. Hep aynı cevap ezberlenmesin: soruların yarısında önce cevap, sonra makam seçilir
+      const alan = { karar: 'karar', kararPorte: 'karar', guclu: 'guclu', yeden: 'yeden', yedenPorte: 'yeden' }[tip];
+      if (alan && Math.random() < 0.5) {
+        const deger = rastgele(benzersiz(havuz.map(function (x) { return x[alan]; })));
+        const uygun = havuz.filter(function (x) { return x[alan] === deger && x !== onceki; });
+        if (uygun.length) m = rastgele(uygun);
+      }
+      onceki = m;
       if (tip === 'donanimMakam' && m.donanimYazilmaz) tip = 'makamDonanim';
       if (tip === 'makamDonanim' && m.donanimYazilmaz) tip = 'parcaAd';
       L.push(makamSoru(tip, m, havuz));
@@ -384,7 +408,7 @@ const SEDLER = SED_HAM.map(function (s) {
     sed: true, oge: 'm:' + s.id, karar: s.perde, kaynakAd: k.ad,
     altC: alt, ustC: ust, alt: [alt.id, s.perde], ust: [ust.id, ustYer],
     altAd: alt.ad + ' (' + s.perde + ')', ustAd: ust.ad + ' (' + ustYer + ')',
-    dizi: dizi, gucluIdx: gi, donanim: [], donanimNota: isaretli,
+    dizi: dizi, gucluIdx: gi, gucluFarkli: ustYer !== s.guclu, donanim: [], donanimNota: isaretli,
     not: k.ad + ' makamı dizisinin ' + s.perde + ' perdesine göçürülmüşü. ' + s.not
   });
 }).filter(Boolean);
@@ -454,7 +478,7 @@ function makamOgeSorusu(id) {
   const m = MAKAMLAR.find(function (x) { return x.oge === id; });
   let tip = rastgele(MK_KIMLIK.concat(MK_TANI, MK_DON, ['makamKur']));
   if ((tip === 'donanimMakam' || tip === 'makamDonanim') && m.donanimYazilmaz) tip = 'parcaAd';
-  return makamSoru(tip, m, MAKAMLAR);
+  return makamSoru(tip, m, ogrenilenHavuz(MAKAMLAR, id));
 }
 
 // =====================================================
@@ -494,7 +518,8 @@ function gocurmeSorusu(asama, tip, perdesiz) {
   let yapi, ad, yer, gucluIdx = null, oge = null;
   const sabit = GOCURME_SABIT; GOCURME_SABIT = null;
   if (asama === 'makam') {
-    const m = sabit && MAKAM[sabit.slice(2)] ? MAKAM[sabit.slice(2)] : rastgele(MAKAMLAR.filter(function (x) { return x.dizi && MK_TUM12.indexOf(x.id) >= 0; }));
+    // perde adı sorulmayan kip Göçürme 3'tür; Karcığar ve Sûzinâk ondan sonra öğrenilir
+    const m = sabit && MAKAM[sabit.slice(2)] ? MAKAM[sabit.slice(2)] : rastgele(makamlar(perdesiz ? MK_ILK10 : MK_TUM12));
     yapi = m.dizi.slice(1).map(function (n, i) { return komaOf(n) - komaOf(m.dizi[i]); }); ad = m.ad + ' makamı dizisi'; yer = m.karar; gucluIdx = m.gucluIdx; oge = 'g:' + m.id;
   } else {
     const c = sabit && CESNI[sabit.slice(2)] ? CESNI[sabit.slice(2)] : rastgele(cesniler(asama === 'dortlu' ? D_TEMEL : B_TEMEL));
@@ -516,7 +541,7 @@ function gocurmeSorusu(asama, tip, perdesiz) {
     // n. ses hangi perde
     let i = gucluIdx && Math.random() < 0.5 ? gucluIdx : 1 + Math.floor(Math.random() * (g.notalar.length - 1));
     const dogru = KOMADAN_PERDE[komaOf(g.notalar[i])];
-    const komsu = PERDELER.filter(function (p) { return p !== dogru && Math.abs(p.koma - dogru.koma) <= 9; });
+    const komsu = PERDELER.filter(function (p) { return p !== dogru && p !== g.perde && Math.abs(p.koma - dogru.koma) <= 9; });   // başlangıç perdesi soruda yazılı
     const dis = karistir(komsu).slice(0, 3);
     // 3.5: çoğu soruda kaynak portede (sorulan ses renkli), şıklar portede; isteğe bağlı dinleme: yerinde ve göçürülmüş
     const kaynak = gocurPerde(yapi, PERDE[yer], 20, 50);

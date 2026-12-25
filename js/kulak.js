@@ -230,7 +230,9 @@ function kulakDugmeler(d, otomatik) {
   }
   kap.appendChild(h('div', { class: 'kulakBilgi' }, sayac, d.ahenk ? h('small', null, d.ahenk + ' ahengi') : null));
   yaz();
-  if (otomatik) setTimeout(function () { if (document.body.contains(ana) && !(TUR && TUR.q && TUR.q.cevaplandi)) cal(ana, d.oto || butun, true); }, 350);
+  // 0.37: ilk 350 ms içinde turdan çıkılırsa ya da soru değişirse otomatik çalma başlamaz
+  const q0 = TUR && TUR.q;
+  if (otomatik) setTimeout(function () { if (document.body.contains(ana) && TUR && TUR.q === q0 && q0 && !q0.cevaplandi) cal(ana, d.oto || butun, true); }, 350);
   return kap;
 }
 // 3.1.1: görsel sorularda isteğe bağlı dinleme (otomatik çalmaz). d: { cesniler: [kimlik] }; iki çeşni aynı perdeden çalar
@@ -403,7 +405,7 @@ function kqAyni(c, o) {
   const esit = b === c;
   const q = {
     oge: null, kulak: true, tip: 'secim',
-    soru: { metin: '👂 Aynı ' + kTur(c) + ' mü?', kucuk: true },
+    soru: { metin: '👂 Aynı ' + kTur(c) + (kTur(c) === 'beşli' ? ' mi?' : ' mü?'), kucuk: true },
     alt: gocur ? 'İkincisi başka bir perdeden başlıyor; yüksekliğe değil aralıklara kulak ver' : 'İkisi aynı perdeden başlıyor',
     dinle: kulakDinle([{ etiket: '1.', olaylar: ol1 }, { etiket: '2.', olaylar: ol2 }], {}),
     siklar: [{ key: 'A', metin: '🟰 Aynı' }, { key: 'F', metin: '≠ Farklı' }], sirali: true,
@@ -722,9 +724,12 @@ function kqMakamDizi(m, o) {
   return q;
 }
 function kqParca(m, o) {
-  const alt = Math.random() < 0.5, c = alt ? m.altC : m.ustC;
   const kom = kMakamKomalar(m), ol = kulakDiziOlay(kom, 'c', o.adim || 0.4);
-  const havuz = cesniler(D_TEMEL.concat(B_TEMEL, C_ILERI));
+  // Segâh’ta dizi Acem’le yazılır, alttaki Segâh beşlisi (Evç’li) duyulmaz: yalnız çalınan dizide gerçekten duyulan parça sorulur
+  const altDuyulur = kKum(m.altC).every(function (x, i) { return kom[i] === kom[0] + x; });
+  const alt = altDuyulur && Math.random() < 0.5, c = alt ? m.altC : m.ustC;
+  // Makam 1 ve 3, ileri dörtlü-beşlilerden (Saba, Segâh, Hüzzam…) önce gelir: orada yalnız temel çeşniler şık olur
+  const havuz = cesniler(D_TEMEL.concat(B_TEMEL, o.temelCesni ? [] : C_ILERI));
   const dis = kCeldir(c, kAyniBoy(c, havuz), (o.sik || 4) - 1, o.minUzak || 4);
   const q = {
     oge: null, kulak: true, tip: 'secim',
@@ -847,6 +852,12 @@ function kUretici(tipler, o) {
       let x = null;
       if (K.tur !== 'x') {
         for (let d = 0; d < 10; d++) { x = rastgele(yeni.length && Math.random() < (o.yeniOran || 0.6) ? yeni : havuz); if (x !== onceki) break; }
+        // Birleşme yeri çoğunlukla Neva: soruların çoğunda önce yer, sonra makam seçilir ki dinlemeden bilinmesin
+        if (tip === 'birlesme' && Math.random() < 0.7) {
+          const yer = rastgele(benzersiz(havuz.map(function (m) { return m.ust[1]; })));
+          const uygun = havuz.filter(function (m) { return m.ust[1] === yer && m !== onceki; });
+          if (uygun.length) x = rastgele(uygun);
+        }
         onceki = x;
       }
       let q = null;
@@ -891,9 +902,9 @@ const MK_ILK6 = MK_ILK4.concat(['huseyni', 'buselik']);
   ykEkle(GOCURME_UNITELER, 'gc3', [S('gc3-kulak', '👂 Kulaktan: göçürülmüş makam dizileri', kUretici(['makamDizi'], { havuz: MK_ILK10, sik: 4, gocur: 'rastgele', yon: 'ci' }), 6)]);
   ykEkle(GOCURME_UNITELER, 'gc4', [S('gc4-kulak', '👂 Hangi perdede? Duy ve yaz', kUretici(['hangiPerde', 'dikte'], { havuz: D_TEMEL.concat(B_TEMEL), sik: 4, minUzak: 4, gocur: 'rastgele' }), 6)]);
   // Makam: dizi → tek perde farkı → parçalar → birleşme → seyir (SymbTr)
-  ykEkle(MAKAM_UNITELER, 'mk1', [S('mk1-kulak', '👂 Kulaktan: makam dizisi', kUretici(['makamDizi'], { havuz: MK_ILK4, sik: 4, gocur: 'yok', yon: 'ci', gocurZor: 'rastgele' }))]);
+  ykEkle(MAKAM_UNITELER, 'mk1', [S('mk1-kulak', '👂 Kulaktan: makam dizisi', kUretici(['makamDizi', 'birlesme', 'makamDizi', 'parca'], { havuz: MK_ILK4, temelCesni: true, sik: 4, gocur: 'yok', yon: 'ci', gocurZor: 'rastgele' }))]);
   ykEkle(MAKAM_UNITELER, 'mk2', [S('mk2-kulak', '👂 Kulaktan: tek perde, başka makam', kUretici(['makamDizi', 'tekPerdeMakam'], { havuz: MK_ILK6, yeni: ['huseyni', 'buselik'], sik: 4, minUzak: 4, gocur: 'yok', yon: 'ci' }))]);
-  ykEkle(MAKAM_UNITELER, 'mk3', [S('mk3-kulak', '👂 Kulaktan: Hicaz ailesi', kUretici(['makamDizi', 'parca', 'makamDizi', 'tekPerdeMakam'], { havuz: MK_ILK10, yeni: ['hicaz', 'humayun', 'uzzal', 'zirguleli'], sik: 4, minUzak: 4, gocur: 'yok', yon: 'ci' }))]);
+  ykEkle(MAKAM_UNITELER, 'mk3', [S('mk3-kulak', '👂 Kulaktan: Hicaz ailesi', kUretici(['makamDizi', 'parca', 'makamDizi', 'tekPerdeMakam'], { havuz: MK_ILK10, temelCesni: true, yeni: ['hicaz', 'humayun', 'uzzal', 'zirguleli'], sik: 4, minUzak: 4, gocur: 'yok', yon: 'ci' }))]);
   ykEkle(MAKAM_UNITELER, 'mk4', [S('mk4-kulak', '👂 Kulaktan: Karcığar ve Sûzinâk', kUretici(['makamDizi', 'birlesme'], { havuz: MK_TUM12, yeni: ['karcigar', 'suzinak'], sik: 4, minUzak: 4, gocur: 'yok', yon: 'ci', gocurZor: 'rastgele' }))]);
   ykEkle(MAKAM_UNITELER, 'mk5', [S('mk5-kulak', '👂 Seyirden makamı tanı', kUretici(['seyir'], { havuz: MK_TUM12, sik: 4 }))]);
   ykEkle(MAKAM_UNITELER, 'mk6', [S('mk6-kulak', '👂 Seyirden: yeni makamlar', kUretici(['seyir', 'seyir', 'makamDizi'], { havuz: MK_YENI7, sik: 4, gocur: 'yok', yon: 'ci' }))]);
@@ -921,7 +932,7 @@ const KA_TUR = {
 };
 let KA = null;   // araç durumu (oturum içinde)
 function kaDurum() {
-  if (!KA) KA = { sekme: 'aralik', cesni: 'd-ussak', karsi: 'd-buselik', makam: 'ussak', seyirNo: 0, gcCesni: 'd-hicaz', gcPerde: 'Neva', yavas: false,
+  if (!KA) KA = { alan: 'tm', sekme: 'aralik', cesni: 'd-ussak', karsi: 'd-buselik', makam: 'ussak', seyirNo: 0, gcCesni: 'd-hicaz', gcPerde: 'Neva', yavas: false,
     ayar: { cesni: { havuz: 'dortlu', tur: 'karisik', zor: 'oto' }, makam: { havuz: 'ilk10', tur: 'karisik', zor: 'oto' }, gocurme: { havuz: 'dortlu', tur: 'karisik', zor: 'oto', gocur: 'makam' } } };
   return KA;
 }
@@ -950,6 +961,20 @@ function kulakAraci() {
   kulakHazirla();
   const A = kaDurum();
   const govde = h('div', { class: 'kulakArac' });
+  // 0.37: Türk müziği | Batı müziği (Batı tarafı: bdikte.js)
+  const alanSeg = h('div', { class: 'segment kaAlan' });
+  [['tm', 'Türk müziği'], ['bati', 'Batı müziği']].forEach(function (x) {
+    alanSeg.appendChild(h('button', { type: 'button', class: A.alan === x[0] ? 'aktif' : '', 'aria-pressed': A.alan === x[0] ? 'true' : 'false', onclick: function () { kulakDur(); A.alan = x[0]; kulakAraci(); } }, x[1]));
+  });
+  govde.appendChild(alanSeg);
+  if (A.alan === 'bati' && typeof bdAracCiz === 'function') {
+    bdAracCiz(govde, A);
+    govde.appendChild(h('p', { class: 'kucukNot' }, 'Batı müziği sesleri eşit tamperamanlıdır (La = 440 Hz). Gitar örnekleri: University of Iowa Electronic Music Studios (tonejs-instruments düzenlemesi, CC BY 3.0).'));
+    aracModal('👂 Kulak eğitimi', govde);
+    const kutuB = $('kutu'); if (kutuB) kutuB.scrollTop = 0;
+    MODAL_KAPANINCA = function () { kulakDur(); };
+    return;
+  }
   const sekme = h('div', { class: 'segment' });
   [['aralik', 'Aralık'], ['cesni', 'Dörtlü-Beşli'], ['makam', 'Makam'], ['gocurme', 'Göçürme']].forEach(function (x) {   // 3.3: Aralık sekmesi (kulak-aralik.js)
     sekme.appendChild(h('button', { type: 'button', class: A.sekme === x[0] ? 'aktif' : '', onclick: function () { kulakDur(); A.sekme = x[0]; kulakAraci(); } }, x[1]));

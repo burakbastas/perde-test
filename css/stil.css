@@ -1,9 +1,9 @@
 /* =====================================================
    PERDE MACERASI · çini / İznik teması
    ===================================================== */
-@font-face { font-family: SeyirNota; src: url(../fonts/seyir-nota.woff?v=3.5.0) format("woff"); font-display: block; }
-@font-face { font-family: Nunito; src: url(../fonts/nunito.woff?v=3.5.0) format("woff"); font-weight: 200 1000; font-display: swap; }
-@font-face { font-family: "Baloo 2"; src: url(../fonts/baloo2.woff?v=3.5.0) format("woff"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: SeyirNota; src: url(../fonts/seyir-nota.woff?v=0.39) format("woff"); font-display: block; }
+@font-face { font-family: Nunito; src: url(../fonts/nunito.woff?v=0.39) format("woff"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url(../fonts/baloo2.woff?v=0.39) format("woff"); font-weight: 400 800; font-display: swap; }
 
 :root {
   --zemin: #fbf5ea;
@@ -375,6 +375,7 @@ svg.porte { display: block; width: 100%; height: auto; max-height: 150px; color:
 @keyframes salla { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 .oyAlt { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); pointer-events: none; }
 .oyAlt .dugme { pointer-events: auto; max-width: 480px; margin: 0 auto; }
+.oyAlt .dugme:disabled { opacity: 1; background: color-mix(in srgb, var(--zumrut) 45%, var(--zemin)); box-shadow: 0 4px 0 color-mix(in srgb, var(--zumrut) 32%, var(--zemin)); }   /* altından kayan yazı görünmesin */
 .geriBildirim { position: absolute; left: 0; right: 0; bottom: 0; transform: translateY(105%); transition: transform .25s ease-out;
   padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; z-index: 10;
   max-height: 84%; overflow-y: auto; box-shadow: 0 -6px 20px rgba(0,0,0,.15); }
@@ -633,7 +634,7 @@ svg.cember { width: 100%; max-width: 300px; height: auto; display: block; margin
 .tusIpucu kbd { font: 800 11.5px Nunito, sans-serif; border: 1.5px solid var(--cizgi); border-bottom-width: 3px; border-radius: 6px; padding: 1px 6px; background: var(--kart); }
 
 /* ---------- Fareyle kullanım: üzerine gelince vurgu, klavye ipuçları ---------- */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 480px) {
   .dugme:hover:not(:disabled) { filter: brightness(1.06); }
   .sik:hover:not(:disabled) { border-color: var(--turkuaz); }
   .paletDugme:hover, .diziTas:hover:not(:disabled), .diziSlot:hover { border-color: var(--turkuaz); }
@@ -1121,3 +1122,36 @@ svg.cesniSerit { display: block; width: 100%; height: auto; color: var(--metin);
   .siklar.portler .sik svg.porte { max-height: 78px; }
   .soruKutu svg.neyBoy { max-height: 150px; }
 }
+
+/* 0.37: Kulak eğitimi → Batı müziği → Dikte (bdikte.js) */
+.kaAlan { margin-top: 0; }
+.bdGiris .kulakSatir { justify-content: flex-start; }
+.bdAlanlar { margin: 4px 0 6px; }
+.bdTipler { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 10px; }
+@media (max-width: 420px) { .bdTipler { grid-template-columns: 1fr; } }
+.bdTip { display: flex; gap: 8px; align-items: flex-start; padding: 7px 9px; border: 1.5px solid var(--cizgi); border-radius: 12px; background: var(--zemin); cursor: pointer; min-width: 0; }
+.bdTip input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; accent-color: var(--zumrut); }
+.bdTip span { display: flex; flex-direction: column; min-width: 0; }
+.bdTip b { font-size: 14px; }
+.bdTip small { color: var(--soluk); font-weight: 700; font-size: 12px; }
+.kaAntrenman .anahtar { margin: 6px 0; }
+.arKademeler .kaGrupAd { margin: 8px 0 0; }
+.sik svg.bdKontur { width: 100%; height: auto; max-height: 70px; display: block; }
+.siklar.genisPortler .sik .porte.dikte.iki { max-height: 104px; }
+.dkIsaret .paletSatir { grid-template-columns: repeat(3, minmax(52px, 1fr)); }
+.dkIsaret .paletDugme { flex-direction: row; justify-content: center; gap: 6px; padding: 2px 6px; }
+.dkIsaret .paletDugme .bravura { font-size: 26px; height: 34px; }
+.bdSesSec { margin: 0 0 6px; }
+.bdIkiYaz .porte { max-height: 210px; }
+.siklar.kisaAdlar.notaAdlar { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.siklar.notaAdlar .sik { padding-left: 4px; padding-right: 4px; }
+@media (max-height: 700px) { .siklar.genisPortler .sik .porte.dikte.iki { max-height: 86px; } }
+@media (hover: hover) and (pointer: fine) {   /* 0.37: dört sütunlu nota adlarında tuş numarası küçük ve köşede */
+  .siklar.notaAdlar .sik { padding-top: 16px; }
+  .siklar.notaAdlar .sik::before { top: 3px; left: 3px; min-width: 15px; height: 15px; padding: 0 3px; font-size: 10px; line-height: 12px; border-radius: 5px; }
+}
+
+/* 0.40: seyir çizgisi */
+svg.seyirCizgi { display: block; width: 100%; height: auto; color: var(--metin); }
+.soruKutu svg.seyirCizgi, .dersCizim svg.seyirCizgi { max-width: 360px; margin: 0 auto; }
+.siklar.portler .sik svg.seyirCizgi { margin: 4px 0; max-height: 110px; }
