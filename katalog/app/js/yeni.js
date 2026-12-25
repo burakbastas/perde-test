@@ -44,7 +44,13 @@ function ykUretici(f) {
 function ykKarma(ureticiler) {
   return function (n) {
     const L = [];
-    for (let i = 0; i < n; i++) L.push(ureticiler[i % ureticiler.length](1)[0]);
+    // Üreticiler soru biçimlerini sırayla dolaşır; tek tek istenirse hep ilk biçim gelir. Bu yüzden payı toptan istenip içinden seçilir.
+    ureticiler.forEach(function (u, k) {
+      const pay = Math.ceil((n - k) / ureticiler.length);
+      let P = [];
+      while (P.length < pay) P = P.concat(karistir(u(Math.max(pay, 8))));   // tek soru döndüren üretici de olabilir
+      L.push.apply(L, P.slice(0, Math.max(0, pay)));
+    });
     return karistir(L);
   };
 }
@@ -131,7 +137,7 @@ function kmDYSorusu() {
 }
 // Tablonun boş hücresi: satırın biri "?"
 function kmEksikHucre() {
-  const v = rastgele(KM5()), alan = rastgele(['koma', 'harf', 'ad']);
+  const v = rastgele(KM5()), alan = rastgele(v.ad === 'Koma' ? ['koma', 'harf'] : ['koma', 'harf', 'ad']);   // "1 koma" yazarken adını sormak cevabı söyler
   const satir = kmSatirMetni(v, alan, '?').replace('? koma', '? koma').replace('harf ?', 'harf ?');
   const tum = alan === 'koma' ? KM5().map(function (x) { return kmKoma(x) + ' koma'; }) : alan === 'harf' ? KM5().map(function (x) { return x.kod; }) : KM5().map(function (x) { return x.ad; });
   const dogru = alan === 'koma' ? kmKoma(v) + ' koma' : alan === 'harf' ? v.kod : v.ad;
@@ -147,18 +153,22 @@ function kmEksikHucre() {
 const PERDE_KARISAN = [['Nim Hicaz', 'Hicaz'], ['Hicaz', 'Dik Hicaz'], ['Kürdi', 'Dik Kürdi'], ['Segâh', 'Bûselik'], ['Dik Kürdi', 'Segâh'],
   ['Nim Hisar', 'Hisar'], ['Hisar', 'Dik Hisar'], ['Evç', 'Mahur'], ['Irak', 'Geveşt'], ['Nim Zirgüle', 'Zirgüle'], ['Acem', 'Evç'], ['Sünbüle', 'Tiz Segâh']]
   .filter(function (c) { return PERDE[c[0]] && PERDE[c[1]]; });
-function pdAyirtSorusu() {
-  const c = rastgele(PERDE_KARISAN), p = PERDE[rastgele(c)], o = c[0] === p.ad ? PERDE[c[1]] : PERDE[c[0]];
-  const komsu = ykPL().filter(function (x) { return x !== p && x !== o && Math.abs(x.koma - p.koma) <= 9; });
+// Seviyeye kadar öğretilen perdeler; soru bunların dışına çıkmaz (havuz verilmezse bütün perdeler)
+function pdHavuz(adlar) { return adlar ? perdeler(adlar) : ykPL(); }
+function pdAyirtSorusu(adlar) {
+  const H = pdHavuz(adlar), iceride = function (ad) { return H.indexOf(PERDE[ad]) >= 0; };
+  const c = rastgele(PERDE_KARISAN.filter(function (x) { return iceride(x[0]) && iceride(x[1]); })), p = PERDE[rastgele(c)], o = c[0] === p.ad ? PERDE[c[1]] : PERDE[c[0]];
+  const komsu = H.filter(function (x) { return x !== p && x !== o && Math.abs(x.koma - p.koma) <= 12; });
   const cel = [o].concat(ykKaristirAl(komsu, 2));
+  const aciklama = [p, o].map(function (x) { return '<b>' + x.ad + '</b> = ' + kacis(perdeYazimMetni(x)) + '<br><span class="soluk">' + kacis(perdeKural(x)) + '</span>'; }).join('<br>');   // iki perde, her biri kendi yeriyle
   if (Math.random() < 0.5) {
     return { oge: p.oge, tip: 'secim', soru: { porte: perdePorte(p) }, alt: 'Ayırt et: bu hangi perde?',
       siklar: [p].concat(cel).map(function (x) { return { key: x.id, metin: x.ad }; }), dogru: p.id, dogruMetin: p.ad,
-      aciklama: '<b>' + p.ad + '</b> = ' + kacis(perdeYazimMetni(p)) + '<br><b>' + o.ad + '</b> = ' + kacis(perdeYazimMetni(o)) + '<br><span class="soluk">' + kacis(perdeKural(p)) + '</span>' };
+      aciklama: aciklama };
   }
   return { oge: p.oge, tip: 'secim', soru: { metin: p.ad }, alt: 'Ayırt et: hangi yazım?',
     siklar: [p].concat(cel).map(function (x) { return { key: x.id, porte: perdePorte(x) }; }), dogru: p.id, dogruMetin: perdeYazimMetni(p),
-    aciklama: '<b>' + p.ad + '</b> = ' + kacis(perdeYazimMetni(p)) + '<br><b>' + o.ad + '</b> = ' + kacis(perdeYazimMetni(o)) };
+    aciklama: aciklama };
 }
 // Hatayı bul: dört perde-yazım satırından biri yanlış
 function pdHataSorusu() {
@@ -171,8 +181,8 @@ function pdHataSorusu() {
     aciklama: 'Doğrusu: <b>' + bozuk.ad + '</b> = ' + kacis(perdeYazimMetni(bozuk)) + '. Yazılan, <b>' + komsu.ad + '</b> perdesinin yazımı.' });
 }
 // Sınıflandır: alt tam perdeden kaç koma tiz?
-function pdSinifSorusu() {
-  const ara = ykPL().filter(function (p) { return !p.tam && p.koma > PERDE['Kaba Çargâh'].koma; });
+function pdSinifSorusu(adlar) {
+  const ara = pdHavuz(adlar).filter(function (p) { return !p.tam && p.koma > PERDE['Kaba Çargâh'].koma; });
   const tamAlt = function (p) { let a = null; ykPL().forEach(function (x) { if (x.tam && x.koma < p.koma && (!a || x.koma > a.koma)) a = x; }); return a; };
   const fark = function (p) { const a = tamAlt(p); return a ? p.koma - a.koma : 0; };
   const gruplar = {};
@@ -197,9 +207,9 @@ function pdDYSorusu() {
 // USUL
 // =====================================================
 function usHece(u) { return u.olaylar.map(function (e) { return e.hece; }).join(' '); }
-function usSinifSorusu() {
+function usSinifSorusu(ids) {
   const gruplar = {};
-  USULLER.forEach(function (u) { (gruplar[u.zaman] = gruplar[u.zaman] || []).push(u); });
+  (ids ? usuller(ids) : USULLER).forEach(function (u) { (gruplar[u.zaman] = gruplar[u.zaman] || []).push(u); });
   const zamanlar = ykKaristirAl(Object.keys(gruplar), 4);
   const L = zamanlar.map(function (z) { return rastgele(gruplar[z]); });
   return { oge: null, tip: 'sinif', soru: { metin: 'Her usul kaç zamanlı?', kucuk: true },
@@ -218,36 +228,37 @@ function usHataSorusu() {
   return ykSecim({ soru: 'Hangi usulün hecelerinde hata var?', dogru: metin[L.indexOf(bozuk)], yanlislar: metin.filter(function (x, j) { return L[j] !== bozuk; }), liste: true,
     aciklama: 'Doğrusu: <b>' + bozuk.ad + '</b>: ' + usHece(bozuk) });
 }
-function usDYSorusu() {
-  const u = rastgele(USULLER), dogru = Math.random() < 0.5;
-  const z = dogru ? u.zaman : rastgele(USULLER.filter(function (x) { return x.zaman !== u.zaman; })).zaman;
+function usDYSorusu(ids) {
+  const H = ids ? usuller(ids) : USULLER;
+  const u = rastgele(H), dogru = Math.random() < 0.5;
+  const z = dogru ? u.zaman : rastgele(H.filter(function (x) { return x.zaman !== u.zaman; })).zaman;
   return ykDY(null, u.ad + ' ' + z + ' zamanlıdır.', dogru, '<b>' + u.ad + '</b> ' + u.zaman + ' zaman (' + u.olcu + ').');
 }
 
 // =====================================================
 // DÖRTLÜ-BEŞLİ
 // =====================================================
-function dbFarkSorusu() {
-  const ciftler = [];
-  CESNILER.forEach(function (a) { CESNILER.forEach(function (b) {
-    if (a.id < b.id && a.araliklar.length === b.araliklar.length) {
-      const f = a.araliklar.map(function (x, i) { return x !== b.araliklar[i]; });
-      if (f.filter(Boolean).length === 1 || (f.filter(Boolean).length === 2 && f[0] && f[1])) ciftler.push([a, b, f]);
-    }
+function dbFarkSorusu(ids) {
+  // Önce fark kümesi (hangi aralıklar), sonra çift seçilir: yoksa neredeyse her soruda cevap "1. ve 2." olur
+  const H = ids ? cesniler(ids) : CESNILER, kume = {};
+  H.forEach(function (a) { H.forEach(function (b) {
+    if (a.id >= b.id || a.araliklar.length !== b.araliklar.length) return;
+    const f = a.araliklar.map(function (x, i) { return x !== b.araliklar[i] ? i + 1 : 0; }).filter(Boolean).join('');
+    if (f) (kume[f] = kume[f] || []).push([a, b]);
   }); });
-  const c = rastgele(ciftler), a = c[0], b = c[1], f = c[2];
-  const dogruIdx = f.map(function (x, i) { return x ? i + 1 : 0; }).filter(Boolean);
-  const dogru = dogruIdx.map(function (i) { return i + '.'; }).join(' ve ') + ' aralıkta';
-  const sec = [];
-  for (let i = 1; i <= a.araliklar.length; i++) sec.push(i + '. aralıkta');
-  if (dogruIdx.length === 2) sec.push('1. ve 3. aralıkta', '2. ve 3. aralıkta');
-  const q = ykSecim({ oge: a.oge, soru: a.ad + ' ile ' + b.ad, alt: 'Farkı bul: hangi aralıkta ayrılırlar?', dogru: dogru, yanlislar: ykKaristirAl(sec.filter(function (x) { return x !== dogru; }), 3),
+  const f = rastgele(Object.keys(kume)), c = rastgele(kume[f]), a = c[0], b = c[1], n = a.araliklar.length;
+  const yaz = function (k) { return k.length === n ? 'Bütün aralıklarda' : k.length === 1 ? 'Yalnız ' + k + '. aralıkta' : k.split('').slice(0, -1).join('., ') + '. ve ' + k.slice(-1) + '. aralıkta'; };
+  const dogru = yaz(f), hepsi = '1234'.slice(0, n);
+  const benzer = Object.keys(kume).filter(function (k) { return k !== f && kume[k][0][0].araliklar.length === n; });
+  const ek = ['12', '23', '13', hepsi].filter(function (k) { return k !== f && benzer.indexOf(k) < 0; });
+  const yan = karistir(benzer).concat(karistir(ek)).slice(0, 3);
+  const q = ykSecim({ oge: a.oge, soru: a.ad + ' ile ' + b.ad, alt: 'Farkı bul: hangi aralıkta ayrılırlar?', dogru: dogru, yanlislar: yan.map(yaz),
     aciklama: '<b>' + a.ad + '</b>: ' + a.formul + '<br><b>' + b.ad + '</b>: ' + b.formul });
   q.dinleSecenek = { cesniler: [a.id, b.id] };   // 3.1.1: ikisi aynı perdeden, isteğe bağlı
   return q;
 }
-function dbHataSorusu() {
-  const L = ykKaristirAl(CESNILER, 4), bozuk = rastgele(L);
+function dbHataSorusu(ids) {
+  const L = ykKaristirAl(ids ? cesniler(ids) : CESNILER, 4), bozuk = rastgele(L);
   const harfler = 'TKSBA';
   let yanlis = bozuk.formul;
   for (let d = 0; d < 10 && yanlis === bozuk.formul; d++) {
@@ -258,21 +269,9 @@ function dbHataSorusu() {
   return ykSecim({ oge: bozuk.oge, soru: 'Hangi formül yanlış?', dogru: metin[L.indexOf(bozuk)], yanlislar: metin.filter(function (x, i) { return L[i] !== bozuk; }), liste: true,
     aciklama: 'Doğrusu: <b>' + bozuk.ad + '</b> = ' + bozuk.formul.split('').join(' ') });
 }
-// Ters çeşni avcısı: bu çeşni hangi makamların dizisinde var?
-function dbTersSorusu() {
-  const kullanan = {};
-  MAKAMLAR.forEach(function (m) { [m.alt[0], m.ust[0]].forEach(function (c) { (kullanan[c] = kullanan[c] || []).push(m); }); });
-  const cid = rastgele(Object.keys(kullanan).filter(function (c) { return kullanan[c].length >= 1 && kullanan[c].length < MAKAMLAR.length - 2; }));
-  const c = CESNI[cid], var_ = kullanan[cid];
-  const L = ykKaristirAl(var_, Math.min(2, var_.length)).concat(ykKaristirAl(MAKAMLAR.filter(function (m) { return var_.indexOf(m) < 0; }), 4 - Math.min(2, var_.length)));
-  return { oge: c.oge, tip: 'sinif', soru: { metin: c.ad, kucuk: true }, alt: 'Bu çeşni hangi makamların dizisinde var?',
-    sinif: { kutular: [{ key: 'v', metin: 'Var' }, { key: 'y', metin: 'Yok' }], ogeler: karistir(L).map(function (m) { return { key: m.id, metin: m.ad, dogru: var_.indexOf(m) >= 0 ? 'v' : 'y' }; }) },
-    dogruMetin: var_.map(function (m) { return m.ad; }).join(', '),
-    aciklama: '<b>' + c.ad + '</b> şu makamlarda: ' + var_.map(function (m) { return m.ad + ' (' + (m.alt[0] === cid ? 'alt, ' + m.alt[1] : 'üst, ' + m.ust[1]) + ')'; }).join(', ') };
-}
-function dbSinifSorusu() {
+function dbSinifSorusu(ids) {
   const yerler = {};
-  CESNILER.forEach(function (c) { (yerler[c.yer] = yerler[c.yer] || []).push(c); });
+  (ids ? cesniler(ids) : CESNILER).forEach(function (c) { (yerler[c.yer] = yerler[c.yer] || []).push(c); });
   const k = ykKaristirAl(Object.keys(yerler), Math.min(3, Object.keys(yerler).length));
   const L = [];
   k.forEach(function (y) { L.push(rastgele(yerler[y])); });
@@ -287,23 +286,28 @@ function dbSinifSorusu() {
 // =====================================================
 // MAKAM
 // =====================================================
-function mkTemel() { return MAKAMLAR.filter(function (m) { return m.dizi; }); }
-function mkFarkSorusu() {
-  const L = mkTemel(), ciftler = [];
+// ids: bu seviyeye kadar öğretilen makamlar
+function mkTemel(ids) { return (ids ? makamlar(ids) : MAKAMLAR).filter(function (m) { return m.dizi; }); }
+function mkFarkSorusu(ids) {
+  const L = mkTemel(ids), kume = { alt: [], ust: [], iki: [] };
+  const ayni = function (x, y) { return x[0] === y[0] && x[1] === y[1]; };
   L.forEach(function (a) { L.forEach(function (b) {
-    if (a.id < b.id && (a.alt[0] === b.alt[0] && a.alt[1] === b.alt[1]) !== (a.ust[0] === b.ust[0] && a.ust[1] === b.ust[1])) ciftler.push([a, b]);
+    if (a.id >= b.id) return;
+    const al = ayni(a.alt, b.alt), us = ayni(a.ust, b.ust);
+    if (al !== us) kume[al ? 'ust' : 'alt'].push([a, b]);
+    else if (!al && a.karar === b.karar) kume.iki.push([a, b]);   // kararı aynı olduğu hâlde iki parçası da başka
   }); });
-  const c = rastgele(ciftler), a = c[0], b = c[1];
-  const altAyni = a.alt[0] === b.alt[0] && a.alt[1] === b.alt[1];
-  const dogru = altAyni ? 'Üst çeşnide' : 'Alt çeşnide';
+  const nerede = rastgele(['alt', 'ust', 'iki'].filter(function (k) { return kume[k].length; }));
+  const c = rastgele(kume[nerede]), a = c[0], b = c[1];
+  const dogru = { alt: 'Alt çeşnide', ust: 'Üst çeşnide', iki: 'İkisinde de' }[nerede];
   return ykSecim({ oge: a.oge, soru: a.ad + ' ile ' + b.ad, alt: 'Farkı bul: dizileri nerede ayrılır?', dogru: dogru, yanlislar: ['Alt çeşnide', 'Üst çeşnide', 'Hiç ayrılmaz', 'İkisinde de'],
     aciklama: '<b>' + a.ad + '</b>: ' + a.altAd + ' + ' + a.ustAd + '<br><b>' + b.ad + '</b>: ' + b.altAd + ' + ' + b.ustAd });
 }
 // Makamı kur: alt çeşni, yeri, üst çeşni, yeri (4 taş)
-function mkKurSorusu() {
-  const m = rastgele(mkTemel());
+function mkKurSorusu(ids) {
+  const m = rastgele(mkTemel(ids));
   const dogru = [CESNI[m.alt[0]].ad, m.alt[1], CESNI[m.ust[0]].ad, m.ust[1]];
-  const cel = ykKaristirAl(benzersiz(mkTemel().map(function (x) { return CESNI[x.alt[0]].ad; }).concat(mkTemel().map(function (x) { return CESNI[x.ust[0]].ad; }))).filter(function (x) { return dogru.indexOf(x) < 0; }), 2)
+  const cel = ykKaristirAl(benzersiz(mkTemel(ids).map(function (x) { return CESNI[x.alt[0]].ad; }).concat(mkTemel(ids).map(function (x) { return CESNI[x.ust[0]].ad; }))).filter(function (x) { return dogru.indexOf(x) < 0; }), 2)
     .concat(ykKaristirAl(['Rast', 'Dügâh', 'Neva', 'Hüseyni', 'Çargâh', 'Gerdâniye', 'Segâh', 'Acem'].filter(function (x) { return dogru.indexOf(x) < 0; }), 2));
   const havuz = benzersiz(dogru.concat(cel)).map(function (x) { return { key: x, metin: x }; });
   return { oge: m.oge, tip: 'dizi', soru: { metin: m.ad }, alt: 'Makamı kur: alt çeşni, yeri, üst çeşni, yeri',
@@ -311,23 +315,33 @@ function mkKurSorusu() {
     dogruMetin: dogru[0] + ' (' + dogru[1] + ') + ' + dogru[2] + ' (' + dogru[3] + ')',
     aciklama: '<b>' + m.ad + '</b>: ' + m.altAd + ' + ' + m.ustAd + '. Karar ' + m.karar + ', güçlü ' + m.guclu + '.' };
 }
-function mkSinifSorusu() {
+function mkSinifSorusu(ids) {
   const gruplar = {};
-  mkTemel().forEach(function (m) { (gruplar[m.guclu] = gruplar[m.guclu] || []).push(m); });
+  mkTemel(ids).forEach(function (m) { (gruplar[m.guclu] = gruplar[m.guclu] || []).push(m); });
   const k = Object.keys(gruplar);
   const L = [];
   ykKaristirAl(k, Math.min(3, k.length)).forEach(function (g) { L.push(rastgele(gruplar[g])); });
-  while (L.length < 4) { const m = rastgele(mkTemel()); if (L.indexOf(m) < 0) L.push(m); }
+  while (L.length < 4) { const m = rastgele(mkTemel(ids)); if (L.indexOf(m) < 0) L.push(m); }
   const kut = benzersiz(L.map(function (m) { return m.guclu; }));
   return { oge: L[0].oge, tip: 'sinif', soru: { metin: 'Her makamın güçlüsü hangi perde?', kucuk: true },
     sinif: { kutular: kut.map(function (g) { return { key: g, metin: g }; }), ogeler: karistir(L).map(function (m) { return { key: m.id, metin: m.ad, dogru: m.guclu }; }) },
     dogruMetin: L.map(function (m) { return m.ad + ' → ' + m.guclu; }).join(' · '),
     aciklama: L.map(function (m) { return '<b>' + m.ad + '</b>: güçlü ' + m.guclu; }).join('<br>') };
 }
-function mkDYSorusu() {
-  const m = rastgele(mkTemel()), alan = rastgele(['guclu', 'karar', 'yeden']), dogru = Math.random() < 0.5;
+// Hatayı bul: dört kimlik satırından birinde karar, güçlü ya da yeden yanlış
+function mkHataSorusu(ids) {
+  const L = ykKaristirAl(mkTemel(ids), 4), bozuk = rastgele(L), alan = rastgele(['karar', 'guclu', 'yeden']);
+  const satir = function (m, d) { const x = Object.assign({ karar: m.karar, guclu: m.guclu, yeden: m.yeden }, d || {}); return m.ad + ': karar ' + x.karar + ', güçlü ' + x.guclu + ', yeden ' + x.yeden; };
+  const baska = benzersiz(MAKAMLAR.map(function (x) { return x[alan]; })).filter(function (x) { return x !== bozuk.karar && x !== bozuk.yeden && !gucluMu(bozuk, x); });
+  const d = {}; d[alan] = rastgele(baska);
+  const metin = L.map(function (m) { return m === bozuk ? satir(m, d) : satir(m); });
+  return ykSecim({ oge: bozuk.oge, soru: 'Hangi satırda hata var?', dogru: metin[L.indexOf(bozuk)], yanlislar: metin.filter(function (x, i) { return L[i] !== bozuk; }), liste: true,
+    aciklama: 'Doğrusu: <b>' + satir(bozuk) + '</b>.' });
+}
+function mkDYSorusu(ids) {
+  const m = rastgele(mkTemel(ids)), alan = rastgele(['guclu', 'karar', 'yeden']), dogru = Math.random() < 0.5;
   const ad = { guclu: 'güçlüsü', karar: 'kararı', yeden: 'yedeni' }[alan];
-  const yanlis = rastgele(benzersiz(mkTemel().map(function (x) { return x[alan]; })).filter(function (x) { return x !== m[alan]; }));
+  const yanlis = rastgele(benzersiz(mkTemel(ids).map(function (x) { return x[alan]; })).filter(function (x) { return x !== m[alan] && !(alan === 'guclu' && gucluMu(m, x)); }));
   return ykDY(m.oge, m.ad + ' makamının ' + ad + ' ' + (dogru ? m[alan] : yanlis) + '.', dogru, '<b>' + m.ad + '</b>: karar ' + m.karar + ', güçlü ' + m.guclu + ', yeden ' + m.yeden + '.');
 }
 
@@ -336,6 +350,11 @@ const SEYIR_TURLERI = ['çıkıcı', 'inici', 'inici-çıkıcı'];
 function seyirAdimlari(m) {
   const bas = m.seyir === 'çıkıcı' ? 'Karar (' + m.karar + ') civarından başla' : m.seyir === 'inici' ? 'Tiz bölgeden başla' : 'Güçlü (' + m.guclu + ') civarından başla';
   return [bas, 'Güçlüde (' + m.guclu + ') yarım karar', 'Orta bölgede asma kararlarla gezin', 'Kararda (' + m.karar + ') tam karar'];
+}
+// Bu makamın seyrine uymayan iki adım: yanlış başlangıç bölgesi ve yanlış perdede tam karar
+function seyirYanlisAdimlari(m) {
+  const bas = m.seyir === 'inici' ? 'Karar (' + m.karar + ') civarından başla' : 'Tiz bölgeden başla';
+  return [{ key: 'x0', metin: bas }, { key: 'x1', metin: 'Güçlüde (' + m.guclu + ') tam karar' }];
 }
 function mkSeyirTuruSorusu(havuz) {
   const m = rastgele(havuz);
@@ -346,13 +365,13 @@ function mkSeyirSiralaSorusu(havuz) {
   const m = rastgele(havuz), adim = seyirAdimlari(m);
   const L = adim.map(function (x, i) { return { key: 's' + i, metin: x }; });
   return { oge: m.oge, tip: 'dizi', soru: { metin: m.ad + ' · ' + m.seyir, kucuk: true }, alt: 'Seyri sırala',
-    dizi: { havuz: karistir(L), uzunluk: 4, beklenen: ['s0', 's1', 's2', 's3'], genis: true },
+    // yarım karar ile orta bölgedeki asma kararların sırası eserden esere değişir: ikisi de doğru sayılır
+    dizi: { havuz: karistir(L.concat(seyirYanlisAdimlari(m))), uzunluk: 4, beklenen: ['s0', 's1', 's2', 's3'], kabul: [['s0', 's1', 's2', 's3'], ['s0', 's2', 's1', 's3']], genis: true },
     dogruMetin: adim.join(' → '), aciklama: adim.map(function (x, i) { return (i + 1) + '. ' + x; }).join('<br>') };
 }
 function mkKimlikYeniSorusu(havuz) {
   const m = rastgele(havuz);
-  const imza = function (x) { return x.karar + '|' + x.guclu + '|' + x.seyir; };
-  const dis = karistir(MAKAMLAR.filter(function (x) { return x.dizi && imza(x) !== imza(m); })).slice(0, 3);
+  const dis = karistir(MAKAMLAR.filter(function (x) { return x.dizi && !(x.karar === m.karar && x.seyir === m.seyir && (gucluMu(x, m.guclu) || gucluMu(m, x.guclu))); })).slice(0, 3);
   return { oge: m.oge, tip: 'secim', soru: { metin: 'Karar ' + m.karar + ' · güçlü ' + m.guclu + ' · ' + m.seyir + ' seyir', kucuk: true }, alt: 'Hangi makam?',
     siklar: [m].concat(dis).map(function (x) { return { key: x.id, metin: x.ad }; }), dogru: m.id, dogruMetin: m.ad,
     aciklama: '<b>' + m.ad + '</b>: ' + m.altAd + ' + ' + m.ustAd + '. Karar ' + m.karar + ', güçlü ' + m.guclu + ', yeden ' + m.yeden + '.' };
@@ -378,12 +397,22 @@ function ahDuyulan(a, harf) {
   if (fark > 6) fark -= 12;
   return AH_HARF[yeniH] + (fark === 1 ? ' diyez' : fark === -1 ? ' bemol' : fark === 2 ? ' çift diyez' : fark === -2 ? ' çift bemol' : '');
 }
+// Aynı hesabın klavyede yapılanı: Rast'ın duyulduğu tuş verilir, sorulan perde o aralıkla sayılır
+function ahHesapTus() {
+  const a = rastgele(AH_NISFIYE), t = rastgele(AH_TAM.slice(1, 7)), y = ahenkTus(a);
+  const fark = ((AH_PC[t[1]] - AH_PC[4]) % 12 + 12) % 12, ad = ahDuyulan(a, t[1]);
+  const beyaz = function (x, yon) { while (AH_PC.indexOf(((x % 12) + 12) % 12) < 0) x += yon; return x; };
+  return { oge: null, tip: 'ozel', soru: { metin: a.ad + ': ' + t[0] + ' hangi tuştan duyulur?', kucuk: true }, alt: 'Sarı tuş bu ahenkte Rast’ın duyulduğu ses. Aralığı say, tuşa dokun',
+    klavye: { bas: beyaz(y - 1, -1), son: beyaz(y + 12, 1), verilen: [{ y: y, etiket: 'Rast' }], hedefPc: (((y + fark) % 12) + 12) % 12, hedefY: y + fark, hedefEtiket: ad }, ozel: { karar: 1, ciz: klavyeSoruCiz }, dogruMetin: ad,
+    ipucu: 'Notada Rast (Sol) ile ' + t[0] + ' (' + AH_HARF[t[1]] + ') arasında kaç yarım ses varsa klavyede de o kadar say',
+    aciklama: 'Rast ile ' + t[0] + ' arası notada ' + fark + ' yarım ses (Sol–' + AH_HARF[t[1]] + '). Her ahenkte aynı kalır: ' + a.rast + ' + ' + fark + ' yarım ses = <b>' + ad + '</b>.' };
+}
 function ahHesapSorusu() {
   const a = rastgele(AH_NISFIYE.concat(AH_NEY)), t = rastgele(AH_TAM.slice(1));
   const dogru = ahDuyulan(a, t[1]);
   const yanlis = benzersiz(AH_HARF.map(function (x, i) { return ahDuyulan(a, i); }).concat(AH_HARF)).filter(function (x) { return x !== dogru; });
   return ykSecim({ soru: a.ad + ': ' + t[0] + ' hangi sesten duyulur?', alt: 'Hesapla: Rast bu ahenkte ' + a.rast + ' sesinden duyulur', dogru: dogru, yanlislar: ykKaristirAl(yanlis, 3),
-    aciklama: '<b>' + a.ad + '</b> ahenginde Rast ' + a.rast + ' sesinden duyulur. ' + t[0] + ', Rast’tan ' + ((t[1] - 4 + 7) % 7 + 1) + '. ses olduğu için aynı aralıkla kayar: <b>' + dogru + '</b>.' });
+    aciklama: '<b>' + a.ad + '</b> ahenginde Rast ' + a.rast + ' sesinden duyulur. ' + t[0] + ', Rast’tan ' + (t[0] === 'Gerdâniye' ? 8 : (t[1] - 4 + 7) % 7 + 1) + '. ses olduğu için aynı aralıkla kayar: <b>' + dogru + '</b>.' });
 }
 
 // =====================================================
@@ -409,7 +438,7 @@ function ykKopru(birimler, hedefId, mod, ad) {
 
 (function () {
   // ---- Koma ----
-  ykEkle(KOMA_UNITELER, 'km1', [ykSeviye('km-dy', 'Doğru mu, yanlış mı?', ykUretici(kmDYSorusu), { yeni: true, soruSay: 8 })]);
+  ykEkle(KOMA_UNITELER, 'km1', [ykSeviye('km-dy', 'Boş hücre, hatalı satır, doğru mu?', ykKarma([ykUretici(kmEksikHucre), ykUretici(kmHataSorusu), ykUretici(kmEksikHucre), ykUretici(kmDYSorusu)]), { yeni: true, soruSay: 8 })]);
   ykEkle(KOMA_UNITELER, 'km3', [
     ykSeviye('km-esle', 'Eşleştir: işaret, ad, koma, harf', ykUretici(kmEsleSorusu), { yeni: true, soruSay: 5 }),
     ykSeviye('km-tablo', 'Koma tablosu: boş hücre ve hata', ykKarma([ykUretici(kmEksikHucre), ykUretici(kmHataSorusu)]), { yeni: true, soruSay: 10 })
@@ -421,20 +450,20 @@ function ykKopru(birimler, hedefId, mod, ad) {
   const p2 = PERDE_UNITELER.find(function (u) { return u.id === 'p2'; });
   if (p2 && p2.ders) { const eski = p2.ders; p2.ders = function () { return eski().concat(merdivenKartlari().slice(0, 2)); }; }
   ykEkle(PERDE_UNITELER, 'p2', [
-    ykSeviye('p2-ayirt', 'Ayırt et: karıştırılan çiftler', ykUretici(pdAyirtSorusu), { yeni: true, soruSay: 10 }),
-    ykSeviye('p2-sinif', 'Sınıflandır: tam perdeden kaç koma?', ykUretici(pdSinifSorusu), { yeni: true, soruSay: 5 })
+    ykSeviye('p2-ayirt', 'Ayırt et: karıştırılan çiftler', ykUretici(function () { return pdAyirtSorusu(paketeKadar(1)); }), { yeni: true, soruSay: 10 }),
+    ykSeviye('p2-sinif', 'Sınıflandır: tam perdeden kaç koma?', ykUretici(function () { return pdSinifSorusu(paketeKadar(1)); }), { yeni: true, soruSay: 5 })
   ], 'p2-yer');
-  ykEkle(PERDE_UNITELER, 'p5', [ykSeviye('p5-hata', 'Hatayı bul: yanlış yazım', ykKarma([ykUretici(pdHataSorusu), ykUretici(pdDYSorusu)]), { yeni: true, soruSay: 10 })]);
+  ykEkle(PERDE_UNITELER, 'p5', [ykSeviye('p5-hata', 'Hatayı bul: yanlış yazım', ykKarma([ykUretici(pdHataSorusu), ykUretici(pdHataSorusu), ykUretici(pdDYSorusu)]), { yeni: true, soruSay: 10 })]);
   const p7yer = ykBul(PERDE_UNITELER, 'p7-yer');
   if (p7yer) ykEkle(PERDE_UNITELER, 'p7', [{ id: 'p7-oteki', tip: 'yer', yeni: true, ad: 'Biri verilmiş, ötekini kur', soruSay: 6, uret: ykEksikUretici(p7yer, 'tek') }], 'p7-yer');
 
   // ---- Usul ----
-  ykEkle(USUL_UNITELER, 'u4', [ykSeviye('u4-sinif', 'Sınıflandır: kaç zamanlı?', ykKarma([ykUretici(usSinifSorusu), ykUretici(usDYSorusu)]), { yeni: true, soruSay: 6 })]);
-  ykEkle(USUL_UNITELER, 'u7', [ykSeviye('u7-hata', 'Hatayı bul: yanlış hece', ykUretici(usHataSorusu), { yeni: true, soruSay: 8 })]);
+  ykEkle(USUL_UNITELER, 'u4', [ykSeviye('u4-sinif', 'Sınıflandır: kaç zamanlı?', ykKarma([ykUretici(function () { return usSinifSorusu(U_TUM); }), ykUretici(function () { return usSinifSorusu(U_TUM); }), ykUretici(function () { return usDYSorusu(U_TUM); })]), { yeni: true, soruSay: 6 })]);
+  ykEkle(USUL_UNITELER, 'u7', [ykSeviye('u7-hata', 'Hatayı bul: yanlış hece', ykKarma([ykUretici(usHataSorusu)]), { yeni: true, soruSay: 8 })]);
 
   // ---- Dörtlü-Beşli ----
-  ykEkle(CESNI_UNITELER, 'db2', [ykSeviye('db2-sinif', 'Sınıflandır: hangi perdede kurulur?', ykUretici(dbSinifSorusu), { yeni: true, soruSay: 5 })]);
-  ykEkle(CESNI_UNITELER, 'db4', [ykSeviye('db4-fark', 'Farkı bul ve hatayı bul', ykKarma([ykUretici(dbFarkSorusu), ykUretici(dbHataSorusu)]), { yeni: true, soruSay: 8 })]);
+  ykEkle(CESNI_UNITELER, 'db2', [ykSeviye('db2-sinif', 'Sınıflandır: hangi perdede kurulur?', ykUretici(function () { return dbSinifSorusu(D_TB.concat(D_KS)); }), { yeni: true, soruSay: 5 })]);
+  ykEkle(CESNI_UNITELER, 'db4', [ykSeviye('db4-fark', 'Farkı bul ve hatayı bul', ykKarma([ykUretici(function () { return dbFarkSorusu(D_TEMEL.concat(B_TEMEL)); }), ykUretici(function () { return dbHataSorusu(D_TEMEL.concat(B_TEMEL)); })]), { yeni: true, soruSay: 8 })]);
   ykKopru(CESNI_UNITELER, 'db1-yer', 'tek', 'Köprü: adım adım kur');
   ykKopru(CESNI_UNITELER, 'db4-yer', 'yarim');
 
@@ -454,11 +483,11 @@ function ykKopru(birimler, hedefId, mod, ad) {
 
   // ---- Makam ----
   const mkBirimler = MAKAM_UNITELER;
-  ykEkle(mkBirimler, 'mk2', [ykSeviye('mk2-dy', 'Doğru mu, yanlış mı?', ykUretici(mkDYSorusu), { yeni: true, soruSay: 8 })]);
-  ykEkle(mkBirimler, 'mk3', [ykSeviye('mk3-sinif', 'Sınıflandır: güçlüler', ykUretici(mkSinifSorusu), { yeni: true, soruSay: 5 })]);
+  ykEkle(mkBirimler, 'mk2', [ykSeviye('mk2-dy', 'Hatayı bul: karar, güçlü, yeden', ykKarma([ykUretici(function () { return mkHataSorusu(MK_ILK6); }), ykUretici(function () { return mkHataSorusu(MK_ILK6); }), ykUretici(function () { return mkDYSorusu(MK_ILK6); })]), { yeni: true, soruSay: 8 })]);
+  ykEkle(mkBirimler, 'mk3', [ykSeviye('mk3-sinif', 'Sınıflandır: güçlüler', ykUretici(function () { return mkSinifSorusu(MK_ILK10); }), { yeni: true, soruSay: 5 })]);
   ykEkle(mkBirimler, 'mk4', [
-    ykSeviye('mk4-fark', 'Farkı bul: iki makam', ykUretici(mkFarkSorusu), { yeni: true, soruSay: 8 }),
-    { id: 'mk4-kur', tip: 'yer', yeni: true, ad: 'Makamı kur: dört taş', soruSay: 6, uret: ykUretici(mkKurSorusu) }
+    ykSeviye('mk4-fark', 'Farkı bul: iki makam', ykUretici(function () { return mkFarkSorusu(MK_TUM12); }), { yeni: true, soruSay: 8 }),
+    { id: 'mk4-kur', tip: 'yer', yeni: true, ad: 'Makamı kur: dört taş', soruSay: 6, uret: ykUretici(function () { return mkKurSorusu(MK_TUM12); }) }
   ]);
   ykKopru(mkBirimler, 'mk5-yer', 'alt', 'Köprü: dizinin yarısı hazır');
   const MK12 = makamlar(MK_TUM12);
@@ -473,12 +502,12 @@ function ykKopru(birimler, hedefId, mod, ad) {
       ykSeviye('mk6-2', 'Seyir türü ve kimlik', ykKarma([function () { return [mkSeyirTuruSorusu(Y7)]; }, function () { return [mkKimlikYeniSorusu(Y7)]; }]), { soruSay: 8 }),
       ykSeviye('mk6-3', 'Seyri sırala', ykUretici(function () { return mkSeyirSiralaSorusu(Y7); }), { soruSay: 5 }),
       { id: 'mk6-yer', tip: 'yer', ad: 'Diziyi porteye yaz', soruSay: 5, uret: makamUretici({ havuz: MK_YENI7, tipler: ['diziYaz'] }) },
-      { id: 'mk6-boss', tip: 'boss', ad: 'Yeni makamlar finali', soruSay: 10, uret: ykKarma([makamUretici({ havuz: MK_YENI7, tipler: ['kararPorte', 'gucluDokun', 'parcaAd', 'diziYaz', 'makamDiziSec', 'guclu'] }), function () { return [mkKimlikYeniSorusu(Y7)]; }, function () { return [mkSeyirSiralaSorusu(Y7)]; }]) }
+      { id: 'mk6-boss', tip: 'boss', ad: 'Yeni makamlar finali', soruSay: 10, uret: ykKarma([makamUretici({ havuz: MK_YENI7, tipler: ['kararPorte', 'gucluDokun', 'parcaAd', 'diziYaz', 'makamDiziSec', 'guclu'] }), function () { return [mkKimlikYeniSorusu(Y7)]; }, function () { return [mkSeyirSiralaSorusu(Y7)]; }, makamUretici({ havuz: MK_TUM12, tipler: ['guclu', 'donanimMakam', 'parcaAd'] })]) }
     ]
   };
   mk6.ders = mkYeniDersi;
   MAKAM_UNITELER.push(mk6);
 
   // ---- Ahenk ----
-  ykEkle(AHENK_UNITELER, 'a2', [ykSeviye('a2-hesap', 'Hesapla: perde hangi sesten duyulur?', ykUretici(ahHesapSorusu), { yeni: true, soruSay: 8 })]);
+  ykEkle(AHENK_UNITELER, 'a2', [ykSeviye('a2-hesap', 'Hesapla: perde hangi sesten duyulur?', ykKarma([ykUretici(ahHesapTus), ykUretici(ahHesapSorusu)]), { yeni: true, soruSay: 8 })]);
 })();

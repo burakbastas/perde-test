@@ -357,7 +357,7 @@ function t2HataBul(cfg) {
     oge: null, tip: 'secim', soru: { svg: function () { return ritimCiz(R, { numara: true, olcek: 2 }); } },
     alt: 'Yazılan ritimle çalınan bir ölçüde farklı. Hangi ölçü?',
     dinle: ritimDinle(v.R, t2Hiz(cfg)),
-    siklar: R.olcular.map(function (o, i) { return { key: 'o' + i, metin: (i + 1) + '. ölçü' }; }),
+    siklar: R.olcular.map(function (o, i) { return { key: 'o' + i, metin: (i + 1) + '. ölçü' }; }), sirali: true,
     dogru: 'o' + v.o, dogruMetin: (v.o + 1) + '. ölçü',
     aciklama: '<b>Çalınan ritim:</b><div class="ritimKutu">' + ritimCiz(v.R, { numara: true, olcek: 2 }).outerHTML + '</div>',
     ipucu: 'Notayı takip ederek dinle; ' + n + ' ölçüden birinde bir vuruş farklı.'
@@ -384,6 +384,33 @@ function t2Eksik(cfg) {
     dinle: ritimDinle(R, t2Hiz(cfg)),
     siklar: [id].concat(dis).map(function (x) { return svgSik(x, function () { return kalipCiz(x); }, false); }),
     dogru: id, dogruMetin: kalipAdi(k), aciklama: '<b>' + kalipAdi(k) + '</b>', ipucu: 'Soru işaretine gelince kaç ses duyduğunu say.'
+  };
+}
+// Ölçüyü tamamla (sessiz): süreleri sayarak eksik kalıbı bul. Yalnız bir şığın süresi boşluğa uyar
+function t2Tamamla(cfg) {
+  const R = ritimUret(Object.assign({}, cfg, { olcuSay: 1 }));
+  const P = ritimKalipları(R);
+  if (P.length < 2) throw new Error('tamamla: ölçüde tek kalıp var');
+  // Çoğunlukla ünitenin yeni kalıbı sorulur
+  const yeniYer = P.map(function (p, i) { return i; }).filter(function (i) { return (cfg.yeni || []).indexOf(P[i].id) >= 0; });
+  const gi = yeniYer.length && Math.random() < 0.7 ? rastgele(yeniYer) : Math.floor(Math.random() * P.length);
+  const id = P[gi].id, k = KALIP[id];
+  const boy = P.reduce(function (t, p) { return t + KALIP[p.id].uz; }, 0);
+  // Ölçüden uzun kalıp hemen elenir, şık olmaz; üç vuruş ve üstünden en çok bir şık çıkar
+  const aday = karistir(benzersiz(cfg.havuz.concat(cfg.sayDis || [])).filter(function (x) { return KALIP[x].uz !== k.uz && KALIP[x].uz < boy; }));
+  const uzunlar = aday.filter(function (x) { return KALIP[x].uz >= 36; }), kisalar = aday.filter(function (x) { return KALIP[x].uz < 36; });
+  const baska = kisalar.filter(function (x) { return KALIP[x].uz !== KALIP[kisalar[0]].uz; });
+  const dis = benzersiz(uzunlar.slice(0, 1).concat(kisalar.slice(0, 1), baska.slice(0, 1), kisalar)).slice(0, 3);
+  if (dis.length < 3) throw new Error('tamamla: şık az');
+  const birim = R.olcu.split('/')[1] === '8' ? { tik: 6, ad: 'sekizlik' } : { tik: 12, ad: 'dörtlük' };
+  const top = boy / birim.tik, eksik = k.uz / birim.tik;
+  return {
+    oge: null, tip: 'secim', soru: { svg: function () { return ritimCiz(R, { gizli: gi }); } },
+    alt: 'Süreleri say: bu ölçüyü hangisi tamamlar?',
+    siklar: [id].concat(dis).map(function (x) { return svgSik(x, function () { return kalipCiz(x); }, false); }),
+    dogru: id, dogruMetin: kalipAdi(k),
+    aciklama: R.olcu + ' ölçü ' + top + ' ' + birim.ad + ' sürer. Yazılanlar ' + (top - eksik) + ' ' + birim.ad + ', eksik olan ' + eksik + ' ' + birim.ad + ': <b>' + kalipAdi(k) + '</b>.',
+    ipucu: 'Ölçü ' + top + ' ' + birim.ad + ' sürer. Yazılanları topla, kalanı bul.'
   };
 }
 // Oku ve vur (deşifre)
@@ -426,7 +453,7 @@ function t2VurusDinle(cfg) {
     dogru: id, dogruMetin: kalipAdi(k), aciklama: '<b>' + kalipAdi(k) + '</b>: ' + k.tarif, ipucu: 'Bir vuruşta kaç ses var?' };
 }
 
-const T2_TIPLER = { ad: t2Ad, vurus: t2VurusDinle, nota: t2DinleNota, dikte: t2Dikte, hata: t2HataBul, eksik: t2Eksik, vur: t2OkuVur };
+const T2_TIPLER = { ad: t2Ad, vurus: t2VurusDinle, nota: t2DinleNota, dikte: t2Dikte, hata: t2HataBul, eksik: t2Eksik, tamamla: t2Tamamla, vur: t2OkuVur };
 function t2Uretici(cfg, tipler) {
   return function (n) {
     const L = [];
@@ -469,30 +496,35 @@ const TARTIM_UNITELER = [
   ]),
   bUnite('b13', 3, 'Uzun değerler ve suslar', 'İkilik, noktalı ikilik, birlik; dörtlük, sekizlik ve onaltılık suslar; 2/4, 3/4, 4/4', [
     { id: 'b13-1', tip: 'seviye', ad: '🔊 Dinle, notayı seç', soruSay: 8, uret: t2Uretici(c(T2_SUS, ['dsus', 'arka', 'onsus', 'osus', 'ikilik', 'nikilik', 'birlik'], ['2/4', '3/4', '4/4'], 1), ['vurus', 'nota']) },
+    { id: 'b13-say', tip: 'seviye', yeni: true, ad: 'Süreleri say: ölçüyü tamamla', soruSay: 8, uret: t2Uretici(c(T2_SUS, ['ikilik', 'nikilik', 'isus', 'dsus', 'arka', 'osus'], ['3/4', '4/4'], 1), ['tamamla']) },
     { id: 'b13-2', tip: 'seviye', ad: '🔊 Dikte', soruSay: 6, uret: t2Uretici(c(T2_SUS, ['dsus', 'arka', 'onsus', 'osus', 'ikilik'], ['2/4', '3/4', '4/4'], 2), ['dikte', 'eksik']) },
     { id: 'b13-yer', tip: 'yer', ad: 'Oku ve vur', soruSay: 4, uret: t2Uretici(c(T2_SUS, ['dsus', 'arka', 'onsus', 'ikilik'], ['2/4', '3/4'], 2), ['vur']) },
     { id: 'b13-boss', tip: 'boss', ad: 'Suslar finali', soruSay: 10, uret: t2Uretici(c(T2_SUS, ['dsus', 'arka', 'onsus', 'osus', 'ikilik', 'nikilik', 'birlik'], ['2/4', '3/4', '4/4'], 2), ['dikte', 'hata', 'nota', 'eksik', 'vur']) }
   ]),
   bUnite('b14', 4, 'Bağ ve vuruş aşan senkop', 'Noktalı dörtlük, bağlı notalar, sekizlik-dörtlük-sekizlik', [
     { id: 'b14-1', tip: 'seviye', ad: '🔊 Dinle, notayı seç', soruSay: 8, uret: t2Uretici(c(T2_BAG, ['ndortluk', 'senkop', 'bagli', 'bagdort'], ['2/4', '4/4'], 1), ['nota']) },
+    { id: 'b14-say', tip: 'seviye', yeni: true, ad: 'Süreleri say: ölçüyü tamamla', soruSay: 8, uret: t2Uretici(c(T2_BAG, ['ndortluk', 'senkop', 'bagli', 'bagdort'], ['3/4', '4/4'], 1), ['tamamla']) },
     { id: 'b14-2', tip: 'seviye', ad: '🔊 Dikte', soruSay: 6, uret: t2Uretici(c(T2_BAG, ['ndortluk', 'senkop', 'bagli', 'bagdort'], ['2/4', '3/4', '4/4'], 2), ['dikte', 'eksik']) },
     { id: 'b14-yer', tip: 'yer', ad: 'Oku ve vur', soruSay: 4, uret: t2Uretici(c(T2_BAG, ['ndortluk', 'senkop', 'bagli', 'bagdort'], ['2/4', '4/4'], 1), ['vur']) },
     { id: 'b14-boss', tip: 'boss', ad: 'Bağ ve senkop finali', soruSay: 10, uret: t2Uretici(c(T2_BAG, ['ndortluk', 'senkop', 'bagli', 'bagdort'], ['2/4', '3/4', '4/4'], 2), ['dikte', 'hata', 'nota', 'eksik', 'vur']) }
   ]),
   bUnite('b15', 5, 'Üçleme', 'Bir vuruşa üç ses: sekizlik üçleme; iki vuruşa üç ses: dörtlük üçleme', [
     { id: 'b15-1', tip: 'seviye', ad: '🔊 İkili mi, üçlü mü?', soruSay: 8, uret: t2Uretici(c(['izmir', 'ucleme', 'gelibolu', 'ankara', 'karaman', 'ucsus', 'van'], ['ucleme', 'ucsus'], ['2/4'], 1), ['vurus', 'nota']) },
+    { id: 'b15-say', tip: 'seviye', yeni: true, ad: 'Süreleri say: ölçüyü tamamla', soruSay: 8, uret: t2Uretici(c(T2_UC, ['ucleme', 'ucsus', 'dortlukuc'], ['3/4', '4/4'], 1), ['tamamla']) },
     { id: 'b15-2', tip: 'seviye', ad: '🔊 Dikte', soruSay: 6, uret: t2Uretici(c(T2_UC, ['ucleme', 'ucsus', 'dortlukuc'], ['2/4', '3/4', '4/4'], 2), ['dikte', 'eksik']) },
     { id: 'b15-yer', tip: 'yer', ad: 'Oku ve vur', soruSay: 4, uret: t2Uretici(c(T2_NOKTALI.concat(['ucleme']), ['ucleme'], ['2/4'], 2), ['vur']) },
     { id: 'b15-boss', tip: 'boss', ad: 'Üçleme finali', soruSay: 10, uret: t2Uretici(c(T2_UC, ['ucleme', 'ucsus', 'dortlukuc'], ['2/4', '3/4', '4/4'], 2), ['dikte', 'hata', 'nota', 'eksik', 'vur']) }
   ]),
   bUnite('b16', 6, '6/8 bileşik ölçü', 'Bir vuruş = noktalı dörtlük; İstanbul ve öbür bileşik kalıplar', [
     { id: 'b16-1', tip: 'seviye', ad: '🔊 Dinle, notayı seç', soruSay: 8, uret: t2Uretici(c(T2_BILESIK, ['ds', 'sd', 'nd', 'sicilyana'], ['6/8'], 1), ['vurus', 'nota']) },
+    { id: 'b16-say', tip: 'seviye', yeni: true, ad: 'Süreleri say: ölçüyü tamamla', soruSay: 8, uret: t2Uretici(c(T2_BILESIK, null, ['6/8'], 1, { sayDis: ['van', 'izmir', 'ikilik', 'bursa', 'ndortluk'] }), ['tamamla']) },
     { id: 'b16-2', tip: 'seviye', ad: '🔊 Dikte', soruSay: 6, uret: t2Uretici(c(T2_BILESIK, null, ['6/8'], 2), ['dikte', 'eksik']) },
     { id: 'b16-yer', tip: 'yer', ad: 'Oku ve vur', soruSay: 4, uret: t2Uretici(c(T2_BILESIK, null, ['6/8'], 2), ['vur']) },
     { id: 'b16-boss', tip: 'boss', ad: '6/8 finali', soruSay: 10, uret: t2Uretici(c(T2_BILESIK, null, ['6/8'], 2), ['dikte', 'hata', 'nota', 'eksik', 'vur']) }
   ]),
   bUnite('b17', 7, 'Aksak ölçüler', '5/8 (2+3), 7/8 (2+2+3), 9/8 (2+2+2+3): usullere hazırlık', [
     { id: 'b17-1', tip: 'seviye', ad: '🔊 Dinle, notayı seç', soruSay: 8, uret: t2Uretici(c(T2_AKSAK, null, ['5/8', '7/8', '9/8'], 1), ['nota']) },
+    { id: 'b17-say', tip: 'seviye', yeni: true, ad: 'Süreleri say: ölçüyü tamamla', soruSay: 8, uret: t2Uretici(c(T2_AKSAK, null, ['5/8', '7/8', '9/8'], 1, { sayDis: ['ikilik'] }), ['tamamla']) },
     { id: 'b17-2', tip: 'seviye', ad: '🔊 Dikte', soruSay: 6, uret: t2Uretici(c(T2_AKSAK, null, ['5/8', '7/8', '9/8'], 1), ['dikte', 'eksik']) },
     { id: 'b17-yer', tip: 'yer', ad: 'Oku ve vur', soruSay: 4, uret: t2Uretici(c(T2_AKSAK, null, ['5/8', '7/8', '9/8'], 1), ['vur']) },
     { id: 'b17-boss', tip: 'boss', ad: 'Aksak ölçüler finali', soruSay: 10, uret: t2Uretici(c(T2_AKSAK, null, ['5/8', '7/8', '9/8'], 2), ['dikte', 'hata', 'nota', 'eksik', 'vur']) }
@@ -548,7 +580,7 @@ const T2_DERS = {
   b14: [{ baslik: 'Bağ ve senkop', metin: '<p><b>Bağ</b> iki notayı tek ses yapar: ikinci nota vurulmaz, süresi birinciye eklenir. Noktalı dörtlük + sekizlik, bağla da yazılabilir.</p><p><b>Senkop</b>: uzun ses vuruşun arasından başlar (sekizlik, dörtlük, sekizlik). Aynı ses bağlı sekizliklerle de yazılır; dikte de ikisi de doğru sayılır.</p>' }].concat(kalipKartlari(['ndortluk', 'bagdort', 'senkop', 'bagli'])),
   b15: [{ baslik: 'Üçleme', metin: '<p>Vuruş normalde ikiye (sekizlik) ya da dörde (onaltılık) bölünür. <b>Üçleme</b>, bir vuruşu <b>üç eşit</b> parçaya böler; notanın üstüne <b>3</b> yazılır.</p><p><b>Dörtlük üçleme</b>: iki vuruşa üç eşit ses.</p>' }].concat(kalipKartlari(['izmir', 'ucleme', 'ucsus', 'dortlukuc'])),
   b16: [{ baslik: '6/8 bileşik ölçü', metin: '<p>6/8’de iki vuruş vardır; her vuruş bir <b>noktalı dörtlük</b> (üç sekizlik) sürer. Vuruş üçe bölünür: <b>İs-tan-bul</b>.</p>' }].concat(kalipKartlari(T2_BILESIK)),
-  b17: [{ baslik: 'Aksak ölçüler', metin: '<p>Aksak ölçülerde vuruşlar eşit değildir: sekizlikler <b>2’li ve 3’lü</b> gruplanır. 5/8 = 2+3, 7/8 = 2+2+3, 9/8 = 2+2+2+3.</p><p>Bu gruplamalar Türk müziği usullerinin temelidir: 9/8 Aksak, 7/8 Devr-i Hindî, 5/8 Türk Aksağı.</p>' }],
+  b17: [{ baslik: 'Aksak ölçüler', metin: '<p>Aksak ölçülerde vuruşlar eşit değildir: sekizlikler <b>2’li ve 3’lü</b> gruplanır. 5/8 = 2+3, 7/8 = 2+2+3, 9/8 = 2+2+2+3.</p><p>Bu gruplamalar Türk müziği usullerinin temelidir: 9/8 Aksak, 7/8 Devr-i Turan, 5/8 Türk Aksağı.</p>' }],
   b18: [{ baslik: 'Uzun dikte', metin: '<p>Dikte uzayınca hepsini bir anda tutmaya çalışma: önce <b>ölçü sayısını</b> ve <b>vuruşları</b> say, sonra her ölçüyü ayrı ayrı dinle. 🔊 ile istediğin kadar tekrar dinleyebilirsin.</p>' }],
   b19: [{ baslik: 'Bileşik ve aksak dikte', metin: '<p>6/8’de her vuruşu “İs-tan-bul” diye üçe böl. Aksak ölçülerde önce gruplamayı (2+2+3 gibi) bul, sonra her grubun içini dinle.</p>' }],
   b20: [{ baslik: 'Deşifre', metin: '<p>Bu ünitede ritmi <b>dinlemeden</b> okuyup vuracaksın; solfejdeki gibi. Önce ölçüyü ve vuruşları say, sonra tık sayımından sonra kendi hızında vur. Final biraz daha hızlı.</p>' }]

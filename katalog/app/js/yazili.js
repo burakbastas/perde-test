@@ -257,6 +257,55 @@ function yaziliAnlamaTesti(u) {
   });
 }
 
+// ---------- 0.38: Final (önem puanlı test soruları; js/ortak/thm-final.js). d.final = { ilk: ilk final ünitesi, soru: sınavdaki soru sayısı } ----------
+function finalUniteler(d) { return d.uniteler.filter(function (u) { return u.no >= d.final.ilk; }); }
+function finalSorusu(u, s) {
+  const q = ortakSecimSorusu(u, s);
+  q.aciklama = s[3];
+  return q;
+}
+// Gerçek sınav gibi: ünitelere eşit dağıtır, ünite içinde önemi yüksek soru daha sık gelir
+function finalProvaSec(d) {
+  const kova = karistir(finalUniteler(d)).map(function (u) {
+    return u.test.map(function (s) { return { u: u, s: s, k: Math.pow(Math.random(), 1 / (s[4] * s[4])) }; }).sort(function (a, b) { return b.k - a.k; });
+  });
+  const L = [];
+  for (let i = 0; L.length < d.final.soru && i < 99; i++) kova.forEach(function (k) { if (k[i] && L.length < d.final.soru) L.push(k[i]); });
+  return karistir(L).map(function (x) { return finalSorusu(x.u, x.s); });
+}
+function finalHepsi(d) {
+  const L = [];
+  finalUniteler(d).forEach(function (u) { u.test.forEach(function (s) { L.push(finalSorusu(u, s)); }); });
+  return karistir(L);
+}
+function finalTur(d, tam) {
+  const uret = function () { return tam ? finalHepsi(d) : finalProvaSec(d); };
+  const L = uret(); L.yenile = uret;
+  ortakTur(d, tam ? 'Final · bütün sorular' : 'Final provası', L, 0, function (y) {
+    const k = ortakKayit(d), alan = tam ? 'fTam' : 'fProva', eski = k[alan];
+    k[alan] = Math.max(k[alan] || 0, y);
+    return eski;
+  });
+}
+function finalOnemListesi(d) {
+  const govde = h('div', { class: 'yzGovde' });
+  const L = [];
+  finalUniteler(d).forEach(function (u) { u.test.forEach(function (s) { L.push({ u: u, s: s }); }); });
+  [[10, 10, '10 puan · mutlaka bil'], [8, 9, '8–9 puan · çok önemli'], [6, 7, '6–7 puan · destek bilgi'], [1, 5, '5 puan ve altı · ayrıntı']].forEach(function (g) {
+    const sat = L.filter(function (x) { return x.s[4] >= g[0] && x.s[4] <= g[1]; }).sort(function (a, b) { return b.s[4] - a.s[4]; });
+    if (!sat.length) return;
+    govde.appendChild(h('div', { class: 'zcYil' }, g[2] + ' (' + sat.length + ')'));
+    sat.forEach(function (x) {
+      govde.appendChild(h('details', { class: 'yzBanka' }, h('summary', null, x.s[0]),
+        h('div', { class: 'dersMetin' }, h('p', null, h('b', null, '✓ ' + x.s[1])), h('p', null, x.s[3])),
+        h('p', { class: 'kucukNot' }, 'Önem ' + x.s[4] + '/10 · Ünite ' + x.u.no + ': ' + x.u.ad)));
+    });
+  });
+  modalAc(h('div', null, h('h2', null, '🎯 Önem sırası'),
+    h('p', { class: 'kucukNot' }, 'Puan, sorunun konunun ana fikrini ne kadar ölçtüğünü gösterir. Tahmindir; hocanın puanı değildir.'),
+    govde, dugme('Kapat', modalKapat, 'gri')), { genis: true });
+}
+
 // ---------- Soru bankası: bütün sorular ve örnek cevaplar ----------
 function yaziliBanka(d) {
   let filtre = 'hepsi';
@@ -311,22 +360,50 @@ const YAZILI_TAKTIK =
   '<p><b>Kendini puanlarken dürüst ol:</b> Ana noktayı sadece “hatırlıyorum” diye değil, cevabında <i>söylediysen</i> işaretle. Zayıf işaretlediğin sorular sonraki turlarda önce gelir.</p>';
 
 // ---------- Ders sayfası ve ünite menüsü ----------
-function yaziliDersCiz(g, d) {
+// 0.39: d.final olan derste vize ve final ayrı sekmedir. Bölüm, dersin yalnız o ünitelerini taşıyan kopyasıdır;
+// kimlik (id) aynı kaldığı için ilerleme kaydı değişmez.
+const YAZILI_BOLUM = {};   // ders kimliği → 'final' | 'vize' (açılışta final)
+function yaziliBolum(d, bolum) {
+  const final = bolum === 'final';
+  return Object.assign({}, d, { uniteler: d.uniteler.filter(function (u) { return (u.no >= d.final.ilk) === final; }), kaynak: final ? d.final.kaynak : d.kaynak });
+}
+function vizeTesti(d) {   // d: vize bölümü
+  const uret = function () {
+    const L = [];
+    d.uniteler.forEach(function (u) { (u.test || []).forEach(function (s) { L.push(finalSorusu(u, s)); }); });
+    return karistir(L);
+  };
+  const L = uret(); L.yenile = uret;
+  ortakTur(d, 'Vize testi', L, 0, function (y) { const k = ortakKayit(d), eski = k.vTest; k.vTest = Math.max(k.vTest || 0, y); return eski; });
+}
+function yaziliDersCiz(g, ders) {
+  const bolum = ders.final ? (YAZILI_BOLUM[ders.id] || 'final') : null;
+  const d = bolum ? yaziliBolum(ders, bolum) : ders;
   const k = ortakKayit(d), say = yaziliSayilar(d), kv = yaziliKavramBilinen(d);
   g.appendChild(h('div', { class: 'ortakBas', style: '--r:' + d.renk },
     h('button', { class: 'geriOk', type: 'button', 'aria-label': 'Öğren’e dön', onclick: function () { ORTAK_ACIK = null; sekmeAc('ogren'); } }, '‹'),
     h('span', { class: 'ik' }, d.ikon),
-    h('div', null, h('h2', null, d.ad), h('p', null, d.kisa + ' · yazılı sınav · ' + ortakBitenSay(d) + '/' + d.uniteler.length + ' ünite anlaşıldı'))));
+    h('div', null, h('h2', null, d.ad), h('p', null, d.kisa + ' · ' + (bolum === 'final' ? 'final' : bolum === 'vize' ? 'vize' : 'yazılı sınav') + ' · ' + ortakBitenSay(d) + '/' + d.uniteler.length + ' ünite anlaşıldı'))));
+  if (bolum) g.appendChild(h('div', { class: 'segment' }, [['final', '🏁 Final'], ['vize', '📝 Vize']].map(function (x) {
+    return h('button', { type: 'button', class: bolum === x[0] ? 'aktif' : '', 'aria-pressed': String(bolum === x[0]), onclick: function () { YAZILI_BOLUM[d.id] = x[0]; sekmeAc('ogren'); } }, x[1]);
+  })));
   const kutu = function (renk, ik, ad, alt, skor, f) {
     return h('button', { class: 'oKutu', type: 'button', style: '--r:' + renk, onclick: f }, h('span', { class: 'ik' }, ik), h('b', null, ad), h('small', null, alt), skor ? h('small', { class: 'skor' }, skor) : null);
   };
-  const es = (d.siniflar || []).length + (d.siralar || []).length;
-  const izgara = h('div', { class: 'oIzgara' },
+  const rekor = function (x) { return x != null ? 'En iyi %' + x : 'Henüz yok'; };
+  const testSay = d.uniteler.reduce(function (t, u) { return t + (u.test || []).length; }, 0);
+  g.appendChild(h('div', { class: 'oIzgara' },
+    bolum === 'final' ? [
+      kutu('var(--mercan)', '🏁', 'Final provası', d.final.soru + ' soru · önemliler daha sık', rekor(k.fProva), function () { finalTur(d, false); }),
+      kutu('var(--kobalt)', '📝', 'Bütün sorular', testSay + ' soruluk test', rekor(k.fTam), function () { finalTur(d, true); }),
+      kutu('var(--safran)', '🎯', 'Önem sırası', 'Önce hangisini bilmeli?', null, function () { finalOnemListesi(d); })] : null,
+    bolum === 'vize' ? [
+      kutu('var(--mercan)', '✍️', 'Yazılı provası', YAZILI_PROVA + ' açık uçlu soru', rekor(k.prova), function () { yaziliProva(d); }),
+      kutu('var(--kobalt)', '📝', 'Vize testi', testSay + ' soruluk test', rekor(k.vTest), function () { vizeTesti(d); })] : null,
     say.kavram ? kutu('var(--turkuaz)', '🃏', 'Kavram kartları', say.kavram + ' kavram · önce sen tanımla', kv.b + '/' + kv.n + ' biliniyor', function () { yaziliKavramlar(d); }) : null,
-    kutu('var(--zumrut)', '📋', 'Soru bankası', say.acik + ' soru ve örnek cevap', null, function () { yaziliBanka(d); }));
-  g.appendChild(izgara);
+    say.acik ? kutu('var(--zumrut)', '📋', 'Soru bankası', say.acik + ' soru ve örnek cevap', null, function () { yaziliBanka(d); }) : null));
   if (d.kaynak) g.appendChild(h('p', { class: 'kucukNot', html: d.kaynak }));
-  g.appendChild(h('div', { class: 'oBolum' }, 'Üniteler'));
+  g.appendChild(h('div', { class: 'oBolum' }, bolum === 'final' ? 'Final üniteleri' : bolum === 'vize' ? 'Vize üniteleri' : 'Üniteler'));
   const liste = h('div', { class: 'oOrtak' });
   d.uniteler.forEach(function (u) {
     const x = k.u[u.no] || {};
