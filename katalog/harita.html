@@ -135,6 +135,7 @@ footer{color:var(--mut);font-size:13px}
 @media(max-width:1060px){.main{grid-template-columns:minmax(0,1fr)}.panel{max-height:none}}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.lk,#tip{transition:none}}
+.kdA{color:var(--teal);font-weight:700;cursor:help}.kdC{color:var(--saf);cursor:help}.kdE{color:var(--mut);cursor:help}
 </style>
 
 <header class="band top"><div class="in head">
@@ -179,11 +180,11 @@ footer{color:var(--mut);font-size:13px}
 </div></section>
 
 <section class="band"><div class="in">
-  <h2>Talep nerede: güçlü oyunlaştırılmış kaynaklar sayıca %6, tahmini talepte %20</h2>
-  <p class="lead" style="margin-top:8px">Her üst dal için iki pay yan yana: gri çubuk kaynak sayısındaki payı, altın çubuk tahmini aylık kullanıcıdaki payı. Altın gri çubuktan uzunsa o başlığa kaynak sayısından fazla talep var. Türk müziği kaynakları sayıca %20, tahmini talepte %0,3; Türk müziğinde talep ansiklopedi, video ve sosyal medya içeriğinde toplanıyor.</p>
+  <h2>Talep nerede: güçlü oyunlaştırılmış kaynaklar sayıca %6, tahmini talepte %26</h2>
+  <p class="lead" style="margin-top:8px">Her üst dal için iki pay yan yana: gri çubuk kaynak sayısındaki payı, altın çubuk tahmini aylık kullanıcıdaki payı. Altın gri çubuktan uzunsa o başlığa kaynak sayısından fazla talep var. Türk müziği kaynakları sayıca %20, tahmini talepte %0,5; Türk müziğinde talep DîvânMakam’ın nota arşivi ve forumunda, ansiklopedide, video ve sosyal medya içeriğinde toplanıyor. Toplam talebin yaklaşık yarısı ölçülmüş kaynaklardan geliyor.</p>
   <div class="ctl" id="dmg"><span class="lb">Kapsam</span><button class="chip" data-dm="-1" aria-pressed="true">Bütün kaynaklar</button><button class="chip" data-dm="0" aria-pressed="false">Türk müziği</button><button class="chip" data-dm="1" aria-pressed="false">Batı müziği</button></div>
   <div class="dem" id="dem"></div>
-  <p class="note">Tahmini aylık kullanıcı ölçüm değil, büyüklük sırası tahminidir: mağaza indirme ve yorum düzeyi, YouTube abone ve izlenme düzeyi, site görünürlüğü ve birkaç yayımlanmış rakamdan (Yousician ve GuitarTuna birlikte 20 milyon aylık aktif kullanıcı; Duolingo'da müziği "milyonlarca" kişi çalışıyor) türetildi. Kahoot, Quizlet, MuseScore, yapay zekâ asistanları gibi genel platformlarda yalnız müzik teorisi için kullanan pay sayıldı. Kitap ve kart oyunu tahminlerinin güveni çok düşük. Her kaynağın tahmini, bandı, güveni ve dayanağı Excel'de Kaynaklar sayfasının sonunda.</p>
+  <p class="note">Aylık kullanıcı sayılarının üç türü var. <b>Ölçüldü</b>: bağımsız bir ölçüme dayanıyor. Web siteleri için Google’ın gerçek Chrome ziyaretlerinden çıkardığı aylık site sıralaması (CrUX, Kasım 2026) kullanıldı; Musicca (ilk 10 bin, ayda ~10 milyon ziyaret) ve teoria.com (ilk 500 bin, ~420 bin ziyaret) ile sayıya çevrildi. Uygulamalarda Google Play indirme dilimi, App Store oy sayısı, oyunlarda Steam yorum sayısı kullanıldı. <b>Beyan</b>: kaynağın kendi açıkladığı rakam. <b>Tahmin</b>: ölçülemeyen kaynaklar (kitap, video, kurs, podcast, büyük platformların müzik payı); bunlar eski büyüklük tahminidir. Kendi sitesi CrUX ilk 1 milyonda olmayanlar ayda ~100 binden az ziyaret alıyor kabul edilip tahminleri bu sınıra indirildi. Similarweb ve Semrush küçük sitelerde çok yanıldığı için yalnız sağlama için kullanıldı. Kaynak listesinde her sayının yanında türü yazar; üzerine gelince dayanağı görünür.</p>
 </div></section>
 
 <section class="band"><div class="in">
@@ -216,6 +217,8 @@ const MULTI=[['ARAC','Araçlar'],['QUIZ','Soru türü'],['MEK','Oyun mekaniği']
 let T,S,G={},on=[...ON0],clr='ALAN',sel={},hov=null,find=-1,seyMode=false,shown=12,W=900,wm='k',dm=-1;
 const wt=s=>wm==='u'?s.t:1,sumw=a=>a.reduce((x,s)=>x+wt(s),0);
 const fmt=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1).replace('.',',')+' mn':v>=1e3?Math.round(v/1e3)+' bin':String(Math.round(v));
+const KD={A:['ölçüldü','kdA'],B:['ölçüldü','kdA'],C:['beyan','kdC']};
+const olc=s=>{const k=KD[s.kd]||['tahmin','kdE'];const ar=s.ar?` (${fmt(s.ar[0])}–${fmt(s.ar[1])})`:'';return `<span class="${k[1]}" title="${esc((s.kanit||'Dayanak yok.')+ar)}">${k[0]==='tahmin'?'≈ ':''}${fmt(s.t)}/ay · ${k[0]}</span>`};
 const F=v=>wm==='u'?fmt(v):String(v),UN=()=>wm==='u'?'kullanıcı/ay':'kaynak';
 const tip=$('#tip');
 
@@ -302,7 +305,7 @@ function panel(){
      `<button class="more" data-act="clr">Seçimi kaldır</button>`;$('#pn').innerHTML=h;return}
   h+=`<h3>${keys.length?(seyMode?"Seyir'in yolu":'Seçili dallar'):'Bütün kaynaklar'}</h3>`;
   if(keys.length)h+=`<div class="sel">${keys.map(k=>`<button data-un="${k}" aria-label="${esc(lvName(k))} seçimini kaldır">${esc(lvName(k))}: ${esc(G[k].gr[sel[k]].k)} ✕</button>`).join('')}</div>`;
-  h+=`<div class="pc">${n}<small>kaynak${keys.length?` · %${Math.round(100*n/S.length)}`:''}</small></div><div style="font-size:14px;margin-top:4px">≈ <b>${fmt(sub.reduce((x,s)=>x+s.t,0))}</b> tahmini aylık kullanıcı</div>`;
+  h+=`<div class="pc">${n}<small>kaynak${keys.length?` · %${Math.round(100*n/S.length)}`:''}</small></div><div style="font-size:14px;margin-top:4px">≈ <b>${fmt(sub.reduce((x,s)=>x+s.t,0))}</b> tahmini aylık kullanıcı${(()=>{const t=sub.reduce((x,s)=>x+s.t,0),m=sub.filter(s=>KD[s.kd]).reduce((x,s)=>x+s.t,0);return t?` <small style="color:var(--mut)">(%${Math.round(100*m/t)}’i ölçülmüş ya da beyan)</small>`:''})()}</div>`;
   const ac=[0,0,0];sub.forEach(s=>ac[s.g.ALAN]++);
   h+=`<div class="stk">${ac.map((v,j)=>v?`<i style="flex:${v};background:${col('ALAN',j)}"></i>`:'').join('')}</div><div class="leg">${ac.map((v,j)=>`<span><i style="background:${col('ALAN',j)}"></i>${G.ALAN.gr[j].k} ${v}</span>`).join('')}</div>`;
   if(seyMode){let cur=S,parts=[];for(const id of on){if(!SEYIR[id])continue;cur=cur.filter(s=>G[id].gr[s.g[id]].ad===SEYIR[id]);parts.push(`<span>${esc(G[id].gr.find(g=>g.ad===SEYIR[id]).k)}</span><b>${cur.length}</b>`)}
@@ -315,7 +318,7 @@ function panel(){
     h+=`<div style="margin:8px 0 2px;font-size:13px;font-weight:600">${nm}</div>`+bars(t.gr.map((g,j)=>[g.kisa,c[j],ca[j]]),n,S.length)}
   h+='</div>';
   const ls=[...sub].sort((a,b)=>wm==='u'?b.t-a.t||a.n-b.n:b.s-a.s||a.n-b.n);
-  h+=`<div class="sec"><h4>Kaynaklar (${wm==='u'?'tahmini kullanıcıya':'Seyir benzerliğine'} göre)</h4><ul class="src">${ls.slice(0,shown).map(s=>`<li>${s.u&&/^https?:/.test(s.u)?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.a)}</a>`:`<b>${esc(s.a)}</b>`}<span class="tag" style="box-shadow:inset 3px 0 ${col('ALAN',s.g.ALAN)}">${esc(G.ALAN.gr[s.g.ALAN].k)}</span>${s.g.INC<3?`<span class="tag">${s.g.INC+1}. öncelik</span>`:''}<div class="m">${esc(T.TUR.alt[s.d.TUR])} · ${esc(T.PLAT.alt[s.d.PLAT])} · benzerlik ${s.s}/15 · ≈ ${fmt(s.t)}/ay <button class="tag" style="border:0;cursor:pointer" data-src="${s.n}">yolu</button></div></li>`).join('')}</ul>${ls.length>shown?`<button class="more" data-act="more">Tümünü göster (${ls.length})</button>`:''}</div>`;
+  h+=`<div class="sec"><h4>Kaynaklar (${wm==='u'?'tahmini kullanıcıya':'Seyir benzerliğine'} göre)</h4><ul class="src">${ls.slice(0,shown).map(s=>`<li>${s.u&&/^https?:/.test(s.u)?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.a)}</a>`:`<b>${esc(s.a)}</b>`}<span class="tag" style="box-shadow:inset 3px 0 ${col('ALAN',s.g.ALAN)}">${esc(G.ALAN.gr[s.g.ALAN].k)}</span>${s.g.INC<3?`<span class="tag">${s.g.INC+1}. öncelik</span>`:''}<div class="m">${esc(T.TUR.alt[s.d.TUR])} · ${esc(T.PLAT.alt[s.d.PLAT])} · benzerlik ${s.s}/15 · ${olc(s)} <button class="tag" style="border:0;cursor:pointer" data-src="${s.n}">yolu</button></div></li>`).join('')}</ul>${ls.length>shown?`<button class="more" data-act="more">Tümünü göster (${ls.length})</button>`:''}</div>`;
   $('#pn').innerHTML=h;
 }
 function talep(){
