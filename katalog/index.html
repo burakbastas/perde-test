@@ -407,7 +407,7 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 /* konular */
 .krLej{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--quiet);margin:0 0 10px}.krLej i{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:6px;vertical-align:-3px}
 .d0{background:transparent;border:1px solid var(--line)}.d1{background:light-dark(#cfd3da,#3c3c40)}.d2{background:light-dark(#8d95a3,#77777d)}.d3{background:light-dark(#3a4352,#c9c9ce)}
-.krKonuDuzen{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:28px;align-items:start}
+.krKonuDuzen{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
 .kr #krHarita{border-collapse:separate;border-spacing:3px;font-size:14px;width:100%}
 .kr #krHarita :is(th,td){border:0;padding:0}.kr #krHarita thead th{font-size:12px;line-height:1.1;vertical-align:bottom;text-align:center;padding-bottom:5px;color:var(--quiet);font-weight:700;width:46px}
 .kr #krHarita thead th.a{color:var(--at)}.kr #krHarita thead th.b{color:var(--bt)}
@@ -416,7 +416,7 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 .kr #krHarita .g th{font-size:13px;color:var(--quiet);padding:10px 8px 2px;text-align:left}
 .kr #krHarita td button{display:block;width:100%;height:28px;border-radius:6px;cursor:pointer;padding:0}
 .kr #krHarita td button:not(.d0){border:0}
-#krKonuDetay{position:sticky;top:122px}#krKonuDetay h3{margin:0 0 12px;font-size:26px}
+#krKonuDetay{position:static}#krKonuDetay h3{margin:0 0 12px;font-size:26px}
 .krIkili{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .krT{border-top:5px solid var(--a);background:var(--panel);border-radius:6px 6px 18px 18px;padding:12px 16px 16px;height:100%}.krT.krB2{border-top-color:var(--b)}
 .krT h4{margin:0 0 6px;font:800 18px/1.15 'Baloo 2',Nunito,sans-serif}.krT dl{margin:8px 0 0;font-size:15px;line-height:1.42}.krT dt{font-weight:800;font-size:13px;color:var(--quiet);margin-top:9px}.krT dd{margin:0}
@@ -431,7 +431,7 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 .krAc summary{cursor:pointer;font-weight:800;padding:10px 0}
 .kr td.m{text-align:center;font-weight:800}.kr td.y{text-align:center;color:var(--quiet)}
 .kr :is(#krTipTablo,#krSayilar) :is(td,th).sA{background:color-mix(in srgb,var(--a) 13%,transparent)}.kr :is(#krTipTablo,#krSayilar) :is(td,th).sB{background:color-mix(in srgb,var(--b) 15%,transparent)}
-.kr #krSayilar{min-width:980px}.kr #krTipTablo{min-width:760px}.kr :is(#krTipTablo,#krSayilar) :is(th:first-child,td:first-child){position:sticky;left:0;background:var(--bg);z-index:1}
+.kr #krSayilar{min-width:1800px}.kr #krTipTablo{min-width:1200px}.kr :is(#krTipTablo,#krSayilar) :is(th:first-child,td:first-child){position:sticky;left:0;background:var(--bg);z-index:1}
 /* soru biçimi penceresi */
 .krTd{font:inherit;text-align:left;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline dotted color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}.krTd:hover{color:var(--acc);text-decoration-style:solid}
 .kr td.m .krTd{width:100%;min-height:30px;text-align:center;text-decoration:none;border-radius:8px}.kr td.m .krTd:hover{background:var(--cam2)}
@@ -616,7 +616,7 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 <div class="sayfa uyg kr" data-sayfa="karsilastirma" data-ad="Karşılaştırma" id="s-karsilastirma" hidden>
 <div class="krIc">
 <header class="krBas"><h1>İki uygulama seç, kartları karşılaştır</h1>
-<p class="lead">Seyir ve altı müzik öğrenme sitesi: altı alan, on sekiz konu, yirmi dört soru biçimi ve ekran görüntüleriyle yan yana.</p></header>
+<p class="lead">Seyir ve on iki müzik sitesi: altı alan, on sekiz konu, yirmi dört soru biçimi ve ekran görüntüleriyle yan yana.</p></header>
 
 <div class="krCubuk cam" role="group" aria-label="Karşılaştırma seçimi">
 <label class="krA"><span class="gizli">Birinci uygulama</span><i></i><select id="krSecA"></select></label>
@@ -631,7 +631,7 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 <div class="krKart" id="krKartA"></div>
 <div class="krGrafik cam">
 <svg id="krRadar" viewBox="-30 0 620 452" tabindex="0" role="img" aria-label="Üç boyutlu alan grafiği"></svg>
-<div class="krDug"><button type="button" data-ac="ust">Üstten bak</button><button type="button" data-ac="yan">Eğik bak</button><button type="button" data-ac="hepsi" aria-pressed="false">Yedisini üst üste koy</button></div>
+<div class="krDug"><button type="button" data-ac="ust">Üstten bak</button><button type="button" data-ac="yan">Eğik bak</button><button type="button" data-ac="hepsi" aria-pressed="false">Hepsini üst üste koy</button></div>
 <p class="krNot">Sürükleyerek döndür. Üstten bakınca alanlar doğrudan karşılaştırılır; yükseklik katmanları yalnız birbirinden ayırır.</p>
 </div>
 <div class="krKart" id="krKartB"></div>
@@ -652,7 +652,7 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 <section id="kr-tip"><h2>Hangi soru biçimleri var?</h2>
 <p class="krGiris">Yirmi dört soru biçimini ortak adlar altında topladık. Seyir’in listesi kodundan, ötekilerinki gezerken gördüklerimizden geliyor; görmediğimiz bir biçim yine de olabilir. Bir biçime dokununca uygulamalarda nasıl göründüğü açılır.</p>
 <div id="krKume" class="krKume"></div>
-<details class="krAc"><summary>Yedi uygulamanın tam tablosu</summary><div class="kaydir"><table id="krTipTablo"></table></div></details></section>
+<details class="krAc"><summary>Bütün uygulamaların tam tablosu</summary><div class="kaydir"><table id="krTipTablo"></table></div></details></section>
 
 <section id="kr-sayi"><h2>Sayılarla</h2>
 <h3>İçerik ağırlığı nereye düşüyor?</h3>
@@ -681,8 +681,8 @@ html[data-tema=dark] .uyg figure img{filter:brightness(.82)}
 
 <section id="kr-yontem"><h2>Puanlar nasıl verildi?</h2>
 <p>Her alanda beş ölçüt var. Her ölçüte 0 ile 3 arasında bir düzey verildi: 0 görmedik, 1 değiniyor, 2 düzenli işliyor, 3 derin işliyor. Alan puanı bu düzeylerin toplamının 15’e bölünüp 100’e çevrilmiş hâli; genel puan, seçtiğin hedefe göre alanların ağırlıklı ortalaması.</p>
-<p>Düzeyleri Claude, bu sitedeki yedi rehbere ve Seyir’in koduna bakarak verdi. Bir ölçüm değil, dayanağı yazılı bir değerlendirme. Ölçütlere Türk müziği dahil olduğu için liste Seyir’in hedefine yakın; yalnız Batı teorisi öğrenmek isteyen “Sıfırdan nota öğrenen” hedefini seçmeli.</p>
-<p>Rakipler 23 Aralık 2026’da incelendi; Seyir’in sayıları 25 Aralık’ta yayımlanan 0.40 sürümünden. Sesler dinlenemedi, mikrofon açılmadı, ücretli paketler denenmedi. Earonman giriş gerektirdiği için, telefona özel uygulamalar da denenmediği için burada yok. Her sitenin ayrıntısı kendi rehberinde: <span id="krRehber"></span></p></section>
+<p>Düzeyleri Claude, bu sitedeki on üç rehbere ve Seyir’in koduna bakarak verdi. Bir ölçüm değil, dayanağı yazılı bir değerlendirme. Ölçütlere Türk müziği dahil olduğu için liste Seyir’in hedefine yakın; yalnız Batı teorisi öğrenmek isteyen “Sıfırdan nota öğrenen” hedefini seçmeli.</p>
+<p>Rakiplerin ilk altısı 23, son altısı 25 Aralık 2026’da incelendi; Seyir’in sayıları 25 Aralık’ta yayımlanan 0.40 sürümünden. Sesler dinlenemedi, mikrofon açılmadı, ücretli paketler denenmedi. Earonman giriş gerektirdiği için, telefona özel uygulamalar da denenmediği için burada yok. Her sitenin ayrıntısı kendi rehberinde: <span id="krRehber"></span></p></section>
 </div></div>
 <!--/KARSILASTIRMA-->
 <!--OKUMA-->
@@ -1268,7 +1268,7 @@ window.addEventListener('hashchange', hashAc);
 // /Musicca
 // Karşılaştırma: kartlar, 3 boyutlu grafikler, konu haritası
 (function () {
-// Karşılaştırma verisi. Kaynak: bu sitedeki yedi rehber + Seyir'in kodu (rakipler 23 Aralık, Seyir 25 Aralık 2026, sürüm 0.40).
+// Karşılaştırma verisi. Kaynak: bu sitedeki on üç rehber + Seyir'in kodu (rakipler 23 ve 25 Aralık, Seyir 25 Aralık 2026, sürüm 0.40).
 // Düzey: 0 görmedik, 1 değiniyor, 2 düzenli işliyor, 3 derin işliyor.
 const KR_UYG = {
   se: { ad: 'Seyir', url: '#icindekiler', img: 'karsilastirma/se-yol.jpg', poz: '50% 0', ozet: 'Türk müziği teorisi, oyunlu', cip: ['Türkçe', 'Ücretsiz', 'Hesapsız'] },
@@ -1277,48 +1277,54 @@ const KR_UYG = {
   mi: { ad: 'Miras-ı Saz', url: '#mirasisaz', img: 'mirasisaz/ana.jpg', poz: '78% 30%', ozet: 'Makam arşivi, araçlar, 20 ders', cip: ['16 dil', 'Ücretsiz', 'Hesapsız'] },
   mt: { ad: 'musictheory.net', url: '#musictheory', img: 'musictheory/al-nota.jpg', poz: '50% 10%', ozet: 'Batı teorisi: ders, alıştırma, araç', cip: ['İngilizce', 'Ücretsiz', 'Hesapsız'] },
   ko: { ad: 'Konservatuvara Hazırlık', url: '#konservatuvar', img: 'konservatuvar/perde.jpg', poz: '50% 30%', ozet: 'Yetenek sınavı hazırlığı', cip: ['Türkçe', 'Ücretsiz', 'Hesapsız'] },
-  mo: { ad: 'muzikogretmeni.net', url: '#muzikogretmeni', img: 'muzikogretmeni/oyun-macera.jpg', poz: '50% 40%', ozet: 'Öğretmen portalı ve nota atölyesi', cip: ['Türkçe', 'Ücretsiz', 'Hesap şart değil'] }
+  mo: { ad: 'muzikogretmeni.net', url: '#muzikogretmeni', img: 'muzikogretmeni/oyun-macera.jpg', poz: '50% 40%', ozet: 'Öğretmen portalı ve nota atölyesi', cip: ['Türkçe', 'Ücretsiz', 'Hesap şart değil'] },
+  tg: { ad: 'ToneGym', url: '#tonegym', img: 'tonegym/oyunlar.jpg', poz: '50% 20%', ozet: 'Oyunla Batı kulak eğitimi', cip: ['İngilizce', 'Ücretli paket var', 'Hesap gerekli'] },
+  th: { ad: 'Theta Music Trainer', url: '#theta', img: 'theta/kategoriler.jpg', poz: '50% 20%', ozet: 'Kurslar ve 20 seviyeli kulak oyunları', cip: ['İngilizce', 'Ücretli paket var', 'Hesap gerekli'] },
+  hk: { ad: 'Hooktheory', url: '#hooktheory', img: 'hooktheory/cc-harita.jpg', poz: '50% 20%', ozet: 'Şarkılarla akor ve ezgi', cip: ['İngilizce', 'Ücretli paket var', 'Hesap gerekli'] },
+  te: { ad: 'teoría', url: '#teoria', img: 'teoria/ana.jpg', poz: '50% 20%', ozet: 'Konservatuvar düzeyi teori ve kulak', cip: ['Çok dilli', 'Ücretsiz', 'Hesapsız'] },
+  td: { ad: 'TonedEar', url: '#tonedear', img: 'tonedear/ana.jpg', poz: '50% 20%', ozet: 'Sade kulak eğitimi', cip: ['İngilizce', 'Ücretsiz web', 'Hesapsız'] },
+  dm: { ad: 'DîvânMakam', url: '#divanmakam', img: 'divanmakam/ana.jpg', poz: '50% 20%', ozet: 'Nota arşivi ve forum', cip: ['Türkçe', 'Ücretsiz', 'Hesapsız okunur'] }
 };
-const KR_SIRA = ['se', 'mu', 'hi', 'mi', 'mt', 'ko', 'mo'];
+const KR_SIRA = ['se', 'mu', 'hi', 'mi', 'mt', 'ko', 'mo', 'tg', 'th', 'hk', 'te', 'td', 'dm'];
 
 // Alan → beş ölçüt; her ölçütte KR_SIRA düzeninde [düzey, dayanak]
 const KR_ALAN = [
   { k: 'tur', ad: 'Türk müziği', o: [
-    ['Koma ve perde', [3, '10 ünite, 570 soru, 48 perde'], [0, 'Batı düzeni, koma yok'], [1, 'Makam şemalarında koma değeri yazıyor; soru yok'], [2, 'Koma, perde ve aralık dersleri, koma dairesi, sent sınavı'], [0, 'Yok'], [3, '53 perdeyi üç düzeyde soruyor'], [1, 'Tek derste koma anlatımı, altı perdelik tablo']],
-    ['Makam ve çeşni', [3, '13 ünite, 792 soru, 19 makam, 20 çeşni'], [0, 'Yok'], [1, '13 makam dersi var, derste soru yok'], [3, '154 makam sayfası, 11 makam dersi, makam atlası'], [0, 'Yok'], [2, '12 makamı kulaktan soruyor, 39 makam yazısı'], [1, 'Bir dersin içinde makam fikrine giriş']],
-    ['Usul', [3, '7 ünite, 349 soru, 20 usul'], [0, 'Yok'], [0, 'Usul dersi görmedik'], [3, '4 usul dersi, 8 seviyeli sınav, usul kasnağı'], [0, 'Aksak ölçü dersi var, usul yok'], [2, '10 usullü araç, 12 yazı, bilgi testinde usul soruları'], [1, 'Tek derste dört usul']],
-    ['Göçürme ve ahenk', [3, '7 ünite, 271 soru'], [0, 'Yok'], [0, 'Görmedik'], [1, 'Göçürme aracı ve ahenk seçimi; soru yok'], [0, 'Yok'], [0, 'Görmedik'], [0, 'Görmedik']],
-    ['Komalı ses', [3, '53 komalı perdelere ayarlı gitar örnekleri'], [0, 'Eşit düzen'], [1, 'Eşit düzen; yalnız Rast çeyrek sesle yaklaştırılmış'], [3, 'Makama göre akortlanan sanal çalgılar'], [0, 'Eşit düzen'], [2, 'Komalı, ama gerçek çalgı değil sentez ses'], [0, 'Perdeleri bilerek seslendirmiyor']]] },
+    ['Koma ve perde', [3, '10 ünite, 570 soru, 48 perde'], [0, 'Batı düzeni, koma yok'], [1, 'Makam şemalarında koma değeri yazıyor; soru yok'], [2, 'Koma, perde ve aralık dersleri, koma dairesi, sent sınavı'], [0, 'Yok'], [3, '53 perdeyi üç düzeyde soruyor'], [1, 'Tek derste koma anlatımı, altı perdelik tablo'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [0, 'Konu anlatımı görmedik']],
+    ['Makam ve çeşni', [3, '13 ünite, 792 soru, 19 makam, 20 çeşni'], [0, 'Yok'], [1, '13 makam dersi var, derste soru yok'], [3, '154 makam sayfası, 11 makam dersi, makam atlası'], [0, 'Yok'], [2, '12 makamı kulaktan soruyor, 39 makam yazısı'], [1, 'Bir dersin içinde makam fikrine giriş'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [1, 'Eserler makama göre süzülüyor; bakılan makam maddeleri boş']],
+    ['Usul', [3, '7 ünite, 349 soru, 20 usul'], [0, 'Yok'], [0, 'Usul dersi görmedik'], [3, '4 usul dersi, 8 seviyeli sınav, usul kasnağı'], [0, 'Aksak ölçü dersi var, usul yok'], [2, '10 usullü araç, 12 yazı, bilgi testinde usul soruları'], [1, 'Tek derste dört usul'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [1, 'Eserler usule göre süzülüyor; ders yok']],
+    ['Göçürme ve ahenk', [3, '7 ünite, 271 soru'], [0, 'Yok'], [0, 'Görmedik'], [1, 'Göçürme aracı ve ahenk seçimi; soru yok'], [0, 'Yok'], [0, 'Görmedik'], [0, 'Görmedik'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [0, 'Yok'], [0, 'Görmedik']],
+    ['Komalı ses', [3, '53 komalı perdelere ayarlı gitar örnekleri'], [0, 'Eşit düzen'], [1, 'Eşit düzen; yalnız Rast çeyrek sesle yaklaştırılmış'], [3, 'Makama göre akortlanan sanal çalgılar'], [0, 'Eşit düzen'], [2, 'Komalı, ama gerçek çalgı değil sentez ses'], [0, 'Perdeleri bilerek seslendirmiyor'], [0, 'Eşit düzen'], [0, 'Eşit düzen; sentlik farkları yalnız perde oyunlarında'], [0, 'Eşit düzen'], [0, 'Eşit düzen'], [0, 'Eşit düzen'], [1, 'Paylaşılan icra kayıtları; dinlemedik']]] },
   { k: 'bat', ad: 'Batı teorisi', o: [
-    ['Nota ve porte', [2, 'Temel modüller ve Perde dalı; yalnız sol anahtarı'], [3, '23 daire, 133 alıştırma; sol, fa ve do anahtarı'], [3, '36 ders; üç anahtarda alıştırma'], [1, 'Dört düzeyli bir nota okuma modu'], [3, 'Yedi anahtar; tanıma ve kurma'], [1, 'Temel bilgiler sayfası'], [3, 'İlk iki seviyenin konusu; çok sayıda alıştırma ve oyun']],
-    ['Ritim ve ölçü', [3, '10 ünite, 305 soru: duy, yaz, vur, say'], [3, '60 daire, 336 alıştırma'], [2, '27 ders; süre ve ölçü alıştırmaları'], [1, 'Yedi basamaklı ritim merdiveni oyunu'], [2, '6 ders var, ritim alıştırması yok'], [2, 'Dokuz kalıpla ritim yazdırma'], [3, 'Dersler, ritim atölyesi, vuruş ölçümü']],
-    ['Aralık', [3, '6 ünite, 229 soru'], [3, '28 daire, 151 alıştırma'], [3, '21 ders; portede, klavyede ve kulakla alıştırma'], [0, 'Aralıklar yalnız koma adlarıyla'], [3, '4 ders, 5 alıştırma, beş düzey'], [1, 'Yalnız sayı adı; büyük-küçük ayrımı yok'], [2, 'Ders ve dinleme alıştırması']],
-    ['Akor ve armoni', [0, 'Akor konusu yok'], [2, '153 akor alıştırması; armoni işlevi yok'], [2, '31 ders, akor alıştırmaları; ders metinleri çok kısa'], [0, 'Yok'], [3, '22 ders: akordan Napoli akoruna'], [1, 'Akor aracı ve armoni sözlüğü'], [2, 'Dört temel akor, çevrimler, kadans']],
-    ['Gam ve donanım', [3, '5 ünite, 182 soru, beşliler çemberi'], [3, '34 daire, 181 alıştırma'], [2, '49 majör-minör dersi; bazı derslerde nota hatası'], [0, 'Yok'], [3, '5 ders; modlar dahil tanıma ve kurma'], [1, '20 dizilik araç, soru yok'], [2, 'Diziler, donanım ve beşliler çemberi']]] },
+    ['Nota ve porte', [2, 'Temel modüller ve Perde dalı; yalnız sol anahtarı'], [3, '23 daire, 133 alıştırma; sol, fa ve do anahtarı'], [3, '36 ders; üç anahtarda alıştırma'], [1, 'Dört düzeyli bir nota okuma modu'], [3, 'Yedi anahtar; tanıma ve kurma'], [1, 'Temel bilgiler sayfası'], [3, 'İlk iki seviyenin konusu; çok sayıda alıştırma ve oyun'], [2, 'Nota oyunları, derste nota yazısı'], [2, 'Teori kursu ve nota okuma oyunları'], [1, 'Kitapta göreli porte; nota adı yerine sayı'], [3, 'Okuma ve kurma alıştırmaları, 8 anahtar'], [1, 'Cevaptan sonra portede gösterim'], [0, 'Konu değil']],
+    ['Ritim ve ölçü', [3, '10 ünite, 305 soru: duy, yaz, vur, say'], [3, '60 daire, 336 alıştırma'], [2, '27 ders; süre ve ölçü alıştırmaları'], [1, 'Yedi basamaklı ritim merdiveni oyunu'], [2, '6 ders var, ritim alıştırması yok'], [2, 'Dokuz kalıpla ritim yazdırma'], [3, 'Dersler, ritim atölyesi, vuruş ölçümü'], [2, 'İki ritim oyunu, ısınma ve ders testi'], [3, 'Ritim dersleri ve dört ritim oyunu, 20 seviye'], [1, 'Tempo ve ölçü yalnız ayar; ritim sorusu görmedik'], [2, 'Ritim diktesi ve dersler'], [0, 'Yok'], [0, 'Konu değil']],
+    ['Aralık', [3, '6 ünite, 229 soru'], [3, '28 daire, 151 alıştırma'], [3, '21 ders; portede, klavyede ve kulakla alıştırma'], [0, 'Aralıklar yalnız koma adlarıyla'], [3, '4 ders, 5 alıştırma, beş düzey'], [1, 'Yalnız sayı adı; büyük-küçük ayrımı yok'], [2, 'Ders ve dinleme alıştırması'], [3, 'Dört aralık oyunu, ısınma, derste anlatım'], [3, 'Kurs dersleri ve aralık oyunları'], [1, 'Aralık ayrı konu olarak görmedik; dereceler var'], [3, 'Tanıma, kurma, kulak; bileşik aralık'], [3, '14 aralık, ton içinde aralık'], [0, 'Konu değil']],
+    ['Akor ve armoni', [0, 'Akor konusu yok'], [2, '153 akor alıştırması; armoni işlevi yok'], [2, '31 ders, akor alıştırmaları; ders metinleri çok kısa'], [0, 'Yok'], [3, '22 ders: akordan Napoli akoruna'], [1, 'Akor aracı ve armoni sözlüğü'], [2, 'Dört temel akor, çevrimler, kadans'], [2, 'Akor oyunları, yürüyüş üreteci, ders'], [3, 'Akor, kalış ve yürüyüş oyunları'], [3, 'Akor işlevi: çevrim, ikincil akor, yedili'], [3, 'Akor, armoni işlevi, sayılı bas, analiz'], [2, '18 akor türü, yürüyüş'], [0, 'Konu değil']],
+    ['Gam ve donanım', [3, '5 ünite, 182 soru, beşliler çemberi'], [3, '34 daire, 181 alıştırma'], [2, '49 majör-minör dersi; bazı derslerde nota hatası'], [0, 'Yok'], [3, '5 ders; modlar dahil tanıma ve kurma'], [1, '20 dizilik araç, soru yok'], [2, 'Diziler, donanım ve beşliler çemberi'], [2, 'Gam ısınması, beşliler çemberi, ders bölümü'], [2, 'Derece, ton bulma, beşliler çemberi oyunları'], [2, 'Majör dizi ve modlar, ton kartları'], [3, 'Geniş dizi listesi, modlar, donanım'], [2, '8 dizi ve derece alıştırması'], [0, 'Konu değil']]] },
   { k: 'kul', ad: 'Kulak ve icra', o: [
-    ['Dinleyip tanıma', [3, 'Yoldaki soruların yaklaşık 818’inde ses var'], [3, 'Aralık, akor, gam, tür ve çalgı daireleri'], [3, '15 kulak alıştırması'], [3, 'Yedi kulak modu, uyarlanan sent sınavı'], [2, 'Beş kulak alıştırması, ayrıntılı ayar'], [2, 'Makam ve aralık tanıma'], [2, 'Altı işitme modu']],
-    ['Dikte', [3, 'Ayrı dal: 9 ünite, 284 soru; Batı diktesi de var'], [2, 'Yalnız ritim diktesi, 20 daire'], [2, 'Üç zorlukta ezgi diktesi'], [0, 'Görmedik'], [0, 'Yok'], [2, 'Ritim ve tek ses diktesi, 20 video'], [2, 'Beş seviyeli melodik dikte']],
-    ['Vuruş', [3, '83 usul vurma sorusu; “3. vuruş erken” diye söylüyor'], [3, 'Taklit ve okuma; kaçan vuruşa anında işaret'], [1, 'Derste çırpma görevi var, denetleyen yok'], [3, 'Vuruşun erken ya da geç kalışını ölçüyor'], [0, 'Yok'], [0, 'Vurdurmuyor, kalıp seçtiriyor'], [3, 'Sapmayı milisaniyeyle yazıyor']],
-    ['Söyleme ve çalma', [0, 'Mikrofonlu soru yok'], [1, 'Akort aracı; söyleme sorusu yok'], [3, 'Mikrofonla ses ve solfej, MIDI klavye (denenmedi)'], [3, 'Her perdenin koma sapmasını ölçüyor (denenmedi)'], [1, 'Klavye ve gitar sapında cevaplama'], [3, 'Söylenen ezgi ve 15 soruluk sınav provası (denenmedi)'], [1, 'Deşifre ve ses açma; puanlama görmedik']],
-    ['Gerçek müzik', [2, 'SymbTr’den 50 eser parçası'], [2, 'Gerçek ezgide nota okuma, tür tanıma'], [3, 'Kayıtlar, icra karşılaştırmaları, dinleme dersleri'], [3, '2.388 çalınabilir eser'], [1, 'Birkaç eser çözümleme dersi'], [1, 'Her makama kısa, sabit bir kalıp'], [2, '472 akustik ses kaydı, 12 melodi']]] },
+    ['Dinleyip tanıma', [3, 'Yoldaki soruların yaklaşık 818’inde ses var'], [3, 'Aralık, akor, gam, tür ve çalgı daireleri'], [3, '15 kulak alıştırması'], [3, 'Yedi kulak modu, uyarlanan sent sınavı'], [2, 'Beş kulak alıştırması, ayrıntılı ayar'], [2, 'Makam ve aralık tanıma'], [2, 'Altı işitme modu'], [3, 'Aralık, akor, gam, yürüyüş ve ezgi oyunları'], [3, 'Perde, aralık, derece, akor, karışım; 20 seviye'], [3, 'Gerçek yürüyüşte eksik akoru bulma'], [3, 'Aralık, akor, dizi, ton içinde nota'], [3, 'Sekiz kulak alıştırması, kademeli'], [0, 'Yok']],
+    ['Dikte', [3, 'Ayrı dal: 9 ünite, 284 soru; Batı diktesi de var'], [2, 'Yalnız ritim diktesi, 20 daire'], [2, 'Üç zorlukta ezgi diktesi'], [0, 'Görmedik'], [0, 'Yok'], [2, 'Ritim ve tek ses diktesi, 20 video'], [2, 'Beş seviyeli melodik dikte'], [1, 'Ezgi belleği oyunları; yazılı dikte görmedik'], [1, 'Ezgiyi çalarak tekrar; yazılı dikte görmedik'], [0, 'Görmedik'], [3, 'Ezgi, iki ses, dört ses, ritim'], [2, 'Dört notalık ezgi, derece olarak'], [0, 'Yok']],
+    ['Vuruş', [3, '83 usul vurma sorusu; “3. vuruş erken” diye söylüyor'], [3, 'Taklit ve okuma; kaçan vuruşa anında işaret'], [1, 'Derste çırpma görevi var, denetleyen yok'], [3, 'Vuruşun erken ya da geç kalışını ölçüyor'], [0, 'Yok'], [0, 'Vurdurmuyor, kalıp seçtiriyor'], [3, 'Sapmayı milisaniyeyle yazıyor'], [2, 'Ritim oyunları ve oku-vur ısınması'], [2, 'Rhythm Repeat ve okuma oyunları'], [0, 'Görmedik'], [0, 'Görmedik'], [0, 'Yok'], [0, 'Yok']],
+    ['Söyleme ve çalma', [0, 'Mikrofonlu soru yok'], [1, 'Akort aracı; söyleme sorusu yok'], [3, 'Mikrofonla ses ve solfej, MIDI klavye (denenmedi)'], [3, 'Her perdenin koma sapmasını ölçüyor (denenmedi)'], [1, 'Klavye ve gitar sapında cevaplama'], [3, 'Söylenen ezgi ve 15 soruluk sınav provası (denenmedi)'], [1, 'Deşifre ve ses açma; puanlama görmedik'], [2, 'Söyleme oyunları ve solfej aracı (denenmedi)'], [2, 'Söyleme oyunları ve çalarak cevap (denenmedi)'], [1, 'Hookpad yazma aracı; söyleme sorusu yok'], [1, 'Deşifre ve söyleme; kendin karşılaştırırsın'], [0, 'Yok'], [0, 'Yok']],
+    ['Gerçek müzik', [2, 'SymbTr’den 50 eser parçası'], [2, 'Gerçek ezgide nota okuma, tür tanıma'], [3, 'Kayıtlar, icra karşılaştırmaları, dinleme dersleri'], [3, '2.388 çalınabilir eser'], [1, 'Birkaç eser çözümleme dersi'], [1, 'Her makama kısa, sabit bir kalıp'], [2, '472 akustik ses kaydı, 12 melodi'], [1, 'Hatırlatıcı şarkı videoları'], [1, 'Grup karışımı kayıtlarıyla mikser oyunları'], [3, '84.736 şarkılık veritabanı ve günün bulmacası'], [2, 'Eser analizleri, armoni analizi parçaları'], [0, 'Yok'], [3, 'Gerçek nota ve kayıt arşivi']]] },
   { k: 'ogr', ad: 'Öğretim', o: [
-    ['Konu anlatımı', [2, 'Her ünitenin başında kısa ders, 12 temel modül'], [1, 'Ders yok; alıştırma içinde tek cümlelik ipucu'], [3, '404 ders: görsel, porte ve ses'], [2, '20 ders, sözlük maddelerine dayanıyor'], [3, '39 canlandırmalı ders'], [2, 'Yazılar, sözlükler, videolar'], [3, 'Animasyon, anlatım, rehberli örnek, test']],
-    ['Sıralı yol', [3, '68 ünitelik Meşk Yolu; ünite finali sonrakini açıyor'], [1, 'Konu içinde dizili; önerilen sıra yok'], [2, 'Kategori içinde sırayla; kategoriler arası yol yok'], [2, '20 kilitsiz ders, seviye anketi'], [1, 'Sıralı liste; bitirme işareti yok'], [0, 'Ünite ya da yol yok'], [2, '5 seviye, 29 ders, kilitsiz']],
-    ['Yanlışta açıklama', [3, 'Konunun öğretici kartı açılıyor'], [1, 'Hatalı notayı boyuyor, nedenini anlatmıyor'], [1, 'Doğrusunu yan yana gösteriyor, gerekçe yok'], [2, 'Kasnakta ve seste ipucu; ders sınavında yalnız doğrusu'], [1, 'Kırmızı işaret; istenirse cevap'], [2, 'Makam ve perde kartı; bazı bilgiler çelişkili'], [3, 'Her cevapta açıklama']],
-    ['Tanımadan üretmeye', [3, 'Yazma, dizme ve vurma: yolun %24’ü'], [3, 'Her adımda önce oku, sonra yaz; yardım adım adım kalkıyor'], [2, 'Kurma alıştırmaları var ama derslerden ayrı'], [2, 'Usul kurma ve çalma; porteye yazma yok'], [3, 'Aynı konu için hem tanıma hem kurma'], [1, 'Yalnız ritimde kalıp dizme'], [2, 'Porteye yerleştirme, ölçü ve dizi kurma']],
-    ['Aralıklı tekrar', [3, 'Altı kutu: aynı günden 16 güne'], [1, 'Herkese aynı “Tekrar” ve “Özet” daireleri'], [0, 'Görmedik'], [0, 'Görmedik'], [0, 'Görmedik'], [0, 'Görmedik'], [2, 'Tarihli öneri, karıştırılan çiftler, yanlışları yeniden çözme']]] },
+    ['Konu anlatımı', [2, 'Her ünitenin başında kısa ders, 12 temel modül'], [1, 'Ders yok; alıştırma içinde tek cümlelik ipucu'], [3, '404 ders: görsel, porte ve ses'], [2, '20 ders, sözlük maddelerine dayanıyor'], [3, '39 canlandırmalı ders'], [2, 'Yazılar, sözlükler, videolar'], [3, 'Animasyon, anlatım, rehberli örnek, test'], [2, '47 kısa etkileşimli sayfa'], [2, '31 teori sayfası'], [3, 'Sesli etkileşimli kitap (ilk bölüm ücretsiz)'], [3, 'Dersler, sözlük, biçim anlatımı'], [0, 'Ders yok; kısa çalışma öğüdü'], [1, 'Dağınık köşe yazıları']],
+    ['Sıralı yol', [3, '68 ünitelik Meşk Yolu; ünite finali sonrakini açıyor'], [1, 'Konu içinde dizili; önerilen sıra yok'], [2, 'Kategori içinde sırayla; kategoriler arası yol yok'], [2, '20 kilitsiz ders, seviye anketi'], [1, 'Sıralı liste; bitirme işareti yok'], [0, 'Ünite ya da yol yok'], [2, '5 seviye, 29 ders, kilitsiz'], [1, 'Günün üç oyunu; oyun içinde aşamalar'], [3, '29 kurs; kulak kursu 5 ünite, 30 ders'], [2, 'Dünya ve seviye haritası sırayla açılıyor'], [0, 'Her alıştırma açık; yol yok'], [2, 'Her alıştırmada öğeler kendiliğinden açılıyor'], [0, 'Yok']],
+    ['Yanlışta açıklama', [3, 'Konunun öğretici kartı açılıyor'], [1, 'Hatalı notayı boyuyor, nedenini anlatmıyor'], [1, 'Doğrusunu yan yana gösteriyor, gerekçe yok'], [2, 'Kasnakta ve seste ipucu; ders sınavında yalnız doğrusu'], [1, 'Kırmızı işaret; istenirse cevap'], [2, 'Makam ve perde kartı; bazı bilgiler çelişkili'], [3, 'Her cevapta açıklama'], [2, 'Oyunda porte ve aralık adı; ders testinde yalnız kırmızı'], [2, 'Doğrusu boyanıyor, portede gösteriliyor, tekrar dinletiliyor'], [1, 'Solution ile doğrusu; neden anlatılmıyor'], [2, 'Doğrusu portede yan yana, notalar tek tek işaretli'], [1, 'Aynı soru doğrusu bulunana kadar kalıyor'], [0, 'Yok']],
+    ['Tanımadan üretmeye', [3, 'Yazma, dizme ve vurma: yolun %24’ü'], [3, 'Her adımda önce oku, sonra yaz; yardım adım adım kalkıyor'], [2, 'Kurma alıştırmaları var ama derslerden ayrı'], [2, 'Usul kurma ve çalma; porteye yazma yok'], [3, 'Aynı konu için hem tanıma hem kurma'], [1, 'Yalnız ritimde kalıp dizme'], [2, 'Porteye yerleştirme, ölçü ve dizi kurma'], [1, 'Klavyede çalma; porteye yazma görmedik'], [2, 'Çalarak cevap, akor seslerini bulma'], [1, 'Akoru boşluğa yerleştirme'], [3, 'Aynı konu için tanıma, kurma ve yazma'], [0, 'Yalnız tanıma'], [0, 'Yok']],
+    ['Aralıklı tekrar', [3, 'Altı kutu: aynı günden 16 güne'], [1, 'Herkese aynı “Tekrar” ve “Özet” daireleri'], [0, 'Görmedik'], [0, 'Görmedik'], [0, 'Görmedik'], [0, 'Görmedik'], [2, 'Tarihli öneri, karıştırılan çiftler, yanlışları yeniden çözme'], [0, 'Görmedik'], [1, 'Birikimli şıklar ve Redo; zamanlı tekrar görmedik'], [1, 'Custom ile zorlanılan akorlar (ücretli)'], [1, 'İsteğe bağlı yanlışta hemen tekrar'], [0, 'Görmedik'], [0, 'Yok']]] },
   { k: 'oyn', ad: 'Oyunlaştırma', o: [
-    ['Puan ve yıldız', [3, 'Kalp, yıldız, dört joker'], [3, 'Puan, yıldız, madalya'], [3, 'XP, yıldız, ödül sandığı'], [1, 'Yalnız çocuk oyunlarında'], [1, 'Skor ve en iyi skor'], [1, 'Doğru / toplam sayacı'], [2, 'Oyun puanı ve en iyi skor']],
-    ['Rütbe ve koleksiyon', [3, '8 ünvan; perde, aralık, çeşni, makam kartları'], [2, 'Seviyeli başarım rozetleri'], [2, 'Seviye ve lig kupaları'], [2, '9 rozet, 5 çocuk rütbesi'], [0, 'Yok'], [0, 'Yok'], [2, '11 rozet, 5 seviye']],
-    ['Düzenli çalışma', [2, 'Gün serisi, vadesi gelen tekrarlar'], [2, 'Haftalık seri, seri dondurma'], [3, 'Günlük hedef, seri, ödüllü görevler'], [1, 'Haftalık çalışma günü sayacı'], [0, 'Yok'], [2, 'Gün serisi ve çalışma süresi takibi'], [2, 'Günlük dakika hedefi']],
-    ['Yarışma ve birliktelik', [0, 'Lig ya da sınıf yok'], [3, 'Yedi seviyeli haftalık lig, sınıf içi sıralama'], [2, 'Haftalık lig; inceleme haftasında iki kişi vardı'], [2, 'Çocuk puan tablosu, sınıf panosu'], [1, 'Paylaşılan skor raporu'], [0, 'Yok'], [3, 'Akıllı tahtada takım oyunları, forum']],
-    ['Oyun çeşitliliği', [2, '42 soru tipi ve Sonsuz Meşk; ayrı mini oyun yok'], [1, 'Altı cevaplama biçimi'], [2, '36 alıştırma türü, özel mod'], [3, '9 çocuk oyunu, üç boyutlu Meşkhâne'], [1, 'Süreli meydan okuma'], [0, 'Sınav ve test; oyun yok'], [3, '32 oyun']]] },
+    ['Puan ve yıldız', [3, 'Kalp, yıldız, dört joker'], [3, 'Puan, yıldız, madalya'], [3, 'XP, yıldız, ödül sandığı'], [1, 'Yalnız çocuk oyunlarında'], [1, 'Skor ve en iyi skor'], [1, 'Doğru / toplam sayacı'], [2, 'Oyun puanı ve en iyi skor'], [3, 'Can, aşama, puan, kişisel en iyi'], [3, 'Puan, yıldız, can, kişisel en iyi'], [3, 'Yıldız, puan, hız primi'], [1, '100 üzerinden puan ve rapor'], [1, 'İlerleme çubuğu; puan yok'], [0, 'Yok']],
+    ['Rütbe ve koleksiyon', [3, '8 ünvan; perde, aralık, çeşni, makam kartları'], [2, 'Seviyeli başarım rozetleri'], [2, 'Seviye ve lig kupaları'], [2, '9 rozet, 5 çocuk rütbesi'], [0, 'Yok'], [0, 'Yok'], [2, '11 rozet, 5 seviye'], [2, 'ToneCoins ile sanal çalgılar, sertifika bölümü'], [2, 'Kuşak sıralaması'], [1, 'Yalnız yıldız ve kayıtlı şarkı'], [0, 'Yok'], [0, 'Yok'], [1, 'Paylaşım rozetleri; öğrenme ödülü değil']],
+    ['Düzenli çalışma', [2, 'Gün serisi, vadesi gelen tekrarlar'], [2, 'Haftalık seri, seri dondurma'], [3, 'Günlük hedef, seri, ödüllü görevler'], [1, 'Haftalık çalışma günü sayacı'], [0, 'Yok'], [2, 'Gün serisi ve çalışma süresi takibi'], [2, 'Günlük dakika hedefi'], [2, 'Günlük antrenman ve seri sayacı'], [1, 'Kurs yüzdesi ve sıradaki ders'], [3, 'Günlük bulmaca, seri, haftalık hedef'], [0, 'Görmedik'], [0, 'Görmedik'], [0, 'Yok']],
+    ['Yarışma ve birliktelik', [0, 'Lig ya da sınıf yok'], [3, 'Yedi seviyeli haftalık lig, sınıf içi sıralama'], [2, 'Haftalık lig; inceleme haftasında iki kişi vardı'], [2, 'Çocuk puan tablosu, sınıf panosu'], [1, 'Paylaşılan skor raporu'], [0, 'Yok'], [3, 'Akıllı tahtada takım oyunları, forum'], [3, 'Puan tablosu, TPI sıralaması'], [2, 'Kuşak sıralaması ve öğretmen paneli'], [2, 'Liderlik tabloları'], [0, 'Görmedik'], [0, 'Görmedik'], [1, 'Forum topluluğu']],
+    ['Oyun çeşitliliği', [2, '42 soru tipi ve Sonsuz Meşk; ayrı mini oyun yok'], [1, 'Altı cevaplama biçimi'], [2, '36 alıştırma türü, özel mod'], [3, '9 çocuk oyunu, üç boyutlu Meşkhâne'], [1, 'Süreli meydan okuma'], [0, 'Sınav ve test; oyun yok'], [3, '32 oyun'], [3, '18 oyun; ücretsizde günde 3'], [3, 'Onlarca oyun, çoğu 20 seviyeli'], [2, 'Beş kip: Daily, Crush, Level Up, Rush, Custom'], [0, 'Oyun yok; alıştırma'], [1, 'Sekiz alıştırma, tek kalıp'], [0, 'Yok']]] },
   { k: 'ara', ad: 'Araç ve kaynak', o: [
-    ['Başvuru araçları', [3, '11 araç: koma dairesi, makam karşılaştırma, bendir'], [3, '12 araç: bulucular, akort, beşliler çemberi'], [1, 'Üç araç'], [3, '26 araç'], [2, 'Altı hesaplayıcı, tempo vurucu, porte kâğıdı'], [2, 'Aralık, gam, akor, usul, metronom'], [2, 'Akor rehberi, nota yazma, metronom']],
-    ['Sanal çalgı', [1, 'Bendir usul çalıyor; çalınabilen çalgı yok'], [3, '10 çalgı'], [2, 'Klavye ve gitar sapı'], [3, '14 çalgı: kanun, ud, ney, tanbur'], [1, 'Açılır piyano'], [1, 'Sanal piyano'], [2, '88 tuşlu piyano, yedi vurmalı']],
-    ['Sözlük ve bilgi', [1, '26 terim, 7 form kartı'], [3, '1.000’den fazla terim'], [2, '38 müzik tarihi dersi, blog'], [3, '523 terim, 243 bestekâr'], [1, 'Ders sonu başvuru çizelgeleri'], [3, '635 yazı ve video sayfası'], [3, 'Sözlük, tarih yazıları, 157 çalgı']],
-    ['Eser arşivi', [0, 'Arşiv yok; parçalar yalnız soruların içinde'], [0, 'Görmedik'], [1, 'Derslerin içinde örnek eserler'], [3, '2.388 eser, süzülebilir ve çalınabilir'], [1, 'Birkaç çözümlenmiş eser'], [2, 'Repertuvar ve PDF listeleri'], [1, '12 hazır melodi, evrak arşivi']],
-    ['Öğretmen için', [0, 'Sınıf ya da paylaşım yok'], [3, 'Sınıf açma, öğrenci takibi'], [1, 'MEB programı var; sınıf özelliğini görmedik'], [3, 'Hesapsız sınıf, ders ödevi, pano'], [3, 'Paylaşılabilir ayar, imzalı rapor'], [0, 'Görmedik'], [3, 'Portalın asıl kitlesi öğretmenler']]] }
+    ['Başvuru araçları', [3, '11 araç: koma dairesi, makam karşılaştırma, bendir'], [3, '12 araç: bulucular, akort, beşliler çemberi'], [1, 'Üç araç'], [3, '26 araç'], [2, 'Altı hesaplayıcı, tempo vurucu, porte kâğıdı'], [2, 'Aralık, gam, akor, usul, metronom'], [2, 'Akor rehberi, nota yazma, metronom'], [3, '10 araç'], [1, 'Eğitim oyunları ağırlıklı; ayrı araç görmedik'], [3, 'Ton kartları, yürüyüşler, akor eğilimleri, Hookpad'], [2, 'Sözlük ve matris gibi yardımcılar'], [0, 'Yok'], [1, 'Arşiv süzme paneli']],
+    ['Sanal çalgı', [1, 'Bendir usul çalıyor; çalınabilen çalgı yok'], [3, '10 çalgı'], [2, 'Klavye ve gitar sapı'], [3, '14 çalgı: kanun, ud, ney, tanbur'], [1, 'Açılır piyano'], [1, 'Sanal piyano'], [2, '88 tuşlu piyano, yedi vurmalı'], [2, 'Sanal piyano, klavyeyle cevap'], [1, 'Cevap için klavye ve gitar sapı'], [1, 'Klavye ve gitar gösterimi'], [1, 'Cevap klavyesi, MIDI desteği'], [0, 'Cevap düğmeleri; çalgı yok'], [0, 'Yok']],
+    ['Sözlük ve bilgi', [1, '26 terim, 7 form kartı'], [3, '1.000’den fazla terim'], [2, '38 müzik tarihi dersi, blog'], [3, '523 terim, 243 bestekâr'], [1, 'Ders sonu başvuru çizelgeleri'], [3, '635 yazı ve video sayfası'], [3, 'Sözlük, tarih yazıları, 157 çalgı'], [1, 'Ders metni ve video kütüphanesi (kilitli)'], [2, '31 teori sayfası'], [2, 'Kitap ve başvuru sayfaları'], [3, 'Alfabetik sözlük, dersler, yazılar'], [0, 'Yok'], [2, '7.519 ansiklopedi maddesi; örneklerde metin boş']],
+    ['Eser arşivi', [0, 'Arşiv yok; parçalar yalnız soruların içinde'], [0, 'Görmedik'], [1, 'Derslerin içinde örnek eserler'], [3, '2.388 eser, süzülebilir ve çalınabilir'], [1, 'Birkaç çözümlenmiş eser'], [2, 'Repertuvar ve PDF listeleri'], [1, '12 hazır melodi, evrak arşivi'], [0, 'Görmedik'], [0, 'Görmedik'], [3, 'TheoryTab: on binlerce şarkı analizi'], [1, 'Analiz edilen eserler'], [0, 'Görmedik'], [3, '46.298 nota kaydı']],
+    ['Öğretmen için', [0, 'Sınıf ya da paylaşım yok'], [3, 'Sınıf açma, öğrenci takibi'], [1, 'MEB programı var; sınıf özelliğini görmedik'], [3, 'Hesapsız sınıf, ders ödevi, pano'], [3, 'Paylaşılabilir ayar, imzalı rapor'], [0, 'Görmedik'], [3, 'Portalın asıl kitlesi öğretmenler'], [0, 'Görmedik'], [2, 'Öğretmen ve okul planları (denenmedi)'], [0, 'Görmedik'], [2, 'Ayarlı alıştırma ve skor kaydı (denenmedi)'], [2, 'ToneSavvy adlı ayrı öğretmen sitesi (denenmedi)'], [0, 'Görmedik']]] }
 ];
 
 // Hedefe göre ağırlık: tur, bat, kul, ogr, oyn, ara
@@ -1354,12 +1360,14 @@ const KR_KONU = [
     hi: [1, 'Dinleme notası, AEU şeması ve kısa açıklama; ses eşit düzende.', 'Makam dersinde soru yok. Ünite alıştırması fa anahtarında nota soruyor.', '13 ders', '', 'herkesicinmuzik/il-makam-rast.jpg'],
     mi: [3, 'Makam sayfası: dizi, seyir, arşivden perde kullanımı, aile haritası.', '“Bu dizi hangi makamın?”, seyirden tanıma, diziyi mikrofona çalma.', '11 ders, 154 makam sayfası', 'Ders sınavı hep üç şık; kulak modlarında 4’ten 8 şıkka.', 'mirasisaz/makam.jpg'],
     ko: [2, 'Ayrıntılı yazılar: durak, seyir, güçlü, yeden, genişleme.', 'Seyri dinle, dört şıktan seç; ardından açıklama kartı.', '12 makam soruluyor, 39 yazı', '5, 9, 12 makam. Kalıplar kısa ve sabit olduğu için ezgi ezberlenebiliyor.', 'konservatuvar/makam-cevap.jpg'],
-    mo: [1, 'Makam fikrine kısa giriş.', 'Kısa testin içinde.', 'Tek dersin bir bölümü', '', 'muzikogretmeni/tm-atolye.jpg'] } },
+    mo: [1, 'Makam fikrine kısa giriş.', 'Kısa testin içinde.', 'Tek dersin bir bölümü', '', 'muzikogretmeni/tm-atolye.jpg'],
+    dm: [1, 'Makam maddesi başlıkları var, bakılan örneklerde metin boş.', 'Soru yok.', '311 madde', '', 'divanmakam/madde.jpg'] } },
   { g: 'Türk müziği', k: 'usul', ad: 'Usul', u: {
     se: [3, 'Düm-tek heceleri, sağ ve sol el, sesli örnek.', 'Dinle bul, duyduğunun hecesini ya da notasını seç, gör say, ekrana vur.', '7 ünite, 349 soru, 20 usul', 'İki ve üç zamanlılardan aksaklara, sonra mertebe ve birleşim.', 'karsilastirma/se-usul-vur.jpg'],
     mi: [3, 'Kalıp, heceler ve örnek eserler; ardından usul aracı.', 'Vurarak isabet yüzdesi; kasnağın dilimlerine düm ve tek dizme.', '4 ders, 8 seviyeli sınav, 66 usul', 'Usul aksaklaşıyor, tempo artıyor, eşlik azalıyor.', 'mirasisaz/y-kasnak-ipucu.jpg'],
     ko: [2, 'İki çizgili usul dizeği ve sık yapılan hata notu.', 'Bilgi testinde usul soruları; vurma yok.', '10 usullü araç, 12 yazı', '', 'konservatuvar/usul.jpg'],
-    mo: [1, 'Sofyan, Türk Aksağı, Düyek ve Aksak animasyonu.', 'Metronomla vuruş uygulaması ve kısa test.', '1 ders, 4 usul', '', 'muzikogretmeni/tm-anim.jpg'] } },
+    mo: [1, 'Sofyan, Türk Aksağı, Düyek ve Aksak animasyonu.', 'Metronomla vuruş uygulaması ve kısa test.', '1 ders, 4 usul', '', 'muzikogretmeni/tm-anim.jpg'],
+    dm: [1, 'Usul maddesi başlıkları var, bakılan örneklerde metin boş.', 'Soru yok.', '364 madde', '', 'divanmakam/ansik.jpg'] } },
   { g: 'Türk müziği', k: 'gocurme', ad: 'Göçürme ve şed', u: {
     se: [3, 'Önce yalnız aralık hesabı, sonra perde adları, sonda şed makamlar.', 'Göçür ve porteye kur; doğru yazılmış porteyi seç.', '5 ünite, 180 soru, 5 şed makam', 'Dörtlü, beşli, tam dizi, perde adı, şed makam.', 'karsilastirma/se-gocur-kur.jpg'],
     mi: [1, 'Araç yeni kararı, donanımı ve kanun mandallarını gösteriyor.', 'Soru yok.', '1 araç', '', 'mirasisaz/arac-gocurme.jpg'] } },
@@ -1373,7 +1381,12 @@ const KR_KONU = [
     mi: [1, 'Anlatım görmedik.', 'Portedeki notanın adı.', '1 kulak modu, 4 düzey', 'Sol–Re, bir oktav, iki oktav, arızalı perdeler.', 'mirasisaz/kulak-nota.jpg'],
     mt: [3, 'Cümle cümle canlandırılan ders.', 'Tanıma (21 şık) ve oklarla porteye kurma.', '2 ders, 7 anahtar', 'Zorluğu öğrenen ayarlıyor: anahtar, ses alanı, nota filtresi, yardımcı.', 'musictheory/al-nota.jpg'],
     ko: [1, 'Yedi sekmeli temel bilgiler sayfası.', 'Çalınan tek sesi piyanoda bulma.', '1 sayfa, 1 alıştırma', 'Dar ya da geniş ses alanı.', 'konservatuvar/temel.jpg'],
-    mo: [3, 'Animasyon, anlatım, rehberli örnek, kısa test.', 'Porteye yerleştirme, piyano tuşu, nota avı oyunları.', 'Seviye 1 ve 2', '1–5 zorluk; etkisi alıştırmaya göre değişiyor.', 'muzikogretmeni/al-porte.jpg'] } },
+    mo: [3, 'Animasyon, anlatım, rehberli örnek, kısa test.', 'Porteye yerleştirme, piyano tuşu, nota avı oyunları.', 'Seviye 1 ve 2', '1–5 zorluk; etkisi alıştırmaya göre değişiyor.', 'muzikogretmeni/al-porte.jpg'],
+    tg: [2, 'Derste nota yazısı bölümü.', 'Sol ve fa anahtarında okuma oyunları.', '2 oyun, ısınmalar', '', 'tonegym/isinma-aralik.jpg'],
+    th: [2, 'Teori kursu.', 'Solfej adı, aralık ve derece okuma.', 'Kurs ve nota oyunları', '20 seviye: dört notadan iki anahtara, değiştireçlere.', 'theta/nota-oku.jpg'],
+    hk: [1, 'Göreli porte: derece renkleri.', 'Nota okuma sorusu görmedik.', 'Kitabın ilk bölümü', '', 'hooktheory/goreli-porte.jpg'],
+    te: [3, 'Nota okuma dersleri.', 'Tanıma ve kurma; 8 anahtar.', 'Okuma ve kurma alıştırmaları', 'Anahtar ve ses alanını öğrenen seçiyor.', 'teoria/ii-soru.jpg'],
+    td: [1, 'Ders yok.', 'Cevaptan sonra porte gösteriliyor.', 'Dikte içinde', '', 'tonedear/dikte-cevap.jpg'] } },
   { g: 'Batı müziği', k: 'ritim', ad: 'Ritim ve ölçü', u: {
     se: [3, 'Tartımlar şehir adlarıyla: Van, İzmir, Gelibolu.', 'Duy, yaz, vur; ritimde hatayı bul; görüp vurma; süreleri sayarak ölçüyü tamamlama.', '10 ünite, 305 soru', 'Temel tartımdan aksak ölçüye ve uzun dikteye.', 'karsilastirma/se-tartim-dikte.jpg'],
     mu: [3, 'Ders yok; ipucu “metronomu dinle, ayağınla vur” diyor.', 'Taklit, okuyarak vurma, dikte: aynı kalıp üç yoldan.', '60 daire, 336 alıştırma', 'Dörtlükten swing’e; dikte düğmesi 9’dan 24’e.', 'musicca/taklit.jpg'],
@@ -1381,93 +1394,131 @@ const KR_KONU = [
     mi: [1, 'Sayma heceleri: “1 ve”, “üç-le-me”.', 'Ritim merdiveninde birlikte vurma.', '7 basamak', 'Dörtlükten karışık onaltılıklara.', 'mirasisaz/y-merdiven.jpg'],
     mt: [2, 'Süre, ölçü, sus, nokta ve bağ; basit, bileşik ve aksak ölçü.', 'Ritim alıştırması yok.', '6 ders', 'Birlikten 11/8’e.', 'musictheory/y-d-aksak.jpg'],
     ko: [2, 'Dokuz kalıp, şehir ve sözcük adlarıyla.', 'Duyduğun her vuruş için listeden kalıp seç.', '9 kalıp, 18 ritim sayfası', '1–4 ölçü, üç hız; alıştırma yalnız 2/4.', 'konservatuvar/al-ritim.jpg'],
-    mo: [3, 'Şehir adlı kalıplar ve animasyonlu dersler.', 'Kalıp dinle, ölçü tamamla, vur; sapma milisaniyeyle yazılıyor.', 'Dersler, ritim atölyesi, oyunlar', 'Basit ölçüden 5/8 ve 7/8’e, senkop ve poliritme.', 'muzikogretmeni/ritim-atolye.jpg'] } },
+    mo: [3, 'Şehir adlı kalıplar ve animasyonlu dersler.', 'Kalıp dinle, ölçü tamamla, vur; sapma milisaniyeyle yazılıyor.', 'Dersler, ritim atölyesi, oyunlar', 'Basit ölçüden 5/8 ve 7/8’e, senkop ve poliritme.', 'muzikogretmeni/ritim-atolye.jpg'],
+    tg: [2, 'Derste ritim bölümü.', 'Dinle vur, oku vur.', '2 oyun, 1 ısınma, 1 test', '', 'tonegym/ritim-test.jpg'],
+    th: [3, 'Teori sayfaları.', 'Kalıp seçme, tekrar vurma, parça dizme.', 'Kurs dersleri ve 4 oyun', 'Üç kalıptan 16 öğeli kalıplara.', 'theta/ritim.jpg'],
+    te: [2, 'Ritim dersi.', 'Ritim diktesi.', '1 alıştırma', 'Ölçü ve kalıp seçimi.', 'teoria/rd-soru.jpg'] } },
   { g: 'Batı müziği', k: 'aralik', ad: 'Aralık', u: {
     se: [3, 'Harf sayma, klavyede yarım ve tam ses, sonra tam, büyük-küçük, artık-eksik.', 'Kavram soruları, porteye kurma, çevrim.', '6 ünite, 229 soru', 'İkiliden yediliye, sonda aralık çevrimi.', ''],
     mu: [3, 'Ad vermeden önce yön, hareket ve kıyas soruları.', 'Her aralık ailesi piyanoda, portede ve kulakla.', '28 daire, 151 alıştırma', '2’den 13 şıkka; sonda oktavı aşan aralıklar.', 'musicca/aralikpiyano.jpg'],
     hi: [3, 'Porte, çubuk şeması ve dinleme düğmesi.', 'Derste cevap istenmiyor; alıştırmada kurma, klavye ve kulak.', '21 ders', 'Üçlü, beşli ve oktavdan yedililere.', 'herkesicinmuzik/aralik.jpg'],
     mt: [3, 'Yarım sesler klavyede sayılıyor.', 'Tanıma, kurma, klavye, gitar sapı, kulak.', '4 ders, 5 alıştırma', '“Arıza yok”tan çift bemollere beş düzey.', 'musictheory/ders-aralik.jpg'],
     ko: [1, '15 türü gösteren başvuru aracı.', 'İkili mi, üçlü mü? Nota ekranda duruyor.', '1 alıştırma', 'Tek düzey.', 'konservatuvar/al-aralik.jpg'],
-    mo: [2, 'Animasyonlu ders.', 'Dinleyerek tanıma.', '1 ders konusu, 1 işitme modu', 'Tam ve büyük aralıklardan artmış ve eksilmişe.', 'muzikogretmeni/isitme.jpg'] } },
+    mo: [2, 'Animasyonlu ders.', 'Dinleyerek tanıma.', '1 ders konusu, 1 işitme modu', 'Tam ve büyük aralıklardan artmış ve eksilmişe.', 'muzikogretmeni/isitme.jpg'],
+    tg: [3, 'Derste çalınabilir örnekler.', 'Çıkıcı, inici, armonik, hangisi büyük.', '4 oyun, ısınma, test', 'İki şıktan üçe ve ötesine.', 'tonegym/soru.jpg'],
+    th: [3, 'Teori sayfaları.', 'Damla oyunları, kartlar, porteden okuma.', 'Kurs dersleri ve aralık oyunları', 'Unison, beşli, oktavdan küçüklere; aynı anda iki soru.', 'theta/oyun-damla.jpg'],
+    hk: [1, 'Kitapta dereceler.', 'Aralık adı sorulmuyor.', 'Kitabın içinde', '', ''],
+    te: [3, 'Aralık dersleri.', 'Tanıma, kurma, kulak.', 'Üç alıştırma ailesi', 'Aralıkları tek tek seçiyorsun; bileşik aralığa kadar.', 'teoria/ie-soru.jpg'],
+    td: [3, 'Ders yok.', 'Kulaktan 14 aralık; ton içinde aralık.', '2 alıştırma', 'Üç aralıktan başlayıp 20 doğruda bir ekleniyor.', 'tonedear/tumu.jpg'] } },
   { g: 'Batı müziği', k: 'akor', ad: 'Akor', u: {
     mu: [3, 'Ders yok, ipucu var.', 'Tanıma, porteye yazma, kulak.', '30 daire, 153 alıştırma', 'Üç sesliden beş sesliye; çevrilmiş ve açık pozisyon.', 'musicca/y-akor-yaz.jpg'],
     hi: [2, 'Her akorun Do üzerinde tek örneği; metin çoğunlukla başlık.', 'Derste soru yok; tanıma, kurma ve kulak alıştırmaları ayrı.', '31 ders', 'Üçlülerden yedililere.', 'herkesicinmuzik/il-akor-ders.jpg'],
     mt: [3, 'Kök, üçlü ve beşli klavyede sayılarak kuruluyor.', 'Tanıma, kurma, klavye, gitar sapı, kulak.', '5 ders, 5 alıştırma', 'Beş düzey ve çevrimler.', 'musictheory/al-akor.jpg'],
     ko: [1, '29 türü gösteren başvuru aracı.', 'Akor alıştırması görmedik.', '1 araç', '', 'konservatuvar/arac-akor.jpg'],
-    mo: [2, 'Dört temel akor ve çevrimleri.', 'Akor niteliğini dinleyerek tanıma.', 'Seviye 4 konusu, akor rehberi', '', 'muzikogretmeni/akor.jpg'] } },
+    mo: [2, 'Dört temel akor ve çevrimleri.', 'Akor niteliğini dinleyerek tanıma.', 'Seviye 4 konusu, akor rehberi', '', 'muzikogretmeni/akor.jpg'],
+    tg: [3, 'Derste akor bölümü ve “his” anlatımı.', 'Sesten ad, addan ses, çevrim.', '4 oyun, ısınma, test', 'Maj ve min ile başlıyor, 7 ve dim ekleniyor.', 'tonegym/akor-oyun.jpg'],
+    th: [3, 'Teori sayfaları.', 'Kulaktan, porteden ve klavyede.', 'Birçok akor oyunu', 'Üçlü, çevrim, yedili, çevrimli yedili.', 'theta/akor.jpg'],
+    hk: [3, 'Sesli kitap: porte, blok, klavye.', 'Yürüyüşte eksik akoru bulma.', 'Kitap ve 6 akor dünyası', 'I-V’ten ikincil akor, yedili ve modlara.', 'hooktheory/cc-soru.jpg'],
+    te: [3, 'Akor ve işlev dersleri.', 'Tanıma, kurma, kulak, analiz.', 'Akor ve armoni alıştırmaları', 'Tür, çevrim, konum öğrencinin elinde.', 'teoria/c3-soru.jpg'],
+    td: [2, 'Ders yok.', 'Kulaktan 18 akor türü.', '1 alıştırma ve yürüyüş', 'Dört türden on sekize.', 'tonedear/akor-tumu.jpg'] } },
   { g: 'Batı müziği', k: 'gam', ad: 'Gam ve ton', u: {
     se: [3, 'Önce diyezliler, sonra bemollüler, sonra minör türleri.', 'Tonu bulma, klavyede karar sesi, beşliler çemberine dokunma.', '5 ünite, 182 soru (donanımla birlikte)', 'Sol majörden minör türlerine ve beşliler çemberine.', 'karsilastirma/se-cember.jpg'],
     mu: [3, 'Aralık kalıbı (2 2 1 2 2 2 1) üstte yazılı, sonda kalkıyor.', 'Yarım mı tam mı, eksik gamı tamamla, baştan yaz.', '28 daire, 149 alıştırma', 'Majörden blues ve kilise modlarına.', 'musicca/y-iskele.jpg'],
     hi: [2, 'Her sesten dört dizi; ezber listesi gibi.', 'Derste soru yok; tanıma, kurma ve kulak alıştırmaları ayrı.', '49 majör-minör dersi, ayrıca modlar', 'Alıştırmada majörden modlara. Bazı derslerde nota hatası gördük.', 'herkesicinmuzik/ders.jpg'],
     mt: [3, 'Tam ve yarım ses formülüyle adım adım kurma.', 'Tanıma, hazır iskelette arıza ekleme, kulakta 11 dizi.', '3 ders, 5 alıştırma', 'Gam türü ve donanım ayarı öğrenenin elinde.', 'musictheory/y-gam-kur.jpg'],
     ko: [1, '20 diziyi gösteren başvuru aracı.', 'Soru yok.', '1 araç', '', 'konservatuvar/arac-gam.jpg'],
-    mo: [2, 'Majör, minör ve pentatonik.', 'Dizi Oluşturma oyunu ve kısa test.', 'Seviye 3 konusu', '', 'muzikogretmeni/oyun-dizi.jpg'] } },
+    mo: [2, 'Majör, minör ve pentatonik.', 'Dizi Oluşturma oyunu ve kısa test.', 'Seviye 3 konusu', '', 'muzikogretmeni/oyun-dizi.jpg'],
+    tg: [2, 'Derste gam bölümü.', 'Dinle, klavyede çal, oku.', '1 oyun, ısınma, test', '', 'tonegym/gam-isinma.jpg'],
+    th: [2, 'Teori sayfaları.', 'Derece duyma, ton bulma.', 'Kurs ve oyunlar', 'Üç dereceden kromatiğe yakın kümelere.', 'theta/tonik.jpg'],
+    hk: [2, 'Majör dizi, göreli yazım, ton kartları.', 'Bölüm sonunda açık uçlu soru.', 'Kitabın ilk bölümü', '', 'hooktheory/major.jpg'],
+    te: [3, 'Dizi dersleri.', 'Tanıma, kurma, kulak; mod bulma.', 'Geniş dizi listesi', 'Dizi türlerini öğrenen seçiyor.', 'teoria/se-ayar.jpg'],
+    td: [2, 'Ders yok.', 'Kulaktan dizi ve derece.', '2 alıştırma', 'Majör ve minörden modlara.', 'tonedear/dizi-tumu.jpg'] } },
   { g: 'Batı müziği', k: 'donanim', ad: 'Donanım', u: {
     se: [2, 'Diyez ve bemol sırası.', 'Donanımı porteye yazma, donanımdan tonu bulma.', '16 yazma sorusu ve ton üniteleri', 'Az arızalı tonlardan yedi arızaya.', 'karsilastirma/se-donanim.jpg'],
     mu: [2, 'Yalnız ipucu.', 'Yalnız tanıma: “Bu hangi majör gamdır?”', '6 daire, 32 alıştırma', 'Üç arızaya kadar, sonra hepsi.', 'musicca/donanim.jpg'],
     hi: [2, 'Gam ve akor kategorisinin içinde bir konu.', 'Donanımı tanıma ve porteye kurma.', '2 alıştırma türü', 'Kolay, orta, zor.', ''],
     mt: [3, 'Sıra için ezber cümlesi, sonra sayıyla hesap.', '15 donanımı tanıma; sürgüyle kurma.', '2 ders, 2 alıştırma', 'Majör, minör ve yedi mod.', 'musictheory/y-surgu.jpg'],
-    mo: [1, 'Donanım ve beşliler çemberi.', 'Kısa test.', 'Seviye 4 konusu', '', ''] } },
+    mo: [1, 'Donanım ve beşliler çemberi.', 'Kısa test.', 'Seviye 4 konusu', '', ''],
+    th: [2, 'Beşliler çemberi sayfası.', 'Çemberdeki boşlukları doldurma.', 'Key Puzzles', '6 parçadan 34 parçaya.', 'theta/beslik.jpg'],
+    hk: [1, 'Ton kartlarında donanım.', 'Soru görmedik.', 'Başvuru sayfaları', '', 'hooktheory/cheat.jpg'],
+    te: [3, 'Dizi dersleri içinde.', 'Donanım kurma ve tanıma.', 'Alıştırma ailesi', 'Arıza sayısı seçiliyor.', 'teoria/ksc.jpg'],
+    tg: [1, 'Beşliler çemberi aracı.', 'Donanım sorusu görmedik.', '1 araç', '', 'tonegym/beslik.jpg'] } },
   { g: 'Batı müziği', k: 'armoni', ad: 'Armoni, doku ve form', u: {
     se: [1, 'Form kartları: peşrev, saz semaisi, şarkı, fasıl.', 'Kart sonunda tek soru.', '7 kart', '', 'karsilastirma/se-formlar.jpg'],
     hi: [2, 'Bir ezginin katmanlarını açıp kapatan doku dersleri.', 'Soru görmedik.', '15 doku dersi', 'Tek sesliden heterofoni ve deme.', 'herkesicinmuzik/il-doku-katman.jpg'],
     mi: [1, 'Form sayfaları: tanım, usul, makam ve eserler.', 'Soru görmedik.', '47 form', '', 'mirasisaz/formlar.jpg'],
     mt: [3, 'Derece rakamları, kadans, yürüyüş, gerçek eser çözümleme.', 'Ders içinde soru yok.', '17 ders', 'Üç seslilerden Napoli akoruna.', 'musictheory/y-d-canada.jpg'],
     ko: [1, 'Armoni sözlüğü: işlevler, kadanslar, kurallar.', 'Bilgi testinde armoni soruları.', '1 sözlük sayfası', '', ''],
-    mo: [1, 'Motif, kadans ve form.', 'Kısa test.', 'Seviye 5 konusu', '', ''] } },
+    mo: [1, 'Motif, kadans ve form.', 'Kısa test.', 'Seviye 5 konusu', '', ''],
+    tg: [2, 'Derste yürüyüş bölümü.', 'Route VI oyunu, yürüyüş ısınması.', '1 oyun, 1 araç', '', 'tonegym/ilerleme-uretici.jpg'],
+    th: [2, 'Akor yürüyüşü sayfaları.', 'Kalış ve yürüyüş tahmini.', 'Birkaç oyun', '2 akordan 4 akora; 6 kalış.', 'theta/akor.jpg'],
+    hk: [3, 'Sesli kitap ve akor eğilimleri.', 'Gerçek şarkılarda eksik akor.', 'Asıl konusu', 'Sıklığa göre yeni akorlar.', 'hooktheory/akor-dizisi.jpg'],
+    te: [3, 'İşlev ve biçim dersleri, eser analizleri.', 'Yürüyüş diktesi, partisyondan analiz.', 'Armoni alıştırmaları', 'I-IV-V’ten artık altılıya.', 'teoria/hp-soru.jpg'],
+    td: [1, 'Ders yok.', 'Kulaktan akor yürüyüşü.', '1 alıştırma', 'I, IV, V’ten yedililere.', 'tonedear/yuruyus.jpg'] } },
   { g: 'Beceri ve kültür', k: 'dikte', ad: 'Dikte', u: {
     se: [3, 'Çeşninin adı ve ilk ses her zaman veriliyor.', 'Porteye yaz, eksik notayı yaz, hangisini duydun.', '9 ünite, 284 soru; Batı diktesi ayrıca 17 kademe', 'İki sesten usullü ezgiye ve şed makama.', 'karsilastirma/se-ezgi-dikte.jpg'],
     mu: [2, 'Ders yok.', 'Ritmi dinle ve porteye yaz. Ezgi diktesi yok.', '20 daire', 'Ölçüler uzuyor, süre düğmeleri çoğalıyor.', 'musicca/dikte.jpg'],
     hi: [2, 'Ders görmedik.', 'Ezgiyi dinle, porteye yaz.', '1 alıştırma türü, turda 4 soru', '3 notadan 8 notaya; dinleme hakkı 9’dan 4’e.', 'herkesicinmuzik/dikte.jpg'],
     ko: [2, '20 dikte videosu.', 'Tek sesi piyanoda bul; ritmi kalıplarla yaz.', '2 alıştırma', 'Ses alanı ve ölçü sayısı.', 'konservatuvar/al-dikte.jpg'],
-    mo: [2, 'Solfej ve dikte atölyesi.', 'Melodiyi dinle ve yaz.', '5 seviye, 12 hazır melodi', '3 notadan 6 notaya.', 'muzikogretmeni/dikte.jpg'] } },
+    mo: [2, 'Solfej ve dikte atölyesi.', 'Melodiyi dinle ve yaz.', '5 seviye, 12 hazır melodi', '3 notadan 6 notaya.', 'muzikogretmeni/dikte.jpg'],
+    th: [1, 'Ders yok.', 'Duyulan ezgiyi çalarak tekrar.', 'Parrot Phrases', '', 'theta/klavye.jpg'],
+    te: [3, 'Ders yok.', 'Ezgi, iki ses, dört ses, ritim.', '1.760 ezgilik havuz', 'Ses alanı 1–3’ten kromatiğe.', 'teoria/md-soru.jpg'],
+    td: [2, 'Ders yok.', 'Kadans sonrası dört notayı derece olarak seç.', '1 alıştırma', 'Üç dereceden on iki sese.', 'tonedear/dikte.jpg'],
+    tg: [1, 'Ders yok.', 'Ezgi belleği oyunları.', '2 oyun', '', 'tonegym/oyunlar.jpg'] } },
   { g: 'Beceri ve kültür', k: 'solfej', ad: 'Söyleme ve solfej', u: {
     hi: [2, 'Ritim ve keman derslerinde önce söyle, sonra çal.', 'Ses tekrarlama, solfej, son notayı söyleme; mikrofonla.', 'Kulak grubundaki söyleme türleri', '', ''],
     mi: [3, 'Kaydı yavaşlatan meşk aracı.', 'Dizinin her perdesinde koma sapması; %70 geçiyor.', '11 makam dersinin birer adımı', 'Tolerans ve tutma süresi ayarlanıyor.', 'mirasisaz/segah-cal.jpg'],
     ko: [3, '“Sıra sende” videoları ve Lavignac serisi.', 'Ezgiyi “na” hecesiyle söyle; 15 soruluk sınav provası.', '65 ezgi videosu, 2 alıştırma', 'Provada kolay, orta, zor.', 'konservatuvar/sinav.jpg'],
-    mo: [1, 'Sabit Do solfej dersi, ses açma egzersizleri.', 'Deşifre melodisi; söyleyişi puanladığını görmedik.', '5 seviye', '', 'muzikogretmeni/solfej.jpg'] } },
+    mo: [1, 'Sabit Do solfej dersi, ses açma egzersizleri.', 'Deşifre melodisi; söyleyişi puanladığını görmedik.', '5 seviye', '', 'muzikogretmeni/solfej.jpg'],
+    tg: [2, 'Solfej aracı.', 'Mikrofonla söyleme (denenmedi).', '3 oyun, 1 araç', '', 'tonegym/solfej.jpg'],
+    th: [2, 'Teori sayfaları.', 'Mikrofonla ses eşleme (denenmedi).', 'Söyleme oyunları', '', ''],
+    te: [1, 'Açıklama kısa.', 'Söyle, sonra kendin karşılaştır.', '3 sayfa', '', 'teoria/ss-ayar.jpg'] } },
   { g: 'Beceri ve kültür', k: 'calgi', ad: 'Çalgılar', u: {
     mu: [3, 'Ders yok.', 'Çalgıyı fotoğraftan ya da sesten tanıma.', '21 daire, 148 alıştırma', '2’den 12 şıkka; tek başına, kullanımda, toplulukta.', 'musicca/calgi.jpg'],
     hi: [3, 'Piyano ve kemana başlangıç, orkestra aileleri.', 'Çoğu çalgı dersinde dinlemeye bağlı tek soru.', '59 ders', 'Oturuştan eşlik kalıplarına.', 'herkesicinmuzik/il-keman-tini.jpg'],
     mi: [2, 'Makama göre akortlanan, çalınabilen çalgılar.', '“Bu ses hangi çalgı?” oyunu.', '14 sanal çalgı', '', 'mirasisaz/kanun.jpg'],
     mt: [1, 'Çalgı dersi yok.', 'Gitar, bas, mandolin, ukulele sapında nota ve akor.', '4 sap alıştırması, 8 çalgı', 'Tel ve perde sayısı seçiliyor.', 'musictheory/y-sap-akor.jpg'],
     ko: [2, 'Çalgı yazıları ve sıralı gitar kursu.', 'Bilgi testinde çalgı soruları.', '22 yazı, 67 gitar dersi', 'Gitar serisi tutuştan klasik parçalara.', 'konservatuvar/calgi.jpg'],
-    mo: [3, 'Çalgının sesi ve görseli bir arada.', 'Mini oyunlar.', '157 çalgı, 14 modül', '', 'muzikogretmeni/calgi.jpg'] } },
+    mo: [3, 'Çalgının sesi ve görseli bir arada.', 'Mini oyunlar.', '157 çalgı, 14 modül', '', 'muzikogretmeni/calgi.jpg'],
+    th: [1, 'Ses sayfaları.', 'Grup karışımında öne çıkan çalgıyı bulma.', 'Kurs dersi', '', 'theta/calgi.jpg'] } },
   { g: 'Beceri ve kültür', k: 'tarih', ad: 'Müzik tarihi ve tür', u: {
     se: [1, 'Üniversite ortak dersleri: Türk Müziği Kültürü, Halk Müziği Bilgisi.', 'Örnek cevapla kendini değerlendirme.', 'Yolun dışında, isteğe bağlı', '', ''],
     mu: [2, 'Ders yok.', 'Dinle, müzik türünü seç.', '9 daire, 44 alıştırma', '2’den 6 türe.', 'musicca/turler.jpg'],
     hi: [3, 'Kaynak belgeler ve canlandırmalar; Urmevî’den Türk Beşleri’ne.', 'Test yok.', '38 ders', 'Zaman sırasıyla yedi ünite.', 'herkesicinmuzik/il-tarih-urmevi.jpg'],
     mi: [2, 'Devirler zaman çizgisi ve üç boyutlu Meşkhâne.', '“Hangi eser?” kulak modu.', '243 bestekâr', 'En bilinen 20, 50, 100 eser.', 'mirasisaz/meskhane-oda.jpg'],
     ko: [2, 'Tarih ve bestekâr yazıları.', 'Bilgi testinde tarih ve bestekâr soruları.', '24 tarih, 56 bestekâr sayfası', '', 'konservatuvar/quiz.jpg'],
-    mo: [2, 'Türk müziği tarihi atlası, bestekâr yazıları.', 'Halk müziği bilgi yarışması.', '10–100 soruluk yarışma', '', 'muzikogretmeni/atlas.jpg'] } }
+    mo: [2, 'Türk müziği tarihi atlası, bestekâr yazıları.', 'Halk müziği bilgi yarışması.', '10–100 soruluk yarışma', '', 'muzikogretmeni/atlas.jpg'],
+    hk: [1, 'Şarkılar üzerinden.', 'Tarih sorusu yok.', 'Veritabanı', '', ''],
+    te: [2, 'Biçim dersleri ve eser analizleri.', 'Soru yok.', 'Yazılar', '', 'teoria/makale.jpg'],
+    dm: [2, 'Bestekâr biyografileri ve yazılar.', 'Soru yok.', '49 yazı', '', 'divanmakam/yazilar.jpg'] } }
 ];
 
 // Soru tipleri: KR_SIRA düzeninde 1 gördük, 0 görmedik
 const KR_TIP = [
-  ['Görerek tanıma', 'Portedeki notanın adını seç', '1111111'],
-  ['Görerek tanıma', 'Ada uyan porteyi seç', '1000000'],
-  ['Görerek tanıma', 'Klavyede yerini bul', '1110111'],
-  ['Görerek tanıma', 'Şemayı ya da cetveli oku', '1000000'],
-  ['Görerek tanıma', 'Çalgıyı görselinden tanı', '0100001'],
-  ['Bilgi ve akıl yürütme', 'Kavramı ya da terimi seç', '1010011'],
-  ['Bilgi ve akıl yürütme', 'Doğru mu, yanlış mı', '1100001'],
-  ['Bilgi ve akıl yürütme', 'Sınıflandır ve eşleştir', '1000000'],
-  ['Bilgi ve akıl yürütme', 'Hatayı ya da farkı bul', '1000000'],
-  ['Bilgi ve akıl yürütme', 'İpuçlarını aç, bul', '1000000'],
-  ['Kurma', 'Porteye yaz', '1110101'],
-  ['Kurma', 'Eksik olanı tamamla', '1110101'],
-  ['Kurma', 'Diziyi ya da kalıbı baştan kur', '1111101'],
-  ['Kulak', 'Dinle, adını seç', '1111111'],
-  ['Kulak', 'İki sesi karşılaştır', '1111001'],
-  ['Kulak', 'Dinle, doğru porteyi seç', '1010000'],
-  ['Kulak', 'Gerçek eserden soru', '1101000'],
-  ['Ritim', 'Dinle ve vur', '1101001'],
-  ['Ritim', 'Notaya bakarak vur', '1101000'],
-  ['Dikte', 'Ezgiyi yaz', '1010001'],
-  ['Dikte', 'Ritmi yaz', '1100011'],
-  ['İcra', 'Mikrofona söyle ya da çal', '0011010'],
-  ['İcra', 'Sanal klavyede ya da sapta çalarak cevapla', '1110101'],
-  ['Tur biçimi', 'Süreye karşı', '1101100']
+  ['Görerek tanıma', 'Portedeki notanın adını seç', '1111111110100'],
+  ['Görerek tanıma', 'Ada uyan porteyi seç', '1000000000000'],
+  ['Görerek tanıma', 'Klavyede yerini bul', '1110111110100'],
+  ['Görerek tanıma', 'Şemayı ya da cetveli oku', '1000000000000'],
+  ['Görerek tanıma', 'Çalgıyı görselinden tanı', '0100001000000'],
+  ['Bilgi ve akıl yürütme', 'Kavramı ya da terimi seç', '1010011010000'],
+  ['Bilgi ve akıl yürütme', 'Doğru mu, yanlış mı', '1100001000000'],
+  ['Bilgi ve akıl yürütme', 'Sınıflandır ve eşleştir', '1000000000000'],
+  ['Bilgi ve akıl yürütme', 'Hatayı ya da farkı bul', '1000000000000'],
+  ['Bilgi ve akıl yürütme', 'İpuçlarını aç, bul', '1000000000000'],
+  ['Kurma', 'Porteye yaz', '1110101000100'],
+  ['Kurma', 'Eksik olanı tamamla', '1110101011000'],
+  ['Kurma', 'Diziyi ya da kalıbı baştan kur', '1111101010100'],
+  ['Kulak', 'Dinle, adını seç', '1111111111110'],
+  ['Kulak', 'İki sesi karşılaştır', '1111001110000'],
+  ['Kulak', 'Dinle, doğru porteyi seç', '1010000010000'],
+  ['Kulak', 'Gerçek eserden soru', '1101000001000'],
+  ['Ritim', 'Dinle ve vur', '1101001110000'],
+  ['Ritim', 'Notaya bakarak vur', '1101000110000'],
+  ['Dikte', 'Ezgiyi yaz', '1010001000110'],
+  ['Dikte', 'Ritmi yaz', '1100011000100'],
+  ['İcra', 'Mikrofona söyle ya da çal', '0011010110000'],
+  ['İcra', 'Sanal klavyede ya da sapta çalarak cevapla', '1110101110100'],
+  ['Tur biçimi', 'Süreye karşı', '1101100011100']
 ];
 
 // Soru biçimlerinin açılır penceresi: [açıklama, {uygulama: [görsel, bu ekranda ne isteniyor]}]
@@ -1477,17 +1528,17 @@ const KR_TIP_G = [
     se: ['karsilastirma/st-porte-ad.jpg', 'Nota adı yerine perde adı seçiliyor.'], mu: ['musicca/solanahtari.jpg', 'Yedi şık var, yalnız çalışılan üçü açık.'],
     hi: ['herkesicinmuzik/nota.jpg', 'Harften sonra değiştirme işareti de seçiliyor.'], mi: ['mirasisaz/kulak-nota.jpg', 'Kulak eğitiminin içinde, sesle birlikte.'],
     mt: ['musictheory/al-nota.jpg', 'Yirmi bir şık, hepsi baştan açık.'], ko: ['konservatuvar/perde.jpg', 'Komalı işaretlerle perde adı; şıklar komşu perdeler.'],
-    mo: ['muzikogretmeni/oyun-avci.jpg', 'Oyun olarak: 90 saniyede notaları yakala.'] }],
+    mo: ['muzikogretmeni/oyun-avci.jpg', 'Oyun olarak: 90 saniyede notaları yakala.'], th: ['theta/nota-oku.jpg', 'Portedeki sesin solfej adı soruluyor.'], te: ['teoria/ii-soru.jpg', 'Portede okuma; burada iki notanın aralığı soruluyor.'] }],
   ['Bu kez ad verilir, dört yazımdan doğrusu seçilir.', { se: ['karsilastirma/st-ad-porte.jpg', 'Muhayyer’in dört porteden hangisi olduğu soruluyor.'] }],
   ['Nota ile piyano tuşu eşleştirilir.', {
     se: ['karsilastirma/st-klavye.jpg', 'Donanımın karar sesi klavyede bulunuyor.'], mu: ['musicca/il-yaz.jpg', 'Adı verilen notanın tuşuna basılıyor.'],
     hi: ['herkesicinmuzik/klavyesoru.jpg', 'Ters yönde: yanan tuşun adı soruluyor.'], mt: ['musictheory/al-klavye.jpg', 'Portedeki notanın tuşuna basılıyor.'],
-    ko: ['konservatuvar/al-dikte.jpg', 'Duyulan notanın tuşuna basılıyor.'], mo: ['muzikogretmeni/al-piyano.jpg', 'Adı verilen notanın tuşuna basılıyor.'] }],
+    ko: ['konservatuvar/al-dikte.jpg', 'Duyulan notanın tuşuna basılıyor.'], mo: ['muzikogretmeni/al-piyano.jpg', 'Adı verilen notanın tuşuna basılıyor.'], te: ['teoria/kne-soru.jpg', 'Duyulan notalar ekrandaki klavyeden giriliyor.'], th: ['theta/klavye.jpg', 'Ezgi klavyede ya da sapta çalınıyor.'] }],
   ['Cetvel, kalıp ya da çizim okunur; nota yoktur.', { se: ['karsilastirma/st-sema.jpg', 'Bakiyenin kaç koma olduğu kutucuklardan okunuyor.'] }],
   ['Fotoğraf ya da çizimdeki çalgının adı seçilir.', { mu: ['musicca/calgi.jpg', 'Beş çalgı adından biri seçiliyor.'], mo: ['muzikogretmeni/halat.jpg', 'Halat çekme oyununda, takım yarışı içinde.'] }],
   ['Kuram bilgisi yazılı şıklarla sorulur.', {
     se: ['karsilastirma/st-bilgi.jpg', 'Komanın simge harfi soruluyor.'], hi: ['herkesicinmuzik/il-ritim-test.jpg', 'Ders sonu testi; soru Türkçe ve İngilizce birlikte.'],
-    ko: ['konservatuvar/quiz-soru.jpg', 'On altı soruluk bilgi testinden.'], mo: ['muzikogretmeni/quiz.jpg', 'Ders sonu kısa testi.'] }],
+    ko: ['konservatuvar/quiz-soru.jpg', 'On altı soruluk bilgi testinden.'], mo: ['muzikogretmeni/quiz.jpg', 'Ders sonu kısa testi.'], th: ['theta/soru.jpg', 'Kurs sorusu: üç şıktan biri.'] }],
   ['Bir önermeye ya da örneğe iki seçenekle karşılık verilir.', {
     se: ['karsilastirma/st-dogru-yanlis.jpg', 'Yazılı önerme doğru mu, yanlış mı?'], mu: ['musicca/ileri-calgi.jpg', 'Trompet duyuluyor mu: evet ya da hayır.'],
     mo: ['karsilastirma/mo-dogru-yanlis.jpg', 'Yazılı önerme doğru mu, yanlış mı?'] }],
@@ -1501,38 +1552,38 @@ const KR_TIP_G = [
   ['Bir bölümü verilmiş örneğin boşluğu doldurulur.', {
     se: ['karsilastirma/st-gocur-kur.jpg', 'Göçürülmüş dörtlünün eksik notası yazılıyor.'], mu: ['musicca/gamporte.jpg', 'Gamın eksik notası; aralık sayıları üstte.'],
     hi: ['herkesicinmuzik/olcu.jpg', 'Ölçüdeki eksik süre seçiliyor.'], mt: ['musictheory/y-iskelet.jpg', 'Akorun notaları hazır, işaretler ekleniyor.'],
-    mo: ['muzikogretmeni/oyun-olcu.jpg', 'Ölçü süre taşlarıyla dolduruluyor.'] }],
+    mo: ['muzikogretmeni/oyun-olcu.jpg', 'Ölçü süre taşlarıyla dolduruluyor.'], hk: ['hooktheory/cc-soru.jpg', 'Yürüyüşteki boş akorlar dolduruluyor.'], th: ['theta/beslik.jpg', 'Beşliler çemberindeki boşluklar.'] }],
   ['Dizi, usul ya da kalıp parçalarından kurulur.', {
     se: ['karsilastirma/st-dizi-kur.jpg', 'Makam, alt ve üst parçası dizilerek kuruluyor.'], mu: ['musicca/y-iskelesiz.jpg', 'Yalnız ilk nota verili, gamın kalanı yazılıyor.'],
     mi: ['mirasisaz/oyun-kasnak.jpg', 'Usul, kasnağa düm ve tek koyarak kuruluyor.'], mt: ['musictheory/y-gam-kur.jpg', 'Gamın gereken işaretleri ekleniyor.'],
-    mo: ['muzikogretmeni/oyun-dizi.jpg', 'Majör dizinin yedi sesi sırayla seçiliyor.'] }],
+    mo: ['muzikogretmeni/oyun-dizi.jpg', 'Majör dizinin yedi sesi sırayla seçiliyor.'], te: ['teoria/sc.jpg', 'Dizi nota nota kuruluyor.'], th: ['theta/agac.jpg', 'Akorun sesleri klavyede aranıyor.'] }],
   ['Duyulan aralık, dizi ya da makamın adı seçilir.', {
     se: ['karsilastirma/st-makam-kulak.jpg', 'Duyulan dizinin makamı seçiliyor.'], mu: ['musicca/aralikkulak.jpg', 'Aralık; porte bilerek boş bırakılıyor.'],
     mi: ['mirasisaz/kulak-aralik.jpg', 'Bakiye, tanini ya da artık ikili.'], mt: ['musictheory/al-kulak-aralik.jpg', 'On üç aralığın hepsi baştan açık.'],
-    ko: ['konservatuvar/al-aralik.jpg', 'Aralık; cevaptan sonra notası görünüyor.'], mo: ['muzikogretmeni/isitme.jpg', 'İşitme stüdyosu: referans sesten sonra gelen nota.'] }],
+    ko: ['konservatuvar/al-aralik.jpg', 'Aralık; cevaptan sonra notası görünüyor.'], mo: ['muzikogretmeni/isitme.jpg', 'İşitme stüdyosu: referans sesten sonra gelen nota.'], tg: ['tonegym/soru.jpg', 'İki şık: hangi aralık?'], th: ['theta/oyun-damla.jpg', 'Damla düşmeden aralığı seç.'], hk: ['hooktheory/cc-soru.jpg', 'Duyulan akor seçenekleri.'], te: ['teoria/c3-soru.jpg', 'Akorun türü.'], td: ['tonedear/secim.jpg', 'Üç aralıkla başlıyor.'] }],
   ['İki ya da üç ses art arda çalınır, aradaki fark sorulur.', {
     se: ['karsilastirma/st-ince.jpg', 'İki beşlinin tek sesi 1 koma farklı.'], mu: ['musicca/sesperde.jpg', 'İki sesten hangisi daha tiz?'],
-    mi: ['mirasisaz/kulak-sent.jpg', 'Fark, doğru bildikçe küçülüyor.'], mo: ['muzikogretmeni/dinle.jpg', 'Ders testindeki ikinci soru.'] }],
+    mi: ['mirasisaz/kulak-sent.jpg', 'Fark, doğru bildikçe küçülüyor.'], mo: ['muzikogretmeni/dinle.jpg', 'Ders testindeki ikinci soru.'], th: ['theta/perde-kars.jpg', 'Hangi ses daha tiz?'] }],
   ['Duyulan ezginin yazımı porteler arasından bulunur.', { se: ['karsilastirma/st-hangisi-dikte.jpg', 'Hicaz dörtlüsünden iki kısa ezgi.'], hi: ['herkesicinmuzik/melodi.jpg', 'Duyulan ezgi iki yazımdan hangisi?'] }],
   ['Soru, alıştırma için üretilmiş sesle değil gerçek repertuvarla sorulur.', {
-    se: ['karsilastirma/st-eser.jpg', 'Gerçek bir seyir örneğinin son cümlesinden makam.'], mu: ['musicca/turler.jpg', 'Kayıttan müzik türü.'], mi: ['mirasisaz/kulak-eser.jpg', 'Ezgiden eserin adı.'] }],
+    se: ['karsilastirma/st-eser.jpg', 'Gerçek bir seyir örneğinin son cümlesinden makam.'], mu: ['musicca/turler.jpg', 'Kayıttan müzik türü.'], mi: ['mirasisaz/kulak-eser.jpg', 'Ezgiden eserin adı.'], hk: ['hooktheory/cc-daily.jpg', 'Günün bulmacası gerçek şarkıdan.'] }],
   ['Ritim dinlenir, sonra dokunarak tekrarlanır.', {
     se: ['karsilastirma/st-usul-vur.jpg', 'Usul iki elle, düm ve tek ayrı vuruluyor.'], mu: ['musicca/taklit.jpg', 'Dinle, sonra kutuya dokun.'],
     mi: ['mirasisaz/usulvur.jpg', 'Usul düm ve tek alanlarıyla vuruluyor.'], mo: ['muzikogretmeni/oyun-hafiza.jpg', 'Duyulan sıra dört vurmalıyla tekrarlanıyor.'] }],
   ['Önce dinlemeden, yazılı ritim okunarak vurulur.', {
     se: ['karsilastirma/st-desifre.jpg', 'İki ölçülük ritim; dinleme düğmesi yok.'], mu: ['musicca/ileri-swing.jpg', 'Yazılı ritim kutuya dokunarak vuruluyor.'],
     mi: ['mirasisaz/oyun-merdiven.jpg', 'Ritim basamakları; “Sen de vur” açılınca vuruluyor.'] }],
-  ['Duyulan ezgi notaya alınır.', { se: ['karsilastirma/st-ezgi-dikte.jpg', 'İlk ses verili, kalanı porteye yazılıyor.'], hi: ['herkesicinmuzik/dikte.jpg', 'İlk nota verili, kalanı oklarla yazılıyor.'], mo: ['muzikogretmeni/dikte.jpg', 'Üç notalık ezgi, düğmelerle yazılıyor.'] }],
+  ['Duyulan ezgi notaya alınır.', { se: ['karsilastirma/st-ezgi-dikte.jpg', 'İlk ses verili, kalanı porteye yazılıyor.'], hi: ['herkesicinmuzik/dikte.jpg', 'İlk nota verili, kalanı oklarla yazılıyor.'], mo: ['muzikogretmeni/dikte.jpg', 'Üç notalık ezgi, düğmelerle yazılıyor.'], te: ['teoria/md-soru.jpg', 'Ölçü ve ilk nota verili.'], td: ['tonedear/dikte.jpg', 'Notalar derece olarak seçiliyor.'] }],
   ['Duyulan ritim süre değerleriyle yazılır.', {
     se: ['karsilastirma/st-tartim-dikte.jpg', 'Vuruşlar şehir adlarıyla diziliyor.'], mu: ['musicca/dikte.jpg', 'Süre ve sus düğmeleriyle yazılıyor.'],
-    ko: ['konservatuvar/al-ritim.jpg', 'Sonuç ekranı: seçilen ve doğru kalıp yan yana.'], mo: ['muzikogretmeni/ritim-isitme.jpg', 'Kalıp kartlarıyla; “Dikte” düğmesi ortada.'] }],
+    ko: ['konservatuvar/al-ritim.jpg', 'Sonuç ekranı: seçilen ve doğru kalıp yan yana.'], mo: ['muzikogretmeni/ritim-isitme.jpg', 'Kalıp kartlarıyla; “Dikte” düğmesi ortada.'], te: ['teoria/rd-soru.jpg', 'Ritim değerleriyle yazılıyor.'] }],
   ['Cevap sesle verilir, uygulama perdeyi dinler.', { hi: ['herkesicinmuzik/il-keman-akort.jpg', 'Kemanın açık teli mikrofona çalınıyor.'], mi: ['mirasisaz/y-calis.jpg', 'Dizi söyleniyor ya da perde tutuluyor.'], ko: ['konservatuvar/al-ezgi.jpg', 'Ezgi dinlenip söylenerek tekrarlanıyor.'] }],
   ['Cevap ekrandaki çalgıya dokunarak verilir.', {
     se: ['karsilastirma/st-klavye.jpg', 'Tek tuşa dokunuluyor.'], mu: ['musicca/gampiyano.jpg', 'Gam piyanoda tamamlanıyor.'],
     mt: ['musictheory/al-kulak-klavye.jpg', 'Duyulan ses klavyede bulunuyor.'], mo: ['muzikogretmeni/al-piyano.jpg', 'Tek tuşa dokunuluyor.'] }],
   ['Soru başına ya da tur boyunca süre işler.', {
     se: ['karsilastirma/st-sureli.jpg', 'Üniteyi altınlama turu: üstteki çubuk azalıyor.'], mu: ['musicca/sureli.jpg', 'Özet turu: iki dakikada on nota.'],
-    mi: ['mirasisaz/kulak-hizli.jpg', 'Hızlı test, sağ üstte süre.'], mt: ['musictheory/meydan.jpg', 'Süre sınırı ayarlardan açılıyor.'] }]
+    mi: ['mirasisaz/kulak-hizli.jpg', 'Hızlı test, sağ üstte süre.'], mt: ['musictheory/meydan.jpg', 'Süre sınırı ayarlardan açılıyor.'], hk: ['hooktheory/cc-rush.jpg', 'Süreye karşı kip.'] }]
 ];
 
 // İçerik dağılımı. birim: neyin sayıldığı
@@ -1544,7 +1595,8 @@ const KR_PAY = {
   mi: { birim: 'ders adımı', d: [11, 61, 12, 0, 0, 0, 0, 0, 0, 0], not: 'Yalnız 20 derslik yol; arşiv ve araçlar sayılmadı.' },
   mt: { birim: 'ders satırı', d: [0, 0, 0, 49, 99, 112, 620, 158, 0, 0] },
   ko: { birim: 'etiketli sayfa', d: [0, 39, 12, 0, 18, 0, 0, 0, 167, 199], not: 'Sitenin etiket sayaçlarından; bir sayfa birden çok etikette olabilir. Alıştırmalar bu sayaçlarda yok.' },
-  mo: null
+  mo: null,
+  tg: null, th: null, hk: null, te: null, td: null, dm: null
 };
 
 // Okumadan, rastgele işaretleyerek geçme olasılığı (%)
@@ -1555,40 +1607,46 @@ const KR_TAHMIN = [
   ['mu', 100, 'Yanlışta aynı soru yeniden deneniyor; tur er geç bitiyor.'],
   ['hi', 100, 'Ders testinde yanlış şık yeniden deneniyor; derslerin çoğunda test yok.'],
   ['mt', null, 'Geçme ölçütü yok; yalnız yüzde tutuluyor.'],
-  ['ko', null, 'Geçme ölçütü yok; bilgi testinde 16 sorudan ortalama 4’ü şansla bilinir.']
+  ['ko', null, 'Geçme ölçütü yok; bilgi testinde 16 sorudan ortalama 4’ü şansla bilinir.'],
+  ['tg', 0.6, 'Oyunun 1. seviyesi: 12 aşama, 3 can, iki şık varsayımıyla. Şık sayısı artınca daha da düşüyor.'],
+  ['th', 1.8, 'Kurs dersi: 6 soru, 3 şık, en az %80, yani 5 doğru.'],
+  ['hk', null, 'Geçme eşiği yazmıyor; 9 doğruda yıldız aldık, 5 doğruda alamadık.'],
+  ['te', null, 'Geçme ölçütü yok; yalnız puan ve rapor.'],
+  ['td', null, 'Geçme sınavı yok; yanlış çok ağır bastığı için rastgele seçerek seviye atlamak pratikte olmuyor.'],
+  ['dm', null, 'Soru yok.']
 ];
 
 const KR_SAYI = [
-  ['Birim', ['68 ünite', '205 daire', '404 ders', '20 ders', '39 ders', '635 sayfa', '29 ders']],
-  ['Soru ya da alıştırma', ['3.044 yol sorusu', '1.146 alıştırma', '36 alıştırma türü', '7 kulak modu, 9 oyun', '25 alıştırma', '6 alıştırma, 1 bilgi testi', '40 tür, 32 oyun, 1.194 test sorusu']],
-  ['Bir turda', ['çoğunlukla 8 soru', '3–10 doğru', '4–20 soru', '5 soru', 'sınırsız', 'sınırsız; test 16', 'seçilebilir']],
-  ['Şık sayısı', ['%86 dört şık', '2–21', '5–7 (nota)', '3–8', '9–21', '4', '4']],
-  ['Soruya konu olan makam', ['19, ayrıca 5 şed', '0', '0', '28', '0', '12', 'yalnız giriş']],
-  ['Usul', ['20', '0', '0', '66', '0', '10', '4']],
-  ['Perde', ['48', '0', '0', 'görmedik', '0', '53', '6']],
-  ['Araç', ['11', '12', '3', '26', '9', 'sayılmadı', 'sayılmadı']],
-  ['Sanal çalgı', ['0', '10', '2', '14', '1', '1', '1, ayrıca 7 vurmalı']],
-  ['Sözlük', ['26 terim', '1.000+', 'görmedik', '523', 'görmedik', 'var, sayılmadı', 'var, sayılmadı']],
-  ['Can ya da kalp', ['3–5', 'yok', 'yok', 'görmedik', 'yok', 'yok', 'yok']],
-  ['İnceleme süresi', ['kod ve rehber', '55 dk ve önceki turlar', '4 saatlik turun parçası', 'yaklaşık 1 saat', 'yaklaşık 1 saat', 'yaklaşık 1 saat', 'yaklaşık 40 dk']]
+  ['Birim', ['68 ünite', '205 daire', '404 ders', '20 ders', '39 ders', '635 sayfa', '29 ders', '18 oyun', '29 kurs', '6 akor dünyası', '64 alıştırma', '8 alıştırma', '46.298 nota kaydı']],
+  ['Soru ya da alıştırma', ['3.044 yol sorusu', '1.146 alıştırma', '36 alıştırma türü', '7 kulak modu, 9 oyun', '25 alıştırma', '6 alıştırma, 1 bilgi testi', '40 tür, 32 oyun, 1.194 test sorusu', '18 oyun, 6 ısınma, 4 test', '20 seviyeli oyunlar, 31 teori sayfası', '41 kitap alıştırması, akor oyunu', '64 alıştırma', '8 alıştırma', 'soru yok']],
+  ['Bir turda', ['çoğunlukla 8 soru', '3–10 doğru', '4–20 soru', '5 soru', 'sınırsız', 'sınırsız; test 16', 'seçilebilir', '12 aşama', '4–6 soru (kurs)', '10 bulmaca', 'seçilebilir', 'sınırsız', 'yok']],
+  ['Şık sayısı', ['%86 dört şık', '2–21', '5–7 (nota)', '3–8', '9–21', '4', '4', '2–3 (1. seviye)', '2–3 (kurs başı)', '2 (1. seviye)', 'ayara göre', '3’ten başlar', 'yok']],
+  ['Soruya konu olan makam', ['19, ayrıca 5 şed', '0', '0', '28', '0', '12', 'yalnız giriş', '0', '0', '0', '0', '0', '311 madde, örnekler boş']],
+  ['Usul', ['20', '0', '0', '66', '0', '10', '4', '0', '0', '0', '0', '0', '364 madde, örnekler boş']],
+  ['Perde', ['48', '0', '0', 'görmedik', '0', '53', '6', '0', '0', '0', '0', '0', 'görmedik']],
+  ['Araç', ['11', '12', '3', '26', '9', 'sayılmadı', 'sayılmadı', '10', 'görmedik', 'Hookpad ve başvuru sayfaları', 'görmedik', '0', 'süzme paneli']],
+  ['Sanal çalgı', ['0', '10', '2', '14', '1', '1', '1, ayrıca 7 vurmalı', '1 sanal piyano', 'cevap klavyesi ve gitar', 'klavye ve gitar gösterimi', 'cevap klavyesi', '0', '0']],
+  ['Sözlük', ['26 terim', '1.000+', 'görmedik', '523', 'görmedik', 'var, sayılmadı', 'var, sayılmadı', 'görmedik', '31 sayfa', 'görmedik', 'alfabetik sözlük', 'yok', '7.519 madde']],
+  ['Can ya da kalp', ['3–5', 'yok', 'yok', 'görmedik', 'yok', 'yok', 'yok', '3', 'oyunlarda can', '2–3 (yıldıza göre)', 'yok', 'yok', 'yok']],
+  ['İnceleme süresi', ['kod ve rehber', '55 dk ve önceki turlar', '4 saatlik turun parçası', 'yaklaşık 1 saat', 'yaklaşık 1 saat', 'yaklaşık 1 saat', 'yaklaşık 40 dk', '1 saatten az', 'yaklaşık 50 dk ve oyun kodu', 'yaklaşık 30 dk', 'yaklaşık 30 dk', 'yaklaşık 20 dk', 'yaklaşık 10 dk']]
 ];
 
 // Aynı an, farklı uygulama: [görsel, açıklama] ya da metin (ekran yok)
 const KR_EKRAN = [
-  ['Ana ekran', { se: ['karsilastirma/se-yol.jpg', 'Dokuz dal, üstte ünvan ve sıradaki hedef'], mu: ['musicca/hub.jpg', 'Sekiz konu, üç grupta'], hi: ['herkesicinmuzik/pano.jpg', 'Seviye, günlük hedef, görevler, kaldığın yer'], mi: ['mirasisaz/ana.jpg', 'Arama kutusu ve makam dairesi'], mt: ['musictheory/dersler.jpg', 'Doğrudan ders listesi'], ko: ['konservatuvar/ana.jpg', 'Sekiz hızlı erişim kutusu ve son yazılar'], mo: ['muzikogretmeni/ana.jpg', 'Hızlı nota testi ana sayfada'] }],
-  ['Konu anlatımı', { se: ['karsilastirma/se-ders.jpg', 'Kısa kart, altı noktalı terimler sözlüğe açılıyor'], mu: 'Musicca’da konu anlatımı görmedik; bilgi alıştırma içindeki ipucunda.', hi: ['herkesicinmuzik/il-aralik-uclu.jpg', 'Porte ve sayma şeması aynı kartta'], mi: ['mirasisaz/koma.jpg', 'Terimi oku, aracı dene: adım listesi'], mt: ['musictheory/ders-aralik.jpg', 'Cümle ilerledikçe klavyede yarım sesler sayılıyor'], ko: ['konservatuvar/usul-yazi.jpg', 'Blog yazısı ve usul dizeği'], mo: ['muzikogretmeni/anim.jpg', 'Adım adım oynatılan kavram animasyonu'] }],
-  ['Nota sorusu', { se: ['karsilastirma/se-porte-ad.jpg', 'Notanın perde adı soruluyor, ilk turda ipucu var'], mu: ['musicca/solanahtari.jpg', 'Yedi şık görünüyor, yalnız üçü açık'], hi: ['herkesicinmuzik/nota.jpg', 'Beş nota adı, ayrıca arıza seçimi'], mi: ['mirasisaz/kulak-nota.jpg', 'Dört düzey sekmesi üstte'], mt: ['musictheory/al-nota.jpg', '21 şıkkın hepsi açık'], ko: ['konservatuvar/perde.jpg', 'Zor düzeyde birbirine komşu perdeler'], mo: ['muzikogretmeni/al-porte.jpg', 'Seçmek yerine porteye yerleştirme'] }],
-  ['Yanlış cevap', { se: ['karsilastirma/se-hata.jpg', 'Doğrusu ve nedenini anlatan öğretici kart'], mu: ['musicca/y-porte-yanlis.jpg', 'Yalnız hatalı nota kırmızı; ötekiler yerinde kalıyor'], hi: ['herkesicinmuzik/yanlis.jpg', 'Doğru nota ile seninki yan yana'], mi: ['mirasisaz/y-kasnak-ipucu.jpg', 'Yanlış dilimler kırmızı, tek bir ipucu'], mt: ['musictheory/y-reveal.jpg', 'Cevabı göster denince doğrusu yeşil'], ko: ['konservatuvar/makam-cevap.jpg', 'Makamın yapısı, kararı ve perdeleri açılıyor'], mo: ['muzikogretmeni/sinav-rapor.jpg', 'Test sonunda yanlışların açıklaması'] }],
-  ['Kulak sorusu', { se: ['karsilastirma/se-makam-kulak.jpg', 'Diziyi ve karar sesini ayrı ayrı dinle'], mu: ['musicca/aralikkulak.jpg', 'Porte boş, iki şık açık'], hi: ['herkesicinmuzik/melodi.jpg', 'Duyduğun ezgiyi porteden seç'], mi: ['mirasisaz/kulak-seyir.jpg', 'Kısa bir seyir hangi makamın?'], mt: ['musictheory/al-kulak-aralik.jpg', 'Bütün aralıklar aynı anda açık'], ko: ['konservatuvar/makam.jpg', 'Seyir, karar sesi ve dizi ayrı düğmelerde'], mo: ['muzikogretmeni/isitme.jpg', 'Altı işitme modu'] }],
-  ['Ritim ve usul', { se: ['karsilastirma/se-usul-vur.jpg', 'Sağ ve sol el ayrı vuruluyor'], mu: ['musicca/taklit.jpg', 'Dinle, sonra kutuya vur'], hi: ['herkesicinmuzik/il-ritim-konusma.jpg', 'Konuşma ritminden giriş'], mi: ['mirasisaz/usulvur.jpg', 'Düm ve tek için iki alan, gecikme ayarı'], mt: ['musictheory/y-d-aksak.jpg', 'Aksak ölçü yalnız anlatılıyor'], ko: ['konservatuvar/al-ritim.jpg', 'Vuruş vuruş, seçtiğin ve doğrusu'], mo: ['muzikogretmeni/ritim-atolye.jpg', 'Izgara ve zamanlama ölçümü'] }],
-  ['Makam', { se: ['karsilastirma/se-kimlik.jpg', 'Beşli ve dörtlü ayrı renkte; makamı bul'], mu: 'Musicca’da makam yok.', hi: ['herkesicinmuzik/il-makam-rast.jpg', 'Koma değerli Rast şeması'], mi: ['mirasisaz/makam.jpg', 'Çıkıcı ve inici dinlenen dizi'], mt: 'musictheory.net’te makam yok.', ko: ['konservatuvar/mahur-kart.jpg', 'Cevap kartı. Mahur’a “çıkıcı” diyor, sitenin kendi yazısı “inici” diyor'], mo: ['muzikogretmeni/tm-atolye.jpg', 'Türk müziği atölyesi ve şeffaflık notu'] }],
-  ['İlerleme ve ödül', { se: ['karsilastirma/se-profil.jpg', 'Meşk İcazetnamesi: ünvan, yıldız, kart, gün serisi'], mu: ['musicca/basarim.jpg', 'Seviyeli başarım rozetleri'], hi: ['herkesicinmuzik/profil.jpg', 'Ders, alıştırma, doğruluk ve seri'], mi: ['mirasisaz/y-yol-ilerleme.jpg', 'Her dersin altında adım noktaları'], mt: ['musictheory/y-rapor.jpg', 'Ödül yok; ayarları da yazan skor raporu'], ko: ['konservatuvar/panel.jpg', 'Başarı yüzdesi ve araç araç döküm'], mo: ['muzikogretmeni/ist-rozet.jpg', 'Güçlü konular, tekrar önerisi, rozetler'] }],
-  ['Araçlar', { se: ['karsilastirma/se-koma-dairesi.jpg', 'Makam dizisi 53 komalık çemberde'], mu: ['musicca/araclar.jpg', 'On iki araç'], hi: ['herkesicinmuzik/gitar.jpg', 'Gitar sapında gamlar'], mi: ['mirasisaz/arac-komadaire.jpg', 'Seyir’dekine çok yakın bir koma dairesi'], mt: ['musictheory/y-hesap.jpg', 'Aralık hesaplayıcı'], ko: ['konservatuvar/usul.jpg', 'Usul aracı: iki çizgili dizek'], mo: ['muzikogretmeni/nota-yazma.jpg', 'Nota yazma stüdyosu'] }]
+  ['Ana ekran', { se: ['karsilastirma/se-yol.jpg', 'Dokuz dal, üstte ünvan ve sıradaki hedef'], mu: ['musicca/hub.jpg', 'Sekiz konu, üç grupta'], hi: ['herkesicinmuzik/pano.jpg', 'Seviye, günlük hedef, görevler, kaldığın yer'], mi: ['mirasisaz/ana.jpg', 'Arama kutusu ve makam dairesi'], mt: ['musictheory/dersler.jpg', 'Doğrudan ders listesi'], ko: ['konservatuvar/ana.jpg', 'Sekiz hızlı erişim kutusu ve son yazılar'], mo: ['muzikogretmeni/ana.jpg', 'Hızlı nota testi ana sayfada'], tg: ['tonegym/oyunlar.jpg', 'Oyun listesi ve günün antrenmanı'], th: ['theta/ana.jpg', 'Kurs aileleri'], hk: ['hooktheory/cc-ana.jpg', 'Kulak oyunu girişi'], te: ['teoria/liste.jpg', 'İki sütunlu alıştırma listesi'], td: ['tonedear/ana.jpg', 'Sekiz alıştırma'], dm: ['divanmakam/ana.jpg', 'Son eklenen eserler'] }],
+  ['Konu anlatımı', { se: ['karsilastirma/se-ders.jpg', 'Kısa kart, altı noktalı terimler sözlüğe açılıyor'], mu: 'Musicca’da konu anlatımı görmedik; bilgi alıştırma içindeki ipucunda.', hi: ['herkesicinmuzik/il-aralik-uclu.jpg', 'Porte ve sayma şeması aynı kartta'], mi: ['mirasisaz/koma.jpg', 'Terimi oku, aracı dene: adım listesi'], mt: ['musictheory/ders-aralik.jpg', 'Cümle ilerledikçe klavyede yarım sesler sayılıyor'], ko: ['konservatuvar/usul-yazi.jpg', 'Blog yazısı ve usul dizeği'], mo: ['muzikogretmeni/anim.jpg', 'Adım adım oynatılan kavram animasyonu'], tg: ['tonegym/nota.jpg', 'Kısa sayfa, çalınabilir örnek'], th: ['theta/kategoriler.jpg', 'Beceri alanlarına ayrılmış içerik'], hk: ['hooktheory/yedi-akor.jpg', 'Porte, blok ve klavye birlikte'], te: ['teoria/tut.jpg', 'Ders başlıkları'], td: 'TonedEar’da konu anlatımı yok.', dm: 'DîvânMakam’da ders yok; yazılar var.' }],
+  ['Nota sorusu', { se: ['karsilastirma/se-porte-ad.jpg', 'Notanın perde adı soruluyor, ilk turda ipucu var'], mu: ['musicca/solanahtari.jpg', 'Yedi şık görünüyor, yalnız üçü açık'], hi: ['herkesicinmuzik/nota.jpg', 'Beş nota adı, ayrıca arıza seçimi'], mi: ['mirasisaz/kulak-nota.jpg', 'Dört düzey sekmesi üstte'], mt: ['musictheory/al-nota.jpg', '21 şıkkın hepsi açık'], ko: ['konservatuvar/perde.jpg', 'Zor düzeyde birbirine komşu perdeler'], mo: ['muzikogretmeni/al-porte.jpg', 'Seçmek yerine porteye yerleştirme'], tg: 'ToneGym’in nota oyunlarını oynamadık.', th: ['theta/nota-oku.jpg', 'Solfej adı soruluyor'], hk: 'Nota okuma sorusu görmedik.', te: ['teoria/ii-soru.jpg', 'Porteden aralık okuma'], td: 'Nota okuma sorusu yok.', dm: 'Soru yok.' }],
+  ['Yanlış cevap', { se: ['karsilastirma/se-hata.jpg', 'Doğrusu ve nedenini anlatan öğretici kart'], mu: ['musicca/y-porte-yanlis.jpg', 'Yalnız hatalı nota kırmızı; ötekiler yerinde kalıyor'], hi: ['herkesicinmuzik/yanlis.jpg', 'Doğru nota ile seninki yan yana'], mi: ['mirasisaz/y-kasnak-ipucu.jpg', 'Yanlış dilimler kırmızı, tek bir ipucu'], mt: ['musictheory/y-reveal.jpg', 'Cevabı göster denince doğrusu yeşil'], ko: ['konservatuvar/makam-cevap.jpg', 'Makamın yapısı, kararı ve perdeleri açılıyor'], mo: ['muzikogretmeni/sinav-rapor.jpg', 'Test sonunda yanlışların açıklaması'], tg: ['tonegym/yanlis.jpg', 'Porte ve aralığın adı'], th: ['theta/yanlis.jpg', 'Doğrusu, porte, tekrar dinle'], hk: ['hooktheory/cc-yanlis.jpg', 'Kırmızı çarpı, Solution'], te: ['teoria/ie-yanlis.jpg', 'Çarpı ve doğrusu portede'], td: ['tonedear/yanlis.jpg', 'Seçilen kırmızı, soru kalıyor'], dm: 'Soru yok.' }],
+  ['Kulak sorusu', { se: ['karsilastirma/se-makam-kulak.jpg', 'Diziyi ve karar sesini ayrı ayrı dinle'], mu: ['musicca/aralikkulak.jpg', 'Porte boş, iki şık açık'], hi: ['herkesicinmuzik/melodi.jpg', 'Duyduğun ezgiyi porteden seç'], mi: ['mirasisaz/kulak-seyir.jpg', 'Kısa bir seyir hangi makamın?'], mt: ['musictheory/al-kulak-aralik.jpg', 'Bütün aralıklar aynı anda açık'], ko: ['konservatuvar/makam.jpg', 'Seyir, karar sesi ve dizi ayrı düğmelerde'], mo: ['muzikogretmeni/isitme.jpg', 'Altı işitme modu'], tg: ['tonegym/soru.jpg', 'İki şıklı aralık'], th: ['theta/soru.jpg', 'Referans sesler, sonra tek ses'], hk: ['hooktheory/cc-soru.jpg', 'Yürüyüşte eksik akor'], te: ['teoria/ie-soru.jpg', 'İlk ses portede'], td: ['tonedear/secim.jpg', 'Üç aralıkla başlangıç'], dm: 'Soru yok.' }],
+  ['Ritim ve usul', { se: ['karsilastirma/se-usul-vur.jpg', 'Sağ ve sol el ayrı vuruluyor'], mu: ['musicca/taklit.jpg', 'Dinle, sonra kutuya vur'], hi: ['herkesicinmuzik/il-ritim-konusma.jpg', 'Konuşma ritminden giriş'], mi: ['mirasisaz/usulvur.jpg', 'Düm ve tek için iki alan, gecikme ayarı'], mt: ['musictheory/y-d-aksak.jpg', 'Aksak ölçü yalnız anlatılıyor'], ko: ['konservatuvar/al-ritim.jpg', 'Vuruş vuruş, seçtiğin ve doğrusu'], mo: ['muzikogretmeni/ritim-atolye.jpg', 'Izgara ve zamanlama ölçümü'], tg: ['tonegym/isinma-ritim.jpg', 'Oku ve vur'], th: ['theta/ritim.jpg', 'Üç kalıptan biri'], hk: 'Ritim sorusu görmedik.', te: ['teoria/rd-soru.jpg', 'Ritim diktesi'], td: 'Ritim yok.', dm: 'Yalnız usul maddeleri.' }],
+  ['Makam', { se: ['karsilastirma/se-kimlik.jpg', 'Beşli ve dörtlü ayrı renkte; makamı bul'], mu: 'Musicca’da makam yok.', hi: ['herkesicinmuzik/il-makam-rast.jpg', 'Koma değerli Rast şeması'], mi: ['mirasisaz/makam.jpg', 'Çıkıcı ve inici dinlenen dizi'], mt: 'musictheory.net’te makam yok.', ko: ['konservatuvar/mahur-kart.jpg', 'Cevap kartı. Mahur’a “çıkıcı” diyor, sitenin kendi yazısı “inici” diyor'], mo: ['muzikogretmeni/tm-atolye.jpg', 'Türk müziği atölyesi ve şeffaflık notu'], tg: 'ToneGym’de makam yok.', th: 'Theta’da makam yok.', hk: 'Hooktheory’de makam yok.', te: 'teoría’da makam yok.', td: 'TonedEar’da makam yok.', dm: ['divanmakam/hicaz.jpg', 'Hicaz makamında 4.794 kayıt'] }],
+  ['İlerleme ve ödül', { se: ['karsilastirma/se-profil.jpg', 'Meşk İcazetnamesi: ünvan, yıldız, kart, gün serisi'], mu: ['musicca/basarim.jpg', 'Seviyeli başarım rozetleri'], hi: ['herkesicinmuzik/profil.jpg', 'Ders, alıştırma, doğruluk ve seri'], mi: ['mirasisaz/y-yol-ilerleme.jpg', 'Her dersin altında adım noktaları'], mt: ['musictheory/y-rapor.jpg', 'Ödül yok; ayarları da yazan skor raporu'], ko: ['konservatuvar/panel.jpg', 'Başarı yüzdesi ve araç araç döküm'], mo: ['muzikogretmeni/ist-rozet.jpg', 'Güçlü konular, tekrar önerisi, rozetler'], tg: ['tonegym/sonuc.jpg', 'Puan ve kişisel en iyi'], th: ['theta/unite.jpg', 'Ders satırında doğruluk ve puan'], hk: ['hooktheory/cc-hedef.jpg', 'Haftalık hedef'], te: ['teoria/ie-skor.jpg', 'Skor raporu'], td: ['tonedear/rapor.jpg', 'Tur sonu dökümü'], dm: 'Öğrenme kaydı yok.' }],
+  ['Araçlar', { se: ['karsilastirma/se-koma-dairesi.jpg', 'Makam dizisi 53 komalık çemberde'], mu: ['musicca/araclar.jpg', 'On iki araç'], hi: ['herkesicinmuzik/gitar.jpg', 'Gitar sapında gamlar'], mi: ['mirasisaz/arac-komadaire.jpg', 'Seyir’dekine çok yakın bir koma dairesi'], mt: ['musictheory/y-hesap.jpg', 'Aralık hesaplayıcı'], ko: ['konservatuvar/usul.jpg', 'Usul aracı: iki çizgili dizek'], mo: ['muzikogretmeni/nota-yazma.jpg', 'Nota yazma stüdyosu'], tg: ['tonegym/araclar.jpg', 'Araçlar sayfası'], th: 'Ayrı araç sayfası görmedik.', hk: ['hooktheory/trend.jpg', 'Akor eğilimleri'], te: ['teoria/ref.jpg', 'Sözlük'], td: 'Araç yok.', dm: ['divanmakam/arsiv.jpg', 'Nota süzme paneli'] }]
 ];
 
   const kok = document.getElementById('s-karsilastirma'), $ = id => document.getElementById(id), S = KR_SIRA, U = KR_UYG;
   const e = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const boyut = {"herkesicinmuzik/aralik.jpg":[1272,931],"herkesicinmuzik/ders.jpg":[1272,931],"herkesicinmuzik/dikte.jpg":[1272,931],"herkesicinmuzik/gitar.jpg":[1272,931],"herkesicinmuzik/il-akor-ders.jpg":[502,355],"herkesicinmuzik/il-aralik-uclu.jpg":[644,466],"herkesicinmuzik/il-doku-katman.jpg":[825,730],"herkesicinmuzik/il-keman-akort.jpg":[837,786],"herkesicinmuzik/il-keman-tini.jpg":[502,472],"herkesicinmuzik/il-makam-rast.jpg":[825,725],"herkesicinmuzik/il-ritim-konusma.jpg":[1288,931],"herkesicinmuzik/il-ritim-test.jpg":[1288,931],"herkesicinmuzik/il-tarih-urmevi.jpg":[502,494],"herkesicinmuzik/klavyesoru.jpg":[1272,931],"herkesicinmuzik/melodi.jpg":[1272,931],"herkesicinmuzik/nota.jpg":[1272,931],"herkesicinmuzik/olcu.jpg":[1272,931],"herkesicinmuzik/pano.jpg":[1272,931],"herkesicinmuzik/profil.jpg":[1272,931],"herkesicinmuzik/yanlis.jpg":[1272,931],"herkesicinmuzik/yol.jpg":[1272,931],"karsilastirma/mo-dogru-yanlis.jpg":[598,153],"karsilastirma/se-cember.jpg":[585,1200],"karsilastirma/se-ders.jpg":[585,1200],"karsilastirma/se-dinle-tanis.jpg":[585,1200],"karsilastirma/se-donanim.jpg":[585,1200],"karsilastirma/se-ezgi-dikte.jpg":[585,1200],"karsilastirma/se-formlar.jpg":[585,1200],"karsilastirma/se-gocur-kur.jpg":[585,1200],"karsilastirma/se-hata.jpg":[585,1200],"karsilastirma/se-hesapla.jpg":[585,1200],"karsilastirma/se-isaret.jpg":[585,1200],"karsilastirma/se-kimlik.jpg":[585,1200],"karsilastirma/se-koma-dairesi.jpg":[585,1200],"karsilastirma/se-makam-kulak.jpg":[585,1200],"karsilastirma/se-porte-ad.jpg":[585,1200],"karsilastirma/se-profil.jpg":[585,1200],"karsilastirma/se-tartim-dikte.jpg":[585,1200],"karsilastirma/se-usul-vur.jpg":[585,1200],"karsilastirma/se-yol.jpg":[585,1200],"karsilastirma/st-ad-porte.jpg":[585,612],"karsilastirma/st-ben-kimim.jpg":[585,647],"karsilastirma/st-bilgi.jpg":[585,552],"karsilastirma/st-desifre.jpg":[585,895],"karsilastirma/st-dizi-kur.jpg":[585,1103],"karsilastirma/st-dogru-yanlis.jpg":[585,520],"karsilastirma/st-eser.jpg":[585,550],"karsilastirma/st-ezgi-dikte.jpg":[585,828],"karsilastirma/st-gocur-kur.jpg":[585,1096],"karsilastirma/st-hangisi-dikte.jpg":[585,708],"karsilastirma/st-hata-bul.jpg":[585,691],"karsilastirma/st-ince.jpg":[585,642],"karsilastirma/st-klavye.jpg":[585,757],"karsilastirma/st-makam-kulak.jpg":[585,555],"karsilastirma/st-porte-ad.jpg":[585,705],"karsilastirma/st-porteye-yaz.jpg":[585,750],"karsilastirma/st-sema.jpg":[585,549],"karsilastirma/st-sinif.jpg":[585,796],"karsilastirma/st-sureli.jpg":[585,787],"karsilastirma/st-tartim-dikte.jpg":[585,700],"karsilastirma/st-usul-vur.jpg":[585,1000],"konservatuvar/al-aralik.jpg":[718,597],"konservatuvar/al-dikte.jpg":[718,597],"konservatuvar/al-ezgi.jpg":[718,629],"konservatuvar/al-ritim.jpg":[738,550],"konservatuvar/ana.jpg":[1290,888],"konservatuvar/arac-akor.jpg":[772,478],"konservatuvar/arac-gam.jpg":[772,478],"konservatuvar/calgi.jpg":[1080,783],"konservatuvar/mahur-kart.jpg":[718,612],"konservatuvar/makam-cevap.jpg":[718,642],"konservatuvar/makam.jpg":[730,629],"konservatuvar/panel.jpg":[718,685],"konservatuvar/perde.jpg":[740,760],"konservatuvar/quiz-soru.jpg":[772,478],"konservatuvar/quiz.jpg":[772,478],"konservatuvar/sinav.jpg":[738,704],"konservatuvar/temel.jpg":[772,478],"konservatuvar/usul-yazi.jpg":[738,767],"konservatuvar/usul.jpg":[728,605],"mirasisaz/ana.jpg":[1272,931],"mirasisaz/arac-aralikornek.jpg":[772,456],"mirasisaz/arac-cesni.jpg":[772,456],"mirasisaz/arac-gocurme.jpg":[772,456],"mirasisaz/arac-komadaire.jpg":[772,456],"mirasisaz/arac-perde.jpg":[772,456],"mirasisaz/formlar.jpg":[643,379],"mirasisaz/kanun.jpg":[1272,931],"mirasisaz/koma.jpg":[1272,931],"mirasisaz/kulak-aralik.jpg":[772,456],"mirasisaz/kulak-eser.jpg":[772,456],"mirasisaz/kulak-hizli.jpg":[772,456],"mirasisaz/kulak-nota.jpg":[772,456],"mirasisaz/kulak-sent.jpg":[772,456],"mirasisaz/kulak-seyir.jpg":[772,456],"mirasisaz/makam.jpg":[1272,931],"mirasisaz/meskhane-oda.jpg":[772,533],"mirasisaz/oyun-kasnak.jpg":[772,456],"mirasisaz/oyun-merdiven.jpg":[772,456],"mirasisaz/segah-cal.jpg":[772,456],"mirasisaz/usulvur.jpg":[1272,931],"mirasisaz/y-calis.jpg":[1148,539],"mirasisaz/y-kasnak-ipucu.jpg":[690,378],"mirasisaz/y-merdiven.jpg":[690,432],"mirasisaz/y-yol-ilerleme.jpg":[690,345],"musicca/araclar.jpg":[1070,800],"musicca/aralikkulak.jpg":[1060,540],"musicca/aralikpiyano.jpg":[1060,560],"musicca/basarim.jpg":[773,818],"musicca/calgi.jpg":[1060,570],"musicca/dikte.jpg":[1060,580],"musicca/donanim.jpg":[1060,600],"musicca/gampiyano.jpg":[1060,515],"musicca/gamporte.jpg":[1060,490],"musicca/hub.jpg":[1080,888],"musicca/il-yaz.jpg":[1290,640],"musicca/ileri-calgi.jpg":[784,533],"musicca/ileri-swing.jpg":[784,533],"musicca/sesperde.jpg":[1060,490],"musicca/solanahtari.jpg":[1060,490],"musicca/sureli.jpg":[1060,520],"musicca/taklit.jpg":[1060,510],"musicca/turler.jpg":[1060,410],"musicca/y-akor-yaz.jpg":[664,270],"musicca/y-iskele.jpg":[664,270],"musicca/y-iskelesiz.jpg":[664,270],"musicca/y-porte-yanlis.jpg":[664,270],"musicca/yazporte.jpg":[1060,490],"musictheory/al-akor.jpg":[784,533],"musictheory/al-klavye.jpg":[784,533],"musictheory/al-kulak-aralik.jpg":[784,533],"musictheory/al-kulak-klavye.jpg":[784,533],"musictheory/al-nota.jpg":[784,533],"musictheory/ders-aralik.jpg":[784,533],"musictheory/dersler.jpg":[772,533],"musictheory/meydan.jpg":[784,533],"musictheory/y-d-aksak.jpg":[522,190],"musictheory/y-d-canada.jpg":[522,190],"musictheory/y-gam-kur.jpg":[361,321],"musictheory/y-hesap.jpg":[361,321],"musictheory/y-iskelet.jpg":[600,450],"musictheory/y-nota-kur.jpg":[600,450],"musictheory/y-rapor.jpg":[540,821],"musictheory/y-reveal.jpg":[361,321],"musictheory/y-sap-akor.jpg":[239,213],"musictheory/y-surgu.jpg":[600,534],"muzikogretmeni/akor.jpg":[606,489],"muzikogretmeni/al-piyano.jpg":[606,489],"muzikogretmeni/al-porte.jpg":[606,489],"muzikogretmeni/ana.jpg":[606,489],"muzikogretmeni/anim.jpg":[606,489],"muzikogretmeni/atlas.jpg":[606,489],"muzikogretmeni/calgi.jpg":[606,489],"muzikogretmeni/dikte.jpg":[606,489],"muzikogretmeni/dinle.jpg":[606,489],"muzikogretmeni/halat.jpg":[606,489],"muzikogretmeni/isitme.jpg":[606,489],"muzikogretmeni/ist-karisan.jpg":[606,489],"muzikogretmeni/ist-rozet.jpg":[606,489],"muzikogretmeni/nota-yazma.jpg":[606,489],"muzikogretmeni/oyun-avci.jpg":[606,489],"muzikogretmeni/oyun-dizi.jpg":[606,489],"muzikogretmeni/oyun-hafiza.jpg":[606,489],"muzikogretmeni/oyun-macera.jpg":[606,489],"muzikogretmeni/oyun-olcu.jpg":[606,489],"muzikogretmeni/quiz.jpg":[606,489],"muzikogretmeni/ritim-atolye.jpg":[606,489],"muzikogretmeni/ritim-isitme.jpg":[606,489],"muzikogretmeni/sinav-rapor.jpg":[606,489],"muzikogretmeni/solfej.jpg":[606,489],"muzikogretmeni/tm-anim.jpg":[606,489],"muzikogretmeni/tm-anlat.jpg":[606,489],"muzikogretmeni/tm-atolye.jpg":[606,489],"muzikogretmeni/tm-perde.jpg":[606,489]};
+  const boyut = {"divanmakam/ana.jpg":[888,635],"divanmakam/ansik.jpg":[212,320],"divanmakam/arsiv.jpg":[1196,686],"divanmakam/hicaz.jpg":[1196,511],"divanmakam/madde.jpg":[1196,325],"divanmakam/yazilar.jpg":[278,290],"herkesicinmuzik/aralik.jpg":[1272,931],"herkesicinmuzik/ders.jpg":[1272,931],"herkesicinmuzik/dikte.jpg":[1272,931],"herkesicinmuzik/gitar.jpg":[1272,931],"herkesicinmuzik/il-akor-ders.jpg":[502,355],"herkesicinmuzik/il-aralik-uclu.jpg":[644,466],"herkesicinmuzik/il-doku-katman.jpg":[825,730],"herkesicinmuzik/il-keman-akort.jpg":[837,786],"herkesicinmuzik/il-keman-tini.jpg":[502,472],"herkesicinmuzik/il-makam-rast.jpg":[825,725],"herkesicinmuzik/il-ritim-konusma.jpg":[1288,931],"herkesicinmuzik/il-ritim-test.jpg":[1288,931],"herkesicinmuzik/il-tarih-urmevi.jpg":[502,494],"herkesicinmuzik/klavyesoru.jpg":[1272,931],"herkesicinmuzik/melodi.jpg":[1272,931],"herkesicinmuzik/nota.jpg":[1272,931],"herkesicinmuzik/olcu.jpg":[1272,931],"herkesicinmuzik/pano.jpg":[1272,931],"herkesicinmuzik/profil.jpg":[1272,931],"herkesicinmuzik/yanlis.jpg":[1272,931],"herkesicinmuzik/yol.jpg":[1272,931],"hooktheory/akor-dizisi.jpg":[920,640],"hooktheory/cc-ana.jpg":[800,670],"hooktheory/cc-daily.jpg":[784,315],"hooktheory/cc-harita.jpg":[1568,685],"hooktheory/cc-hedef.jpg":[245,248],"hooktheory/cc-rush.jpg":[130,158],"hooktheory/cc-soru.jpg":[1568,145],"hooktheory/cc-yanlis.jpg":[1480,200],"hooktheory/cheat.jpg":[1175,621],"hooktheory/goreli-porte.jpg":[920,375],"hooktheory/major.jpg":[920,640],"hooktheory/trend.jpg":[845,631],"hooktheory/yedi-akor.jpg":[920,465],"karsilastirma/mo-dogru-yanlis.jpg":[598,153],"karsilastirma/se-cember.jpg":[585,1200],"karsilastirma/se-ders.jpg":[585,1200],"karsilastirma/se-dinle-tanis.jpg":[585,1200],"karsilastirma/se-donanim.jpg":[585,1200],"karsilastirma/se-ezgi-dikte.jpg":[585,1200],"karsilastirma/se-formlar.jpg":[585,1200],"karsilastirma/se-gocur-kur.jpg":[585,1200],"karsilastirma/se-hata.jpg":[585,1200],"karsilastirma/se-hesapla.jpg":[585,1200],"karsilastirma/se-isaret.jpg":[585,1200],"karsilastirma/se-kimlik.jpg":[585,1200],"karsilastirma/se-koma-dairesi.jpg":[585,1200],"karsilastirma/se-makam-kulak.jpg":[585,1200],"karsilastirma/se-porte-ad.jpg":[585,1200],"karsilastirma/se-profil.jpg":[585,1200],"karsilastirma/se-tartim-dikte.jpg":[585,1200],"karsilastirma/se-usul-vur.jpg":[585,1200],"karsilastirma/se-yol.jpg":[585,1200],"karsilastirma/st-ad-porte.jpg":[585,612],"karsilastirma/st-ben-kimim.jpg":[585,647],"karsilastirma/st-bilgi.jpg":[585,552],"karsilastirma/st-desifre.jpg":[585,895],"karsilastirma/st-dizi-kur.jpg":[585,1103],"karsilastirma/st-dogru-yanlis.jpg":[585,520],"karsilastirma/st-eser.jpg":[585,550],"karsilastirma/st-ezgi-dikte.jpg":[585,828],"karsilastirma/st-gocur-kur.jpg":[585,1096],"karsilastirma/st-hangisi-dikte.jpg":[585,708],"karsilastirma/st-hata-bul.jpg":[585,691],"karsilastirma/st-ince.jpg":[585,642],"karsilastirma/st-klavye.jpg":[585,757],"karsilastirma/st-makam-kulak.jpg":[585,555],"karsilastirma/st-porte-ad.jpg":[585,705],"karsilastirma/st-porteye-yaz.jpg":[585,750],"karsilastirma/st-sema.jpg":[585,549],"karsilastirma/st-sinif.jpg":[585,796],"karsilastirma/st-sureli.jpg":[585,787],"karsilastirma/st-tartim-dikte.jpg":[585,700],"karsilastirma/st-usul-vur.jpg":[585,1000],"konservatuvar/al-aralik.jpg":[718,597],"konservatuvar/al-dikte.jpg":[718,597],"konservatuvar/al-ezgi.jpg":[718,629],"konservatuvar/al-ritim.jpg":[738,550],"konservatuvar/ana.jpg":[1290,888],"konservatuvar/arac-akor.jpg":[772,478],"konservatuvar/arac-gam.jpg":[772,478],"konservatuvar/calgi.jpg":[1080,783],"konservatuvar/mahur-kart.jpg":[718,612],"konservatuvar/makam-cevap.jpg":[718,642],"konservatuvar/makam.jpg":[730,629],"konservatuvar/panel.jpg":[718,685],"konservatuvar/perde.jpg":[740,760],"konservatuvar/quiz-soru.jpg":[772,478],"konservatuvar/quiz.jpg":[772,478],"konservatuvar/sinav.jpg":[738,704],"konservatuvar/temel.jpg":[772,478],"konservatuvar/usul-yazi.jpg":[738,767],"konservatuvar/usul.jpg":[728,605],"mirasisaz/ana.jpg":[1272,931],"mirasisaz/arac-aralikornek.jpg":[772,456],"mirasisaz/arac-cesni.jpg":[772,456],"mirasisaz/arac-gocurme.jpg":[772,456],"mirasisaz/arac-komadaire.jpg":[772,456],"mirasisaz/arac-perde.jpg":[772,456],"mirasisaz/formlar.jpg":[643,379],"mirasisaz/kanun.jpg":[1272,931],"mirasisaz/koma.jpg":[1272,931],"mirasisaz/kulak-aralik.jpg":[772,456],"mirasisaz/kulak-eser.jpg":[772,456],"mirasisaz/kulak-hizli.jpg":[772,456],"mirasisaz/kulak-nota.jpg":[772,456],"mirasisaz/kulak-sent.jpg":[772,456],"mirasisaz/kulak-seyir.jpg":[772,456],"mirasisaz/makam.jpg":[1272,931],"mirasisaz/meskhane-oda.jpg":[772,533],"mirasisaz/oyun-kasnak.jpg":[772,456],"mirasisaz/oyun-merdiven.jpg":[772,456],"mirasisaz/segah-cal.jpg":[772,456],"mirasisaz/usulvur.jpg":[1272,931],"mirasisaz/y-calis.jpg":[1148,539],"mirasisaz/y-kasnak-ipucu.jpg":[690,378],"mirasisaz/y-merdiven.jpg":[690,432],"mirasisaz/y-yol-ilerleme.jpg":[690,345],"musicca/araclar.jpg":[1070,800],"musicca/aralikkulak.jpg":[1060,540],"musicca/aralikpiyano.jpg":[1060,560],"musicca/basarim.jpg":[773,818],"musicca/calgi.jpg":[1060,570],"musicca/dikte.jpg":[1060,580],"musicca/donanim.jpg":[1060,600],"musicca/gampiyano.jpg":[1060,515],"musicca/gamporte.jpg":[1060,490],"musicca/hub.jpg":[1080,888],"musicca/il-yaz.jpg":[1290,640],"musicca/ileri-calgi.jpg":[784,533],"musicca/ileri-swing.jpg":[784,533],"musicca/sesperde.jpg":[1060,490],"musicca/solanahtari.jpg":[1060,490],"musicca/sureli.jpg":[1060,520],"musicca/taklit.jpg":[1060,510],"musicca/turler.jpg":[1060,410],"musicca/y-akor-yaz.jpg":[664,270],"musicca/y-iskele.jpg":[664,270],"musicca/y-iskelesiz.jpg":[664,270],"musicca/y-porte-yanlis.jpg":[664,270],"musicca/yazporte.jpg":[1060,490],"musictheory/al-akor.jpg":[784,533],"musictheory/al-klavye.jpg":[784,533],"musictheory/al-kulak-aralik.jpg":[784,533],"musictheory/al-kulak-klavye.jpg":[784,533],"musictheory/al-nota.jpg":[784,533],"musictheory/ders-aralik.jpg":[784,533],"musictheory/dersler.jpg":[772,533],"musictheory/meydan.jpg":[784,533],"musictheory/y-d-aksak.jpg":[522,190],"musictheory/y-d-canada.jpg":[522,190],"musictheory/y-gam-kur.jpg":[361,321],"musictheory/y-hesap.jpg":[361,321],"musictheory/y-iskelet.jpg":[600,450],"musictheory/y-nota-kur.jpg":[600,450],"musictheory/y-rapor.jpg":[540,821],"musictheory/y-reveal.jpg":[361,321],"musictheory/y-sap-akor.jpg":[239,213],"musictheory/y-surgu.jpg":[600,534],"muzikogretmeni/akor.jpg":[606,489],"muzikogretmeni/al-piyano.jpg":[606,489],"muzikogretmeni/al-porte.jpg":[606,489],"muzikogretmeni/ana.jpg":[606,489],"muzikogretmeni/anim.jpg":[606,489],"muzikogretmeni/atlas.jpg":[606,489],"muzikogretmeni/calgi.jpg":[606,489],"muzikogretmeni/dikte.jpg":[606,489],"muzikogretmeni/dinle.jpg":[606,489],"muzikogretmeni/halat.jpg":[606,489],"muzikogretmeni/isitme.jpg":[606,489],"muzikogretmeni/ist-karisan.jpg":[606,489],"muzikogretmeni/ist-rozet.jpg":[606,489],"muzikogretmeni/nota-yazma.jpg":[606,489],"muzikogretmeni/oyun-avci.jpg":[606,489],"muzikogretmeni/oyun-dizi.jpg":[606,489],"muzikogretmeni/oyun-hafiza.jpg":[606,489],"muzikogretmeni/oyun-macera.jpg":[606,489],"muzikogretmeni/oyun-olcu.jpg":[606,489],"muzikogretmeni/quiz.jpg":[606,489],"muzikogretmeni/ritim-atolye.jpg":[606,489],"muzikogretmeni/ritim-isitme.jpg":[606,489],"muzikogretmeni/sinav-rapor.jpg":[606,489],"muzikogretmeni/solfej.jpg":[606,489],"muzikogretmeni/tm-anim.jpg":[606,489],"muzikogretmeni/tm-anlat.jpg":[606,489],"muzikogretmeni/tm-atolye.jpg":[606,489],"muzikogretmeni/tm-perde.jpg":[606,489],"teoria/ana.jpg":[1568,700],"teoria/c3-soru.jpg":[505,350],"teoria/hp-soru.jpg":[975,500],"teoria/ie-skor.jpg":[515,345],"teoria/ie-soru.jpg":[505,400],"teoria/ie-yanlis.jpg":[505,395],"teoria/ii-soru.jpg":[505,425],"teoria/kne-soru.jpg":[505,425],"teoria/ksc.jpg":[700,395],"teoria/liste.jpg":[975,545],"teoria/makale.jpg":[975,600],"teoria/md-soru.jpg":[705,465],"teoria/rd-soru.jpg":[705,455],"teoria/ref.jpg":[975,260],"teoria/sc.jpg":[535,455],"teoria/se-ayar.jpg":[975,645],"teoria/ss-ayar.jpg":[975,450],"teoria/tut.jpg":[1568,635],"theta/agac.jpg":[808,607],"theta/akor.jpg":[808,607],"theta/ana.jpg":[1370,460],"theta/beslik.jpg":[808,607],"theta/calgi.jpg":[660,360],"theta/kategoriler.jpg":[1360,256],"theta/klavye.jpg":[808,607],"theta/nota-oku.jpg":[780,560],"theta/oyun-damla.jpg":[764,574],"theta/perde-kars.jpg":[660,400],"theta/ritim.jpg":[660,510],"theta/soru.jpg":[780,585],"theta/tonik.jpg":[808,607],"theta/unite.jpg":[875,310],"theta/yanlis.jpg":[780,645],"tonedear/akor-tumu.jpg":[775,660],"tonedear/ana.jpg":[490,655],"tonedear/dikte-cevap.jpg":[880,530],"tonedear/dikte.jpg":[880,530],"tonedear/dizi-tumu.jpg":[800,410],"tonedear/rapor.jpg":[500,630],"tonedear/secim.jpg":[800,605],"tonedear/tumu.jpg":[800,605],"tonedear/yanlis.jpg":[800,605],"tonedear/yuruyus.jpg":[880,505],"tonegym/akor-oyun.jpg":[980,320],"tonegym/araclar.jpg":[1400,652],"tonegym/beslik.jpg":[1400,646],"tonegym/gam-isinma.jpg":[1400,627],"tonegym/ilerleme-uretici.jpg":[1400,652],"tonegym/isinma-aralik.jpg":[1400,652],"tonegym/isinma-ritim.jpg":[1400,627],"tonegym/nota.jpg":[1400,622],"tonegym/oyunlar.jpg":[1400,630],"tonegym/ritim-test.jpg":[940,480],"tonegym/solfej.jpg":[1400,652],"tonegym/sonuc.jpg":[1400,490],"tonegym/soru.jpg":[980,320],"tonegym/yanlis.jpg":[490,160]};
   const azHareket = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const puan = (u, a) => Math.round(KR_ALAN[a].o.reduce((t, o) => t + o[S.indexOf(u) + 1][0], 0) / 15 * 100);
   const P = {}; S.forEach(u => { P[u] = KR_ALAN.map((_, a) => puan(u, a)); });
@@ -1691,14 +1749,14 @@ const KR_EKRAN = [
   }
 
   // ---- konular ----
-  const kisa = { se: 'Seyir', mu: 'Musicca', hi: 'Herkes İçin', mi: 'Miras-ı Saz', mt: 'music theory', ko: 'Konser vatuvar', mo: 'müzik öğrt.' };
+  const kisa = { se: 'Seyir', mu: 'Musicca', hi: 'Herkes İçin', mi: 'Miras-ı Saz', mt: 'music theory', ko: 'Konser vatuvar', mo: 'müzik öğrt.', tg: 'ToneGym', th: 'Theta', hk: 'Hook theory', te: 'teoría', td: 'Toned Ear', dm: 'Dîvân Makam' };
   const DA = ['görmedik', 'değiniyor', 'düzenli işliyor', 'derin işliyor'];
   $('krLej').innerHTML = DA.map((d, i) => `<span><i class="d${i}"></i>${d}</span>`).join('');
   const duz = (k, u) => k.u[u] ? k.u[u][0] : 0;
   function harita() {
     let g = '';
     $('krHarita').innerHTML = `<thead><tr><td></td>${S.map(u => `<th scope="col" class="${sinif(u)}">${kisa[u]}</th>`).join('')}</tr></thead><tbody>` + KR_KONU.map(k => {
-      const b = k.g !== g ? `<tr class="g"><th colspan="8" scope="rowgroup">${k.g}</th></tr>` : ''; g = k.g;
+      const b = k.g !== g ? `<tr class="g"><th colspan="${S.length + 1}" scope="rowgroup">${k.g}</th></tr>` : ''; g = k.g;
       return b + `<tr class="${k.k === D.konu ? 'sec' : ''}"><th scope="row"><button type="button" data-k="${k.k}" aria-pressed="${k.k === D.konu}">${k.ad}</button></th>${S.map(u => `<td><button type="button" class="d${duz(k, u)}" data-k="${k.k}" data-u="${u}" title="${e(U[u].ad)}, ${k.ad}: ${DA[duz(k, u)]}" aria-label="${e(U[u].ad)}, ${k.ad}: ${DA[duz(k, u)]}"></button></td>`).join('')}</tr>`;
     }).join('') + '</tbody>';
     const k = KR_KONU.find(x => x.k === D.konu);
@@ -1736,7 +1794,7 @@ const KR_EKRAN = [
     const kutu = (c, ad, L) => `<div class="${c}"><h3><b>${L.length}</b>${ad}</h3>${li(L)}</div>`;
     $('krKume').innerHTML = kutu('yA', `yalnız ${e(U[D.a].ad)}`, KR_TIP.filter(t => A(t) && !B(t))) + kutu('yO', 'ikisinde de', KR_TIP.filter(t => A(t) && B(t))) + kutu('yB', `yalnız ${e(U[D.b].ad)}`, KR_TIP.filter(t => !A(t) && B(t)));
     let g = '';
-    $('krTipTablo').innerHTML = basS('Soru biçimi') + '<tbody>' + KR_TIP.map(t => { const b = t[0] !== g ? `<tr><th colspan="8">${t[0]}</th></tr>` : ''; g = t[0]; return b + `<tr><td>${tipDug(t)}</td>${S.map((u, i) => `<td class="${t[2][i] === '1' ? 'm' : 'y'}${hucre(u)}">${t[2][i] === '1' ? tipDug(t, u) : '–'}</td>`).join('')}</tr>`; }).join('') + `<tr><th>Toplam</th>${S.map((u, i) => `<th class="m${hucre(u)}">${KR_TIP.filter(t => t[2][i] === '1').length}</th>`).join('')}</tr></tbody>`;
+    $('krTipTablo').innerHTML = basS('Soru biçimi') + '<tbody>' + KR_TIP.map(t => { const b = t[0] !== g ? `<tr><th colspan="${S.length + 1}">${t[0]}</th></tr>` : ''; g = t[0]; return b + `<tr><td>${tipDug(t)}</td>${S.map((u, i) => `<td class="${t[2][i] === '1' ? 'm' : 'y'}${hucre(u)}">${t[2][i] === '1' ? tipDug(t, u) : '–'}</td>`).join('')}</tr>`; }).join('') + `<tr><th>Toplam</th>${S.map((u, i) => `<th class="m${hucre(u)}">${KR_TIP.filter(t => t[2][i] === '1').length}</th>`).join('')}</tr></tbody>`;
   }
   const basS = ilk => `<thead><tr><th>${ilk}</th>${S.map(u => `<th class="${hucre(u).trim()}">${e(U[u].ad)}</th>`).join('')}</tr></thead>`;
 
@@ -1796,8 +1854,9 @@ const KR_EKRAN = [
     ['Güçlü olduğu yer korunmalı', 'Türk müziği teorisini baştan sona sıralı ve sorulu işleyen başka bir site bu incelemede görmedik. Ders, soru, açıklama ve aralıklı tekrarın aynı akışta olması da yalnız Seyir’de.', 'Türk müziği 100, Öğretim 93', 'karsilastirma/se-hata.jpg', 'Yanlışta açılan öğretici kart'],
     ['En zayıf alan: araç ve kaynak', 'Miras-ı Saz’ın 2.388 eserlik arşiviyle yarışmak gerekmiyor. Her çeşniye ve makama tanıdık bir eser açılışı eklemek, aynı ihtiyacın küçük bir karşılığı olur; parçalar SymbTr’den zaten geliyor.', 'Seyir 33, Miras-ı Saz 100', 'mirasisaz/arac-aralikornek.jpg', 'Miras-ı Saz: her aralıkla açılan eserler'],
     ['Birlikte çalışma hiç yok', 'Lig kurmadan da çözülebilir: hoca, seçtiği üniteyi ve ayarı taşıyan bir bağlantı gönderir, öğrenci sonuç özetini paylaşır. Hesap gerektirmez.', 'Yarışma ve öğretmen ölçütlerinde Seyir 0', 'musictheory/y-rapor.jpg', 'musictheory.net: hesapsız skor raporu'],
-    ['Söyleterek sormak', 'Üç site cevabı mikrofonla alıyor. Seyir eklerse zorunlu olmamalı: Miras-ı Saz’da mikrofon açmayan biri hiçbir makam dersini bitiremiyor.', 'Söyleme ve çalmada Seyir 0', 'mirasisaz/segah-cal.jpg', 'Miras-ı Saz: diziyi perde perde çalma'],
+    ['Söyleterek sormak', 'Birkaç site cevabı mikrofonla alıyor. Seyir eklerse zorunlu olmamalı: Miras-ı Saz’da mikrofon açmayan biri hiçbir makam dersini bitiremiyor.', 'Söyleme ve çalmada Seyir 0', 'mirasisaz/segah-cal.jpg', 'Miras-ı Saz: diziyi perde perde çalma'],
     ['Yanlış yapılan yazma sorusunda yalnız hatayı göstermek', 'Doğru notalar yerinde kalır, hatalı olan boyanır, öğrenci onu kendisi düzeltir. Çeşni ve dizi kurma sorularına doğrudan uyar.', 'Musicca’dan', 'musicca/y-porte-yanlis.jpg', 'Musicca: yalnız hatalı nota kırmızı'],
+    ['Kulakta iki üç şıkla başlamak', 'Yeni bir çeşni önce en uzak karşıtıyla sorulur, doğru bildikçe komşuları eklenir. ToneGym aşama aşama, TonedEar 20 doğruda bir yeni öğe ekliyor.', 'ToneGym ve TonedEar’dan', 'tonedear/secim.jpg', 'TonedEar: üç aralıkla başlangıç'],
     ['“Karıştırdığın çiftler” listesi', 'Seyir yanlışları zaten kutularda tutuyor. Hangi iki perdenin ya da makamın birbirine karıştığını göstermek, tekrarın neden geldiğini anlaşılır kılar.', 'muzikogretmeni.net’ten', 'muzikogretmeni/ist-karisan.jpg', 'muzikogretmeni.net: karıştırılan kavramlar']
   ];
   $('krSonuc').innerHTML = '<p class="krGiris">İlki dışındakiler karar değil, öneri.</p>' + SONUC.map(s => `<div class="krSn"><div><h3>${s[0]}</h3><p>${s[1]}</p><small>${s[2]}</small></div>${fig(s[3], s[4])}</div>`).join('');
@@ -1832,7 +1891,7 @@ const KR_EKRAN = [
   $('krHarita').onclick = o => {
     const b = o.target.closest('button'); if (!b) return; D.konu = b.dataset.k; const u = b.dataset.u;
     odakli($('krHarita'), `[data-k=${b.dataset.k}]${u ? `[data-u=${u}]` : ''}`, () => { if (u && u !== D.a && u !== D.b) sec('b', u); else yaz('konu'); });
-    if (matchMedia('(max-width:1080px)').matches) $('krKonuDetay').scrollIntoView({ behavior: azHareket ? 'auto' : 'smooth', block: 'nearest' });
+    $('krKonuDetay').scrollIntoView({ behavior: azHareket ? 'auto' : 'smooth', block: 'nearest' });
   };
   $('krEkranSec').onclick = o => { const b = o.target.closest('button'); if (b) odakli($('krEkranSec'), `[data-i="${b.dataset.i}"]`, () => { D.ekran = +b.dataset.i; ekranlar(); }); };
   // bölüm bağlantıları adresi değiştirmeden kaydırır
