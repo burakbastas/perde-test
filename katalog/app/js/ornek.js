@@ -52,6 +52,8 @@
     'gocur-kur':    { ad: 'Göçür ve porteye kur', sev: ['gc1-adim', 'gc1-eksik', 'gc1-yer'], re: /^yer soru:metin formul/ },
     'dogru-yazim':  { ad: 'Doğru yazım hangisi?', sev: ['gc1-1', 'gc2-1'], re: /formul sik:porte/ },
     'dizi-kur':     { ad: 'Diz ve kur', sev: ['mk1-yer', 'db1-yer-kopru', 'mk2-yer'], re: /^dizi soru:metin( dinleSec)?$/ },
+    'cetvel-goster': { ad: 'Cetvelde göster', sev: ['km1', 'km7'], re: /^ozel/, ozel: 'gosterCetvelCiz' },
+    'ney-dokun':    { ad: 'Doğru neye dokun', sev: ['a1-a', 'a1-2', 'a2-1'], re: /^ozel/, ozel: 'neyDokunCiz' },
     'porte-dokun':  { ad: 'Porteye dokun', sev: ['gc5-2', 'b9-1', 'mk1-1'], re: /^ozel soru:metin( dinleSec)? ozel$/, ozel: 'porteDokunCiz' },
     'klavye':       { ad: 'Klavyede bul', sev: ['b6-1', 'a1-2', 'b7-1'], re: /^ozel/, ozel: 'klavyeSoruCiz' },
     'donanim':      { ad: 'Donanımı porteye yaz', sev: ['b6-yer', 'b7-yer'], re: /^ozel/, ozel: 'donanimYazCiz' },
