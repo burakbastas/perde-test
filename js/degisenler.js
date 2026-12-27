@@ -1,5 +1,5 @@
 // =====================================================
-// YALNIZ TEST SÜRÜMÜ: "Değişenler" sayfası (0.40 → 0.53)
+// YALNIZ TEST SÜRÜMÜ: "Değişenler" sayfası (0.40 → 0.54)
 // Değişen her şeyi listeler, kilide bakmadan açar. Buradan oynanan turlar yıldız, ilerleme ve Tekrar listesini etkilemez.
 // =====================================================
 const DEG_ANAHTAR = 'perdeTestDegisenler053';
@@ -111,7 +111,7 @@ function degisenler() {
     det.addEventListener('toggle', function () { DEG_ACIK[i] = det.open; });
     ic.appendChild(det);
   });
-  sayfa('🔎 Değişenler (0.40 → 0.53)', ic);
+  sayfa('🔎 Değişenler (0.40 → 0.54)', ic);
   $('kutu').scrollTop = DEG_KAYDIR;
 }
 function degBant() {
