@@ -23,12 +23,17 @@ const USUL_HAM = [
   ['raksaksagi', 'Raks Aksağı',  9, 8,  [['D', 4, 'u', 'düüm'], ['T', 6, 'd', 'teeek'], ['D', 4, 'u', 'düüm'], ['T', 4, 'd', 'teek']], [8], ['turkaksagi', 'sofyan']],
   ['curcuna',    'Curcuna',      10, 16, [['D', 2, 'u', 'düüm'], ['T', 1, 'u', 'te'], ['K', 2, 'd', 'kaa'], ['D', 2, 'u', 'düüm'], ['T', 2, 'd', 'teek'], ['T', 1, 'd', 'tek']], [16], null],
   ['aksaksemai', 'Aksak Semai',  10, 8,  [['D', 4, 'u', 'düüm'], ['T', 2, 'u', 'te'], ['K', 4, 'd', 'kaa'], ['D', 4, 'u', 'düüm'], ['T', 4, 'd', 'teek'], ['T', 2, 'd', 'tek']], [4, 8, 16], ['turkaksagi', 'turkaksagi']],
-  // Mus2'nin usul listesindeki 5 usul daha
-  ['mureknimsofyan', 'Mürekkeb Nim Sofyan', 6, 8, [['D', 2, 'u', 'düm'], ['T', 2, 'd', 'tek'], ['T', 2, 'd', 'tek'], ['D', 2, 'u', 'düm'], ['T', 2, 'd', 'tek'], ['T', 2, 'd', 'tek']], [8], ['semai', 'semai']],
+  // Beş usul daha: vuruşlar Türk müziği nazariyat kitaplarındaki yazımla (0.41)
+  ['mureknimsofyan', 'Mürekkeb Nim Sofyan', 6, 8, [['D', 6, 'u', 'düüüm'], ['T', 6, 'd', 'teeek']], [8], ['semai', 'semai']],
   ['mureksemai', 'Mürekkeb Semai', 9, 8, [['D', 6, 'u', 'düüüm'], ['T', 6, 'd', 'teeek'], ['T', 6, 'd', 'teeek']], [8], ['semai', 'semai', 'semai']],
-  ['kapalicurcuna', 'Kapalı Curcuna', 10, 16, [['D', 5, 'u', 'düüüüm'], ['T', 2, 'u', 'te'], ['K', 3, 'd', 'kââ']], [16], ['turkaksagi', 'turkaksagi']],
+  ['kapalicurcuna', 'Kapalı Curcuna', 10, 16, [['D', 5, 'u', 'düüüüüm'], ['D', 2, 'u', 'düüm'], ['T', 3, 'd', 'teeek']], [16], ['turkaksagi', 'turkaksagi']],
   ['lenkfahte', 'Lenk Fâhte', 10, 4, [['D', 8, 'u', 'düüm'], ['T', 12, 'd', 'teeek'], ['D', 4, 'u', 'düm'], ['T', 8, 'd', 'teek'], ['T', 4, 'u', 'te'], ['K', 4, 'd', 'ke']], [4, 8], ['yuruksemai', 'sofyan']],
-  ['cengiharbi', 'Çeng-i Harbî', 10, 8, [['D', 4, 'u', 'düüm'], ['D', 4, 'u', 'düüm'], ['D', 2, 'u', 'düm'], ['T', 2, 'd', 'tek'], ['T', 2, 'd', 'tek'], ['D', 2, 'u', 'düm'], ['T', 2, 'd', 'tek'], ['T', 2, 'd', 'tek']], [4, 8], ['nimsofyan', 'nimsofyan', 'semai', 'semai']]
+  ['cengiharbi', 'Çeng-i Harbî', 10, 8, [['D', 2, 'u', 'düm'], ['T', 2, 'd', 'tek'], ['D', 2, 'u', 'düm'], ['T', 2, 'd', 'tek'], ['D', 2, 'u', 'düm'], ['T', 2, 'd', 'tek'], ['T', 2, 'd', 'tek'], ['D', 2, 'u', 'düm'], ['T', 2, 'd', 'tek'], ['T', 2, 'd', 'tek']], [4, 8], ['nimsofyan', 'nimsofyan', 'semai', 'semai']],
+  // On iki ile on beş zamanlılar (0.50)
+  ['frenkcin', 'Frenkçin', 12, 8, [['D', 2, 'u', 'düm'], ['D', 4, 'u', 'düüm'], ['D', 2, 'u', 'düm'], ['D', 4, 'u', 'düüm'], ['T', 2, 'u', 'te'], ['K', 2, 'd', 'ke'], ['T', 2, 'u', 'te'], ['K', 2, 'd', 'ke'], ['T', 2, 'u', 'te'], ['K', 2, 'd', 'ke']], [4, 8], ['semai', 'semai', 'nimsofyan', 'nimsofyan', 'nimsofyan']],
+  ['nimevsat', 'Nim Evsat', 13, 8, [['T', 2, 'u', 'te'], ['K', 2, 'd', 'ke'], ['T', 2, 'u', 'te'], ['K', 4, 'd', 'kaa'], ['D', 8, 'u', 'düüüüm'], ['D', 8, 'u', 'düüüüm']], [4, 8], ['turkaksagi', 'sofyan', 'sofyan']],
+  ['devrirevan', 'Devr-i Revan', 14, 8, [['D', 6, 'u', 'düüüm'], ['D', 4, 'u', 'düüm'], ['T', 4, 'd', 'teek'], ['D', 6, 'u', 'düüüm'], ['T', 4, 'd', 'teek'], ['T', 4, 'd', 'teek']], [4, 8], ['semai', 'sofyan', 'semai', 'sofyan']],
+  ['raksan', 'Raksan', 15, 8, [['D', 2, 'u', 'düm'], ['T', 2, 'd', 'tek'], ['T', 2, 'd', 'tek'], ['D', 4, 'u', 'düüm'], ['T', 2, 'u', 'te'], ['K', 4, 'd', 'kaa'], ['D', 4, 'u', 'düüm'], ['T', 4, 'd', 'teek'], ['T', 2, 'u', 'te'], ['K', 4, 'd', 'kaa']], [8], ['semai', 'turkaksagi', 'sofyan', 'semai']]
 ];
 const USUL_TEMPO = { 2: 46, 4: 76, 8: 150, 16: 220 };   // varsayılan: zaman/dakika
 const USULLER = USUL_HAM.map(function (r) {
@@ -67,7 +72,8 @@ const U_AKSAK = ['devrihindi', 'devrituran', 'aksak', 'evfer', 'oynak', 'raksaks
 const U_UZUN = ['yuruksemai', 'duyek', 'musemmen', 'curcuna', 'aksaksemai'];
 const U_TUM = U_TEMEL.concat(U_AKSAK, U_UZUN);   // ilk beş ünitenin 15 usulü
 const U_EK = ['mureknimsofyan', 'mureksemai', 'kapalicurcuna', 'lenkfahte', 'cengiharbi'];
-const U_HEPSI = U_TUM.concat(U_EK);
+const U_HEPSI = U_TUM.concat(U_EK);   // ilk yedi ünitenin usulleri; sorularda yanlış şıklar buradan tamamlanır
+const U_ON2 = ['frenkcin', 'nimevsat', 'devrirevan', 'raksan'];   // yalnız u8 ve u9'da sorulur
 const VURUS_AD = { D: 'Düm', T: 'Tek', K: 'Ke' };
 function usulBirimAd(u) { return { 2: 'ikilik (𝅗𝅥)', 4: 'dörtlük (♩)', 8: 'sekizlik (♪)', 16: 'onaltılık' }[u.payda]; }
 function usulOnaltilikSn(u, tempo) { return 60 / (tempo || u.tempo) / u.birim; }
@@ -236,13 +242,13 @@ const USUL_BILGI = [
   { s: '“Semai 3 zamanlıdır” sözündeki 3 neyi gösterir?', d: 'Bir devirdeki birim sayısını', y: ['Kaç kez tekrarlandığını', 'Kaç düm vurulduğunu', 'Hangi notayla yazıldığını'] },
   { s: 'Bir usulün baştan sona bir kez vurulmasına ne denir?', d: 'Devir', y: ['Zaman', 'Ölçü birimi', 'Mertebe'] },
   { s: 'Usul notasında sapı aşağı olan vuruş nasıl vurulur?', d: 'Sol elle', y: ['Sağ elle', 'İki elle birden', 'Daha kuvvetli'] },
-  { s: 'Usulün kuvvetli vuruşunun hecesi hangisidir?', d: 'Düm', y: ['Tek', 'Te', 'Ke'] },
+  { s: 'Usulün kuvvetli vuruşu çoğunlukla hangi heceyle söylenir?', d: 'Düm', y: ['Tek', 'Te', 'Ke'] },
   { s: 'Semai 3/4 yerine 3/8 yazılırsa ne değişir?', d: 'Yalnızca nota birimi', y: ['Vuruşların sırası', 'Zaman sayısı', 'Vuran el'], gerek: ['semai'] },
   { s: '“Düüüm” hecesi “düm”ün kaç katı sürer?', d: 'Üç katı', y: ['İki katı', 'Dört katı', 'Aynı süre'], gerek: ['musemmen'] },
   { s: 'Türk Aksağı (5 zaman) hangi iki usulün birleşimidir?', d: 'Nim Sofyan + Semai', y: ['Semai + Semai', 'Sofyan + Nim Sofyan', 'Sofyan + Semai'], gerek: ['turkaksagi'] },
   { s: 'Yürük Semai (6 zaman) neyden oluşur?', d: 'İki semai', y: ['İki sofyan', 'Bir semai ve bir sofyan', 'Bir Türk aksağı'], gerek: ['yuruksemai'] },
   { s: 'Zamanları eşit gruplanmayan (ör. 2+2+2+3) usullere ne denir?', d: 'Aksak usuller', y: ['Ağır usuller', 'Yürük usuller', 'Kapalı usuller'], gerek: ['aksak'] },
-  { s: 'Dokuz zamanlı usuller birbirinden neyle ayrılır?', d: 'Düm ve teklerin yeriyle', y: ['Zaman sayısıyla', 'Yalnızca hızıyla', 'Ölçü rakamıyla'], gerek: ['aksak', 'evfer'] }
+  { s: 'Dokuz zamanlı usuller birbirinden neyle ayrılır?', d: 'Düm ve teklerin yeri ve uzunluğuyla', y: ['Zaman sayısıyla', 'Yalnızca hızıyla', 'Ölçü rakamıyla'], gerek: ['aksak', 'evfer'] }
 ];
 function usulBilgileri(havuz) {
   return USUL_BILGI.filter(function (b) { return (b.gerek || []).every(function (id) { return havuz.some(function (u) { return u.id === id; }); }); });
@@ -295,7 +301,7 @@ function usulSoru0(tip, u, havuz) {
     q.soru = {}; q.alt = 'Duyduğun hangi usul?';
     q.dinle = { olaylar: u.olaylar, onaltilikSn: usulOnaltilikSn(u), devir: u.zaman <= 4 ? 3 : 2 };
     q.siklar = usulSiklar(u, havuz, ayniZaman).map(function (x) { return { key: x.id, metin: x.ad }; });
-    q.dogru = u.id; q.dogruMetin = u.ad; q.ipucu = u.zaman + ' zamanlı. Dümlerin yerine dikkat et.';
+    q.dogru = u.id; q.dogruMetin = u.ad; q.ipucu = u.zaman + ' zamanlı. Düm ve teklerin yerine, uzunluğuna dikkat et.';
     q.aciklama = usulAciklama(u);
   } else if (tip === 'dinleNota') {
     // duyulan vuruşların notasını bul
@@ -317,7 +323,7 @@ function usulSoru0(tip, u, havuz) {
     q.dogru = u.id; q.dogruMetin = u.ad;
   } else if (tip === 'hece') {
     const hm = heceMetni(u);
-    const dis = benzersiz(karistir(havuz.concat(USULLER).filter(function (x) { return heceMetni(x) !== hm; }))
+    const dis = benzersiz(karistir(havuz.concat(usuller(U_HEPSI)).filter(function (x) { return heceMetni(x) !== hm; }))
       .sort(function (a, b) { return (a.zaman === u.zaman ? 0 : 1) - (b.zaman === u.zaman ? 0 : 1); }).map(heceMetni)).slice(0, 3);
     q.soru = { metin: u.ad }; q.alt = 'Vuruş heceleri hangisi?';
     q.siklar = [hm].concat(karistir(dis)).map(function (x) { return { key: x, metin: x }; });
@@ -351,7 +357,7 @@ function usulSoru0(tip, u, havuz) {
     const m1 = usulMertebe(u, p1), m2 = usulMertebe(u, p2);
     const adaylar = [];
     [2, 4, 8, 16].forEach(function (x) { if (x !== p2 && u.olaylar.every(function (e) { return (e.u * u.payda / x) % 1 === 0; })) adaylar.push({ key: 'm' + x, u: usulMertebe(u, x), olcu: true }); });
-    havuz.concat(USULLER).filter(function (x) { return x !== u && x.zaman === u.zaman && !ayniGorunur(x, u, p2); }).forEach(function (x) {
+    havuz.concat(usuller(U_HEPSI)).filter(function (x) { return x !== u && x.zaman === u.zaman && !ayniGorunur(x, u, p2); }).forEach(function (x) {
       if (x.olaylar.every(function (e) { return (e.u * x.payda / p2) % 1 === 0; }) && !adaylar.some(function (a) { return a.key === x.id; })) adaylar.push({ key: x.id, u: usulMertebe(x, p2) });
     });
     const imza = function (m) { return m.payda + '|' + m.olaylar.map(function (e) { return e.s + e.u + e.sap; }).join(','); };
@@ -430,7 +436,7 @@ function usulSoru0(tip, u, havuz) {
   } else if (tip === 'birlesim') {
     const dogru = birlesimMetni(u);
     const uzak = function (x) { return Math.abs(x.zaman - u.zaman); };   // toplamı yakın olanlar önce: yalnız toplamaya değil vuruşlara da bakılsın
-    const dis = benzersiz(karistir(USULLER.filter(function (x) { return x.birlesim && birlesimAcik(x) !== birlesimAcik(u); })).sort(function (a, b) { return uzak(a) - uzak(b); }).map(birlesimMetni)).slice(0, 3);
+    const dis = benzersiz(karistir(benzersiz(havuz.concat(usuller(U_HEPSI)), function (x) { return x.id; }).filter(function (x) { return x.birlesim && birlesimAcik(x) !== birlesimAcik(u); })).sort(function (a, b) { return uzak(a) - uzak(b); }).map(birlesimMetni)).slice(0, 3);
     q.soru = { metin: u.ad, kucuk: true, svg: function () { return usulSVG(u, { heceYok: true }); } }; q.alt = 'Hangi küçük usullerin birleşimi?';   // 3.5: usulün vuruşları da görünür
     q.siklar = [dogru].concat(dis).map(function (x) { return { key: x, metin: x }; });
     q.dogru = dogru; q.dogruMetin = dogru;
@@ -439,8 +445,8 @@ function usulSoru0(tip, u, havuz) {
   } else if (tip === 'birlesimAd') {
     const b = birlesimMetni(u);
     // 3.5: küçük usullerin vuruşları yan yana
-    q.soru = { metin: b, kucuk: true, svg: function () { return h('div', { class: 'usulBirlesim' }, u.birlesim.map(function (i) { return h('div', { class: 'ubParca' }, usulSVG(USUL[i], { heceYok: true })); })); } }; q.alt = 'Bu birleşim hangi usul?';
-    const dis = karistir((havuz.length > 4 ? havuz : USULLER).filter(function (x) { return x !== u && u.birlesim.indexOf(x.id) < 0 && birlesimAcik(x) !== birlesimAcik(u); })).sort(function (a, c) { return (a.zaman === u.zaman ? 0 : 1) - (c.zaman === u.zaman ? 0 : 1); }).slice(0, 3);
+    q.soru = { metin: b, kucuk: true, svg: function () { return u.birlesim.length > 3 ? usulCubukSVG(u.birlesim.map(function (i) { return USUL[i].zaman; })) : h('div', { class: 'usulBirlesim' }, u.birlesim.map(function (i) { return h('div', { class: 'ubParca' }, usulSVG(USUL[i], { heceYok: true })); })); } }; q.alt = 'Bu birleşim hangi usul?';
+    const dis = karistir((havuz.length > 4 ? havuz : benzersiz(havuz.concat(usuller(U_HEPSI)), function (x) { return x.id; })).filter(function (x) { return x !== u && u.birlesim.indexOf(x.id) < 0 && birlesimAcik(x) !== birlesimAcik(u); })).sort(function (a, c) { return (a.zaman === u.zaman ? 0 : 1) - (c.zaman === u.zaman ? 0 : 1); }).slice(0, 3);
     q.siklar = [u].concat(dis).map(function (x) { return { key: x.id, metin: x.ad }; });
     q.dogru = u.id; q.dogruMetin = u.ad;
     q.aciklama = '<b>' + b + '</b> = <b>' + u.ad + '</b> (' + u.zaman + ' zaman)';
@@ -595,7 +601,7 @@ const USUL_UNITELER = [
   ])
 ];
 USUL_UNITELER.push(
-  uUnite('u6', 6, 'Mertebe ve birleşim', 'Aynı usul, farklı nota birimi; büyük usuller küçüklerden', [
+  uUnite('u6', 6, 'Mertebe ve birleşim', 'Aynı usul, farklı nota birimi; usuller daha küçük usullerden', [
     { id: 'u6-1', tip: 'seviye', ad: 'Küçük usullerin birleşimi', soruSay: 8, uret: usulUretici(U_TUM.filter(function (i) { return USUL[i].birlesim; }), ['birlesim', 'birlesimAd']) },
     { id: 'u6-2', tip: 'seviye', ad: 'Başka mertebede tanı', soruSay: 8, uret: usulUretici(MERTEBELI(U_TUM), ['mertebeAd', 'mertebeEs', 'mertebeBul', 'mertebeAdi']) },
     { id: 'u6-3', tip: 'seviye', ad: 'Mertebedeki doğru yazım', soruSay: 6, uret: usulUretici(MERTEBELI(U_TUM), ['mertebeNota', 'mertebeEs']) },
@@ -606,7 +612,7 @@ USUL_UNITELER.push(
     { id: 'u7-2', tip: 'seviye', ad: 'Heceler, zaman, birleşim', soruSay: 8, uret: usulUretici(U_HEPSI, ['hece', 'zaman', 'birlesim', 'eksik', 'heceNota'], U_EK, 0.75) },
     { id: 'u7-3', tip: 'seviye', ad: '🔊 Dinle, usulü bul', soruSay: 8, uret: usulUretici(U_HEPSI, ['dinleAdAyni', 'dinleNotaAyni', 'dinleAdAyni', 'dinleHece'], U_EK, 0.7) },
     { id: 'u7-yer', tip: 'yer', ad: 'Usulü vur', soruSay: 4, uret: usulUretici(U_EK, ['vur']) },
-    { id: 'u7-boss', tip: 'boss', ad: 'Bütün usuller: büyük final', soruSay: 12, uret: usulUretici(U_HEPSI, ['notaAdAyni', 'dinleAdAyni', 'birlesim', 'mertebeAd', 'eksik', 'adNotaAyni', 'hece', 'mertebeEs'], U_EK, 0.4) }
+    { id: 'u7-boss', tip: 'boss', ad: 'Yirmi usul: büyük final', soruSay: 12, uret: usulUretici(U_HEPSI, ['notaAdAyni', 'dinleAdAyni', 'birlesim', 'mertebeAd', 'eksik', 'adNotaAyni', 'hece', 'mertebeEs'], U_EK, 0.4) }
   ])
 );
 USUL_UNITELER[5].ders = function () {
@@ -615,10 +621,14 @@ USUL_UNITELER[5].ders = function () {
     { baslik: 'Mertebe nedir?', cizim: function () { return h('div', null, h('div', { class: 'ritimKutu' }, usulSVG(ak)), h('div', { class: 'ritimKutu' }, usulSVG(usulMertebe(ak, 4)))); }, metin:
       '<p>Bir usulün hangi nota birimiyle yazıldığına <b>mertebe</b> denir. Aksak 9/8 mertebesinde sekizliklerle, 9/4 mertebesinde dörtlüklerle yazılır.</p>' +
       '<p>Mertebe değişince <b>kalıp aynı kalır</b>: düm ve teklerin sırası ve birbirine oranı değişmez; yalnızca notalar iki kat uzun ya da kısa yazılır.</p>' },
-    { baslik: 'Büyük usuller küçüklerden', metin:
-      '<p>Büyük usuller, küçük usullerin birleşimiyle kurulur:</p>' +
+    { baslik: 'Usuller küçük usullerden kurulur', metin:
+      '<p>Nim Sofyan ile Semai dışındaki usuller, daha küçük usullerin birleşimiyle kurulur:</p>' +
       '<p>' + USULLER.filter(function (u) { return u.birlesim && U_TUM.indexOf(u.id) >= 0; }).map(function (u) { return '<b>' + u.ad + '</b> (' + u.zaman + ') = ' + birlesimMetni(u); }).join('<br>') + '</p>' +
       '<p class="soluk">Aksak ile Evfer’in parçaları aynıdır; ayıran şey ikinci parçadaki tek ve teek’in sırası.</p>' },
+    { baslik: 'Küçük usul, büyük usul', metin:
+      '<p>Usuller zaman sayısına göre ikiye ayrılır: <b>2-15 zamanlılar küçük usul</b>, <b>16 ve daha çok zamanlılar büyük usul</b>dür. Şimdiye kadar gördüğün usullerin hepsi küçük usuldür.</p>' +
+      '<p>Büyük usullerden bazıları: <b>Fahte</b> (20), <b>Çember</b> (24), <b>Devr-i Kebîr</b> (28), <b>Hafif</b> (32), <b>Sakil</b> (48). <b>Zencir</b> (120), beş büyük usulün art arda gelmesiyle kurulur.</p>' +
+      '<p class="soluk">Peşrev ve beste gibi formlar çoğunlukla büyük usullerle ölçülür.</p>' },
     { baslik: 'Aynı kalıp, farklı mertebe', cizim: function () { return h('div', null, h('div', { class: 'ritimKutu' }, usulSVG(USUL.curcuna)), h('div', { class: 'ritimKutu' }, usulSVG(usulMertebe(USUL.aksaksemai, 16)))); }, metin:
       '<p>Tablodaki <b>Curcuna</b> (10/16) ile <b>Aksak Semai</b>’nin 10/16 mertebesi kâğıtta aynı kalıptır. Aksak Semai genellikle 10/8 yazılır ve daha ağır icra edilir.</p>' }
   ];
@@ -639,7 +649,7 @@ USUL_UNITELER[0].ders = function () {
       '<p><b>Usul</b>, Türk müziğinde eserin ritmini düzenleyen, kuvvetli ve zayıf vuruşların belli bir sırayla tekrarlandığı kalıptır. Kudüm, bendir ya da dizlere vurularak çalınır.</p>' +
       '<p>Usulün her vuruş birimine <b>zaman</b> denir: Semai 3 zamanlı, Aksak 9 zamanlıdır. Usulün baştan sona bir kez vurulmasına <b>devir</b> denir.</p>' },
     { baslik: 'Düm, tek, te, ke', metin:
-      '<p>Usulün vuruşları hecelerle söylenir: <b>düm</b> kuvvetli vuruş, <b>tek</b> hafif vuruş; <b>te-ke</b> iki hafif vuruş, <b>kâ</b> da hafif bir vuruştur. Usulü önce hecelerini söyleyerek öğren.</p>' +
+      '<p>Usulün vuruşları hecelerle söylenir: <b>düm</b> çoğunlukla kuvvetli vuruş, <b>tek</b> daha hafif vuruş; <b>te-ke</b> iki hafif vuruş, <b>kâ</b> da hafif bir vuruştur. Usulü önce hecelerini söyleyerek öğren.</p>' +
       '<p>Hangi elle vurulacağını notanın <b>sapı</b> gösterir: sap <b>yukarı</b> ise <b>sağ el</b>, <b>aşağı</b> ise <b>sol el</b>. Örneğin Sofyan’da düm sağ, te sağ, ke sol elle vurulur.</p>' },
     { baslik: 'Usul nasıl yazılır?', cizim: function () { return h('div', { class: 'ritimKutu' }, usulSVG(USUL.semai)); }, metin:
       '<p>Usul tek çizgili porteye yazılır. <b>Sapı yukarı</b> olan nota <b>sağ el</b>, <b>sapı aşağı</b> olan nota <b>sol el</b>le vurulur.</p>' +
@@ -652,20 +662,20 @@ USUL_UNITELER[0].ders = function () {
   ];
 };
 USUL_UNITELER[1].ders = function () {
-  return [{ baslik: 'Temel usuller', metin: '<p>Küçük usuller, büyük usullerin yapı taşıdır. Örneğin <b>Türk Aksağı</b> (5) bir <b>Nim Sofyan</b> (2) ile bir <b>Semai</b>’nin (3) birleşimidir.</p>' }]
+  return [{ baslik: 'Temel usuller', metin: '<p><b>Nim Sofyan</b> ve <b>Semai</b> basit usuldür: içlerinde başka usul yoktur. Öbür usuller bunların birleşimidir. Örneğin <b>Türk Aksağı</b> (5) bir <b>Nim Sofyan</b> (2) ile bir <b>Semai</b>’nin (3) birleşimidir.</p><p class="soluk">Halk müziği derslerinde 4 zamanlı usul de basit sayılır; sınıflama kaynağa göre değişir.</p>' }]
     .concat(usuller(U_TEMEL).map(usulKarti));
 };
 USUL_UNITELER[2].ders = function () {
-  return [{ baslik: 'Aksak usuller', metin: '<p>Zamanları eşit gruplanmayan (2+2+2+3 gibi) usullere aksak usul denir. Aynı zaman sayısındaki usuller, <b>dümlerin yeriyle</b> ayrılır.</p><p>Aksak, Evfer, Oynak ve Raks Aksağı’nın dördü de 9 zamanlıdır: farklarına dikkat et.</p>' }]
+  return [{ baslik: 'Aksak usuller', metin: '<p>Zamanları eşit gruplanmayan (2+2+2+3 gibi) usullere aksak usul denir. Aynı zaman sayısındaki usuller, <b>düm ve teklerin yeri ve uzunluğuyla</b> ayrılır.</p><p>Aksak, Evfer, Oynak ve Raks Aksağı’nın dördü de 9 zamanlıdır: farklarına dikkat et.</p>' }]
     .concat(usuller(U_AKSAK).map(usulKarti));
 };
 USUL_UNITELER[3].ders = function () {
   return [{ baslik: 'Uzun küçük usuller', metin: '<p><b>Yürük Semai</b> (6) iki semaiden oluşur. <b>Düyek</b> ve <b>Müsemmen</b> 8, <b>Curcuna</b> ve <b>Aksak Semai</b> 10 zamanlıdır.</p><p>Curcuna onaltılık, Aksak Semai sekizlik birimle yazılır: kalıpları benzer, hızları farklıdır.</p>' },
-    { baslik: 'Adı olan mertebeler', metin: '<p>Bazı mertebelerin kendi adı vardır. Genellikle dörtlüklü, ağır mertebeye <b>Ağır</b> denir:</p><p><b>Yürük Semai</b> 6/8 (<b>Sengin Semai</b> de 6/8 yazılır; daha ağır icra edilir)<br><b>Ağır Düyek</b> 8/4<br><b>Ağır Aksak</b> 9/4<br><b>Ağır Aksak Semai</b> 10/4</p>' }]
+    { baslik: 'Adı olan mertebeler', metin: '<p>Bazı mertebelerin kendi adı vardır. Genellikle dörtlüklü, ağır mertebeye <b>Ağır</b> denir:</p><p><b>Yürük Semai</b> 6/8 (<b>Sengin Semai</b> burada 6/8 yazılır ve daha ağır icra edilir; birçok kaynakta mertebesi <b>6/4</b>, <b>Ağır Sengin Semai</b>’ninki 6/2’dir)<br><b>Ağır Düyek</b> 8/4<br><b>Ağır Aksak</b> 9/4<br><b>Ağır Aksak Semai</b> 10/4</p>' }]
     .concat(usuller(U_UZUN).map(usulKarti));
 };
 USUL_UNITELER[4].ders = function () {
-  return [{ baslik: 'Usul kulağı', metin: '<p>Bu ünitede şıklar hep <b>aynı zaman sayısında</b> olacak: 9 zamanlılar kendi aralarında, 8’ler ve 10’lar kendi aralarında. Kalıbı ve dinlediğini dümlerin yerinden tanı.</p><p>İpucu: 🥁 <b>Bendir</b> aracıyla (Öğren sekmesinde) her usulü istediğin hızda dinleyebilirsin.</p>' }];
+  return [{ baslik: 'Usul kulağı', metin: '<p>Bu ünitede şıklar hep <b>aynı zaman sayısında</b> olacak: 9 zamanlılar kendi aralarında, 8’ler ve 10’lar kendi aralarında. Kalıbı ve dinlediğini düm ve teklerin yerinden, uzunluğundan tanı: Aksak ile Evfer’in dümleri aynı yerdedir, sonları farklıdır.</p><p>İpucu: 🥁 <b>Bendir</b> aracıyla (Öğren sekmesinde) her usulü istediğin hızda dinleyebilirsin.</p>' }];
 };
 
 // ---- Batı Teorisi: tartım üniteleri ----
@@ -849,7 +859,7 @@ function bendirSayfasi() {
   }
   let calan = null;
   const sec = h('select', { class: 'bendirSec', 'aria-label': 'Usul' });
-  [[U_TEMEL, 'Temel'], [U_AKSAK, 'Aksak'], [U_UZUN, '6, 8, 10 zamanlı'], [U_EK, 'Diğer']].forEach(function (g) {
+  [[U_TEMEL, 'Temel'], [U_AKSAK, 'Aksak'], [U_UZUN, '6, 8, 10 zamanlı'], [U_EK, 'Diğer'], [U_ON2, '12–15 zamanlı']].forEach(function (g) {
     const og = h('optgroup', { label: g[1] });
     g[0].forEach(function (id) { const x = USUL[id]; og.appendChild(h('option', { value: id, selected: id === u.id }, x.ad + ' · ' + x.olcu)); });
     sec.appendChild(og);

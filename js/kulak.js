@@ -309,6 +309,7 @@ function kCesniYerleri(c) {
     K_YERLER = {};
     const ekle = function (id, ad) { (K_YERLER[id] = K_YERLER[id] || []).push(ad); };
     MAKAMLAR.forEach(function (m) {
+      if (m.gocmus) return;   // göçürülmüş makamların yerleri çeşninin alışılmış yeri sayılmaz
       ekle(m.alt[0], m.karar); ekle(m.ust[0], m.ust[1]);
       if (m.ust2) ekle(m.ust2[0], m.ust2[1]);
     });
@@ -918,7 +919,7 @@ const K_ZORLUK = [null,
   { ad: 'Usta', sik: 6, minUzak: 1, yon: 'k' }];
 const KA_HAVUZ = {
   cesni: [['dortlu', 'Temel dörtlüler', D_TEMEL], ['besli', 'Temel beşliler', B_TEMEL], ['temel', 'Temel dörtlü ve beşliler', D_TEMEL.concat(B_TEMEL)], ['ileri', 'İleri çeşniler', C_ILERI], ['hepsi', 'Hepsi', D_TEMEL.concat(B_TEMEL, C_ILERI)]],
-  makam: [['ilk10', 'İlk 10 makam', MK_ILK10], ['tum12', '12 makam', MK_TUM12], ['yeni7', 'Yeni 7 makam', MK_YENI7], ['hepsi', 'Bütün makamlar', MK_TUM12.concat(MK_YENI7)]],
+  makam: [['ilk10', 'İlk 10 makam', MK_ILK10], ['tum12', '12 makam', MK_TUM12], ['yeni7', 'Yeni 7 makam', MK_YENI7], ['hepsi', 'On dokuz makam', MK_TUM12.concat(MK_YENI7)]],
   gocurme: [['dortlu', 'Temel dörtlüler', D_TEMEL], ['besli', 'Temel beşliler', B_TEMEL], ['temel', 'Temel dörtlü ve beşliler', D_TEMEL.concat(B_TEMEL)], ['makam', 'Makam dizileri', MK_ILK10]]
 };
 const KA_TUR = {
@@ -1036,7 +1037,7 @@ function kaMakamCiz(g, A) {
   const p = parcalar.length ? parcalar[A.seyirNo % parcalar.length] : null;
   const kom = kMakamKomalar(m);
   const kart = h('div', { class: 'kaKart' },
-    h('div', { class: 'kaBaslik' }, h('b', null, m.ad), h('span', null, m.altAd + ' + ' + m.ustAd)),
+    h('div', { class: 'kaBaslik' }, h('b', null, m.ad), h('span', null, makamYapisi(m))),
     h('div', { class: 'kartPorte' }, porteSVG(makamDiziPorte(m))),
     h('div', { class: 'kulakSatir' },
       kaDugme('▶ Dizi', function () { return kulakDiziOlay(kom, 'ci', A.yavas ? 0.6 : 0.4); }),
